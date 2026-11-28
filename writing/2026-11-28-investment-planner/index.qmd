@@ -35,7 +35,7 @@ Usually means prices rising 20% or more from a recent low. Here, it's a long str
 :::
 :::
 
-To keep the plan believable, every scenario's historical return is **cut by a haircut** you can set below (20% by default). A 10% historical return is planned as 8%. History is a guide, not a promise.
+All returns here are **real returns**: what the S&P 500 earned **after inflation**. Since 1928 that has averaged about 7% a year, versus about 10% before inflation. Planning in real terms keeps every number in today's money, so $1 million at the end means what $1 million buys today.
 
 ::: {.planner-panel}
 ::: {.planner-panel-title}
@@ -52,7 +52,6 @@ viewof years = Inputs.range([1, 50], {label: "Years until retirement", value: 25
 viewof goal = amountInput({label: "Yearly income you want in retirement", value: 40000})
 viewof withdrawal = Inputs.range([2, 8], {label: "Withdrawal rate (%)", value: 4, step: 0.1})
 viewof inflation = Inputs.range([0, 10], {label: "Inflation (%)", value: 3, step: 0.1})
-viewof haircut = Inputs.range([0, 50], {label: "Haircut on historical returns (%)", value: 20, step: 5})
 viewof growContrib = Inputs.toggle({label: "Raise contributions with inflation", value: true})
 ```
 :::
@@ -81,7 +80,7 @@ html`<div class="scenario-cards">${results.map(r => {
   const pct = Math.min(r.income / goal, 1.5);
   const ok = r.income >= goal;
   return html`<div class="scenario-card" style="--accent:${r.color}">
-    <div class="scenario-name"><span class="dot"></span>${r.name}<span class="scenario-rate">${(r.rate * 100).toFixed(1)}% a year<br><span class="scenario-hist">history: ${(r.hist * 100).toFixed(1)}%</span></span></div>
+    <div class="scenario-name"><span class="dot"></span>${r.name}<span class="scenario-rate">${(r.rate * 100).toFixed(1)}% a year<br><span class="scenario-hist">after inflation</span></span></div>
     <div class="scenario-balance">${money(r.real)}</div>
     <div class="scenario-sub">${money(r.income)} a year · ${money(r.income / 12)} a month</div>
     <div class="goal-bar"><div class="goal-fill" style="width:${Math.min(pct, 1) * 100}%"></div></div>
@@ -156,7 +155,7 @@ viewof realView = Inputs.toggle({label: "Show in today's money (adjusted for inf
     marginLeft: 40,
     marginBottom: 48,
     style: {fontSize: "12px", fontFamily: "Inter, system-ui, sans-serif"},
-    x: {label: width < 500 ? `Yearly return, ${years}-year stretches` : `Average yearly return over every ${years}-year stretch since 1928`, labelAnchor: "center", labelOffset: 42, labelArrow: "none", tickFormat: d => `${Math.round(d * 100)}%`},
+    x: {label: width < 500 ? `Yearly return, ${years}-year stretches` : `Average yearly return after inflation, every ${years}-year stretch since 1928`, labelAnchor: "center", labelOffset: 42, labelArrow: "none", tickFormat: d => `${Math.round(d * 100)}%`},
     y: {label: "Stretches", grid: true},
     marks: [
       Plot.rectY(bars, {x1: "x1", x2: "x2", y: "n", fill: d => colors[d.z], fillOpacity: 0.35, insetLeft: 1, insetRight: 1, rx: 3,
@@ -172,7 +171,7 @@ viewof realView = Inputs.toggle({label: "Show in today's money (adjusted for inf
 
 ```{ojs}
 //| echo: false
-html`<p>There have been ${windows.length} stretches of ${years} years since 1928. <strong>Bear</strong> is the 20th percentile, so only 1 in 5 stretches did worse. <strong>Base</strong> is the median, the middle of the pack. <strong>Bull</strong> is the 80th percentile, beaten only 1 time in 5. The lines above show the historical returns; the planner then applies your ${haircut}% haircut, so it uses ${results.map(r => `${(r.rate * 100).toFixed(1)}%`).join(", ")}.</p>`
+html`<p>There have been ${windows.length} stretches of ${years} years since 1928. <strong>Bear</strong> is the 20th percentile, so only 1 in 5 stretches did worse. <strong>Base</strong> is the median, the middle of the pack. <strong>Bull</strong> is the 80th percentile, beaten only 1 time in 5. All figures are after inflation.</p>`
 ```
 
 ## The full numbers
@@ -180,13 +179,12 @@ html`<p>There have been ${windows.length} stretches of ${years} years since 1928
 ```{ojs}
 //| echo: false
 html`<div class="table-scroll"><table class="table planner-table">
-  <thead><tr><th>Scenario</th><th>History</th><th>Planned return</th><th>Ending balance</th><th>Today's money</th><th>You put in</th><th>Yearly income</th><th>Money lasts</th></tr></thead>
+  <thead><tr><th>Scenario</th><th>Return after inflation</th><th>Today's money</th><th>Future dollars</th><th>You put in</th><th>Yearly income</th><th>Money lasts</th></tr></thead>
   <tbody>${results.map(r => html`<tr>
     <td><span class="dot" style="background:${r.color}"></span>${r.name}</td>
-    <td>${(r.hist * 100).toFixed(1)}%</td>
     <td>${(r.rate * 100).toFixed(1)}%</td>
-    <td>${money(r.nominal)}</td>
     <td>${money(r.real)}</td>
+    <td>${money(r.nominal)}</td>
     <td>${money(r.contributed)}</td>
     <td>${money(r.income)}</td>
     <td>${r.lasts === Infinity ? "60+ yrs" : `${r.lasts} yrs`}</td>
@@ -194,16 +192,17 @@ html`<div class="table-scroll"><table class="table planner-table">
 </table></div>`
 ```
 
-**Yearly income** is your withdrawal rate applied to your ending balance, in today's money. **Money lasts** assumes you take that income every year, raised with inflation, while the rest stays invested at the same scenario's return.
+**Yearly income** is your withdrawal rate applied to your ending balance, in today's money. **Future dollars** is the same amount in the dollars of your retirement year, using your inflation setting. **Money lasts** assumes you take that income every year (kept at today's buying power) while the rest stays invested at the same scenario's return.
 
 ::: {.callout-note collapse="true"}
 ## Method and data
 
-- **Returns** are S&P 500 total returns (price plus reinvested dividends) for each calendar year, 1928–2025.
+- **Returns** are S&P 500 total returns (price plus reinvested dividends) for each calendar year, 1928–2025, adjusted for that year's actual US inflation (CPI-U, December to December, from the St. Louis Fed's FRED database).
   - **2001–2025:** the actual returns of the iShares Core S&P 500 ETF (IVV), from Yahoo Finance's dividend-adjusted prices. These are what an investor in the fund really earned, after its small fee.
   - **1928–2000:** IVV didn't exist yet (it launched in May 2000), so these years use the S&P 500 index itself, computed from Robert Shiller's monthly dataset. Shiller uses monthly average prices, so individual years differ slightly from the official year-end figures.
-- **Scenario returns** start from the compound annual growth rate (CAGR) of every rolling stretch of your chosen length. Bear is the 20th percentile, base the median and bull the 80th percentile.
-- **The haircut** then cuts each of those returns by the percentage you choose (20% by default), so a 10% historical return becomes 8%. Rolling stretches overlap heavily and come from one country's very strong century, so history alone likely overstates what to expect.
+- **Scenario returns** are the real compound annual growth rate (CAGR) of every rolling stretch of your chosen length. Bear is the 20th percentile, base the median and bull the 80th percentile.
+- **Your inflation setting** doesn't change the returns. It's only used to show amounts in future dollars and, if you tick the box, to raise your contributions each year.
+- **Keep in mind:** rolling stretches overlap heavily, and US stocks had one of the best centuries of any market, so history may still flatter what's ahead.
 - **Each scenario uses one steady return every year.** Real markets jump around, and the order of good and bad years matters a lot, especially once you start withdrawing.
 - **What you need** is your yearly income goal divided by your withdrawal rate.
 - Contributions are added at the end of each period. Fees and taxes are not included.
@@ -261,7 +260,7 @@ windows = {
   const out = [];
   for (let i = 0; i + years <= data.length; i++) {
     let g = 1;
-    for (let j = i; j < i + years; j++) g *= 1 + data[j].total_return;
+    for (let j = i; j < i + years; j++) g *= 1 + data[j].real_return;
     out.push({start: data[i].year, cagr: Math.pow(g, 1 / years) - 1});
   }
   return out;
@@ -270,32 +269,36 @@ windows = {
 scenarios = {
   const r = windows.map(d => d.cagr);
   return [0.2, 0.5, 0.8].map((q, k) => {
-    const hist = d3.quantile(r, q);
-    return {name: scenarioNames[k], color: colors[k], hist, rate: hist * (1 - haircut / 100)};
+    const rate = d3.quantile(r, q);
+    return {name: scenarioNames[k], color: colors[k], hist: rate, rate};
   });
 }
 
+// rate is a REAL (after-inflation) return, so balances are in today's money
 function simulate(rate) {
   const f = frequency, i = inflation / 100;
   const pr = Math.pow(1 + rate, 1 / f) - 1;
-  let bal = initial, put = initial;
-  const rows = [{year: 0, nominal: bal, contributed: put}];
+  let real = initial, putReal = initial, putNom = initial;
+  const rows = [{year: 0, real, contribReal: putReal, contributed: putNom}];
   for (let y = 1; y <= years; y++) {
-    const c = growContrib ? contribution * Math.pow(1 + i, y - 1) : contribution;
-    for (let p = 0; p < f; p++) { bal = bal * (1 + pr) + c; put += c; }
-    rows.push({year: y, nominal: bal, contributed: put});
+    const cNom = growContrib ? contribution * Math.pow(1 + i, y - 1) : contribution;
+    for (let p = 0; p < f; p++) {
+      const cReal = cNom / Math.pow(1 + i, y - 1 + (p + 1) / f);
+      real = real * (1 + pr) + cReal; putReal += cReal; putNom += cNom;
+    }
+    rows.push({year: y, real, contribReal: putReal, contributed: putNom});
   }
-  return rows.map(d => ({...d, real: d.nominal / Math.pow(1 + i, d.year), contribReal: d.contributed / Math.pow(1 + i, d.year)}));
+  return rows.map(d => ({...d, nominal: d.real * Math.pow(1 + i, d.year)}));
 }
 
+// years a real balance lasts when withdrawing a fixed real amount each year
 function lasts(start, rate) {
-  const i = inflation / 100;
-  let bal = start, w = start * withdrawal / 100;
+  let bal = start;
+  const w = start * withdrawal / 100;
   for (let y = 1; y <= 60; y++) {
     bal -= w;
     if (bal <= 0) return y - 1;
     bal *= 1 + rate;
-    w *= 1 + i;
   }
   return Infinity;
 }
@@ -307,7 +310,7 @@ paths = scenarios.flatMap(s => simulate(s.rate).map(d => ({...d, scenario: s.nam
 
 results = scenarios.map(s => {
   const end = simulate(s.rate).at(-1);
-  return {...s, ...end, income: end.real * withdrawal / 100, lasts: lasts(end.nominal, s.rate)};
+  return {...s, ...end, income: end.real * withdrawal / 100, lasts: lasts(end.real, s.rate)};
 })
 
 target = goal / (withdrawal / 100)
