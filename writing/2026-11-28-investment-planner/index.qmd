@@ -24,11 +24,11 @@ Your plan
 ```{ojs}
 //| echo: false
 viewof currency = Inputs.radio(["$", "₱"], {label: "Currency", value: "$"})
-viewof initial = Inputs.number([0, 1e10], {label: "Starting amount", value: 10000, step: 1000})
-viewof contribution = Inputs.number([0, 1e9], {label: "Regular contribution", value: 500, step: 50})
+viewof initial = amountInput({label: "Starting amount", value: 10000})
+viewof contribution = amountInput({label: "Regular contribution", value: 500})
 viewof frequency = Inputs.select(new Map([["Every month", 12], ["Every quarter", 4], ["Every year", 1]]), {label: "How often", value: 12})
 viewof years = Inputs.range([1, 50], {label: "Years until retirement", value: 25, step: 1})
-viewof goal = Inputs.number([0, 1e9], {label: "Yearly income you want in retirement", value: 40000, step: 1000})
+viewof goal = amountInput({label: "Yearly income you want in retirement", value: 40000})
 viewof withdrawal = Inputs.range([2, 8], {label: "Withdrawal rate (%)", value: 4, step: 0.1})
 viewof inflation = Inputs.range([0, 10], {label: "Inflation (%)", value: 3, step: 0.1})
 viewof growContrib = Inputs.toggle({label: "Raise contributions with inflation", value: true})
@@ -179,6 +179,34 @@ html`<div class="table-scroll"><table class="table planner-table">
 //| echo: false
 //| output: false
 data = FileAttachment("sp500_annual.csv").csv({typed: true})
+
+// Money input: shows commas as you type, plus a plain-words hint ("1.2 million")
+function amountInput({label, value = 0}) {
+  const input = html`<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false">`;
+  const hint = html`<span class="amount-hint"></span>`;
+  const form = html`<form class="oi-amount amount-input"><label>${label}</label><div class="amount-row">${input}${hint}</div></form>`;
+  const withCommas = d3.format(",");
+  const words = v => v >= 1e9 ? `${+(v / 1e9).toFixed(2)} billion`
+    : v >= 1e6 ? `${+(v / 1e6).toFixed(2)} million`
+    : v >= 1e3 ? `${+(v / 1e3).toFixed(1)} thousand` : "";
+  const show = v => { form.value = v; hint.textContent = words(v); };
+  input.addEventListener("input", () => {
+    const caret = input.selectionStart ?? input.value.length;
+    const digitsBefore = input.value.slice(0, caret).replace(/\D/g, "").length;
+    const digits = input.value.replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 13);
+    const v = digits ? +digits : 0;
+    input.value = digits ? withCommas(v) : "";
+    // keep the cursor next to the same digit after commas are added or removed
+    let pos = 0, seen = 0;
+    while (pos < input.value.length && seen < digitsBefore) { if (/\d/.test(input.value[pos])) seen++; pos++; }
+    input.setSelectionRange(pos, pos);
+    show(v);
+  });
+  form.addEventListener("submit", e => e.preventDefault());
+  input.value = withCommas(value);
+  show(value);
+  return form;
+}
 
 // Follow the site's light/dark toggle so chart colors match the theme
 dark = Generators.observe(notify => {

@@ -251,6 +251,11 @@ form[class^="oi-"], form[class*=" oi-"] {
   input[type=range] { accent-color: $primary; }
   input[type=checkbox], input[type=radio] { accent-color: $primary; transform: scale(1.1); }
   input[type=number] { max-width: 9rem; }
+  &.amount-input {
+    .amount-row { display: flex; align-items: center; gap: 0.7rem; }
+    input[type=text] { width: 11rem; max-width: 100%; font-size: 1rem; font-weight: 500; letter-spacing: 0.01em; }
+    .amount-hint { font-size: 0.8rem; color: $text-muted; white-space: nowrap; }
+  }
 }
 
 .verdict {
