@@ -36,9 +36,6 @@ a { text-decoration: none; }
   .nav-link.active { font-weight: 500; }
 }
 
-// Narrow, readable text column
-.page-columns.page-layout-article,
-#quarto-content.page-columns { --quarto-body-width: 720px; }
 
 // Titles without the coloured banner block
 .quarto-title-banner { background: transparent !important; color: inherit !important; }
@@ -272,8 +269,8 @@ form[class^="oi-"], form[class*=" oi-"] {
 
 .scenario-cards {
   display: grid; gap: 0.9rem; margin: 0 0 2rem;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  @media (max-width: 680px) { grid-template-columns: 1fr; }
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (max-width: 576px) { grid-template-columns: 1fr; }
 }
 .scenario-card {
   border: 1px solid $border-color; border-radius: 12px; padding: 1rem 1.1rem;
@@ -286,6 +283,27 @@ form[class^="oi-"], form[class*=" oi-"] {
   .goal-bar { height: 6px; border-radius: 99px; background: rgba($text-muted, 0.18); margin: 0.85rem 0 0.4rem; overflow: hidden; }
   .goal-fill { height: 100%; border-radius: 99px; background: var(--accent); transition: width .3s ease; }
   .scenario-goal { font-size: 0.8rem; font-weight: 500; }
+  .scenario-when { font-size: 0.78rem; color: $text-muted; margin-top: 0.15rem; font-style: italic; }
+  &.is-swan { border-top-style: dashed; }
+}
+
+.scenario-guide {
+  display: grid; gap: 0.75rem; margin: 0.75rem 0 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (max-width: 576px) { grid-template-columns: 1fr; }
+  .guide-item {
+    border: 1px solid $border-color; border-left: 4px solid var(--g); border-radius: 10px;
+    padding: 0.75rem 0.9rem; font-size: 0.9rem; line-height: 1.5;
+    p { margin: 0; }
+    strong:first-child { font-size: 0.98rem; }
+  }
+  .guide-swan { --g: #{$body-color}; border-left-style: dashed; }
+  .guide-bear { --g: #c2410c; }
+  .guide-base { --g: #047857; }
+  .guide-bull { --g: #2563eb; }
+}
+body.quarto-dark .scenario-guide {
+  .guide-bear { --g: #e0703a; } .guide-base { --g: #1fa77d; } .guide-bull { --g: #5b8cf0; }
 }
 
 .dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 0.45rem; vertical-align: 0.05em; }

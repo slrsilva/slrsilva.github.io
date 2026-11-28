@@ -47,6 +47,9 @@ website:
 
 format:
   html:
+    grid:
+      body-width: 900px
+      margin-width: 260px
     theme:
       light: [cosmo, theme-light.scss, custom-styles.scss]
       dark: [cosmo, theme-dark.scss, custom-styles.scss]

@@ -8,12 +8,36 @@ toc: false
 
 Working in finance and reading about personal finance, I keep coming back to one question: am I saving enough for retirement?
 
-I built this tool to picture how investing a little every month, slowly and consistently, could get me there. Plug in your own numbers and see how the plan holds up in a **bear** market, a **typical** one, and a **bull** run, each drawn from real S&P 500 returns from 1928 through 2025.
+I built this tool to picture how investing a little every month, slowly and consistently, could get me there. Plug in your own numbers and see how the plan holds up in a **bear** market, a **typical** one, a **bull** run, and even a **black swan**, each drawn from real S&P 500 returns from 1928 through 2025.
 
 ::: {.aside-note}
 This isn't the final word on investing, just a starting point. Before acting on any plan, think about your ability and willingness to take risk, taxes, fees, and anything else in your own situation that a simple calculator can't see.
 
 *This is not financial advice. It's for educational purposes only.*
+:::
+
+## Four ways the market could go
+
+::: {.scenario-guide}
+::: {.guide-item .guide-swan}
+**Black swan**<br>
+A rare, extreme shock that almost nobody sees coming: the 1929 crash and the Great Depression, the 2008 Global Financial Crisis (GFC), or the 2020 COVID crash. Here, it's the **worst stretch on record** for your chosen length, so you can see what investing through the darkest period in S&P 500 history would have looked like.
+:::
+
+::: {.guide-item .guide-bear}
+**Bear market**<br>
+Usually means prices falling 20% or more from a recent high. Here, it's a long stretch of **weak returns**: only 1 in 10 historical stretches did worse.
+:::
+
+::: {.guide-item .guide-base}
+**Base case**<br>
+The middle of the road. It's the **typical outcome**: half of all historical stretches did better and half did worse.
+:::
+
+::: {.guide-item .guide-bull}
+**Bull market**<br>
+Usually means prices rising 20% or more from a recent low. Here, it's a long stretch of **strong returns**: only 1 in 10 historical stretches did better.
+:::
 :::
 
 ::: {.planner-panel}
@@ -38,7 +62,7 @@ viewof growContrib = Inputs.toggle({label: "Raise contributions with inflation",
 ```{ojs}
 //| echo: false
 verdict = {
-  const base = results[1];
+  const base = results.find(r => r.name === "Base");
   const ok = base.income >= goal;
   return html`<div class="verdict ${ok ? "verdict-ok" : "verdict-short"}">
     <div class="verdict-kicker">In a typical market</div>
@@ -58,10 +82,11 @@ verdict = {
 html`<div class="scenario-cards">${results.map(r => {
   const pct = Math.min(r.income / goal, 1.5);
   const ok = r.income >= goal;
-  return html`<div class="scenario-card" style="--accent:${r.color}">
+  return html`<div class="scenario-card ${r.name === "Black swan" ? "is-swan" : ""}" style="--accent:${r.color}">
     <div class="scenario-name"><span class="dot"></span>${r.name}<span class="scenario-rate">${(r.rate * 100).toFixed(1)}% a year</span></div>
     <div class="scenario-balance">${money(r.real)}</div>
     <div class="scenario-sub">${money(r.income)} a year · ${money(r.income / 12)} a month</div>
+    ${r.start ? html`<div class="scenario-when">Like investing from ${r.start} to ${r.end}</div>` : ""}
     <div class="goal-bar"><div class="goal-fill" style="width:${Math.min(pct, 1) * 100}%"></div></div>
     <div class="scenario-goal">${ok ? "✓" : "✕"} ${Math.round(r.income / goal * 100)}% of your goal</div>
   </div>`;
@@ -78,11 +103,19 @@ html`<div class="scenario-cards">${results.map(r => {
   const base = paths.filter(d => d.scenario === "Base");
   const band = base.map((d, i) => ({year: d.year, lo: bearPath[i][key], hi: bullPath[i][key]}));
   const last = paths.filter(d => d.year === years);
+  // keep end-of-line labels from overlapping
+  const top = Math.max(realView ? target : 0, ...last.map(d => d[key]));
+  const gap = top * 0.06;
+  let prev = -Infinity;
+  const labels = [...last].sort((a, b) => a[key] - b[key]).map(d => {
+    const y = Math.max(d[key], prev + gap); prev = y;
+    return {...d, labelY: y};
+  });
   return Plot.plot({
     width,
     height: 420,
     marginLeft: 64,
-    marginRight: 110,
+    marginRight: 140,
     style: {fontSize: "13px", fontFamily: "Inter, system-ui, sans-serif"},
     x: {label: "Years from now", tickFormat: "d", ticks: Math.min(years, width < 500 ? 5 : 10)},
     y: {label: null, grid: true, tickFormat: d => shortMoney(d)},
@@ -91,9 +124,10 @@ html`<div class="scenario-cards">${results.map(r => {
       Plot.areaY(band, {x: "year", y1: "lo", y2: "hi", fill: colors[1], fillOpacity: 0.10, curve: "monotone-x"}),
       realView ? Plot.ruleY([target], {stroke: ink.text, strokeDasharray: "5,4", strokeOpacity: 0.6}) : null,
       realView ? Plot.text([target], {x: years, y: d => d, text: d => `What you need: ${shortMoney(d)}`, textAnchor: "end", dy: -8, fill: ink.text, fontWeight: 600}) : null,
-      Plot.line(paths, {x: "year", y: key, z: "scenario", stroke: d => colorOf[d.scenario], strokeWidth: d => d.scenario === "Base" ? 3 : 2, curve: "monotone-x"}),
+      Plot.line(paths.filter(d => d.scenario !== "Black swan"), {x: "year", y: key, z: "scenario", stroke: d => colorOf[d.scenario], strokeWidth: d => d.scenario === "Base" ? 3 : 2, curve: "monotone-x"}),
+      Plot.line(paths.filter(d => d.scenario === "Black swan"), {x: "year", y: key, stroke: colorOf["Black swan"], strokeWidth: 2, strokeDasharray: "6,4", curve: "monotone-x"}),
       Plot.dot(last, {x: "year", y: key, fill: d => colorOf[d.scenario], r: 5, stroke: ink.bg, strokeWidth: 2}),
-      Plot.text(last, {x: "year", y: key, text: d => `${d.scenario}  ${shortMoney(d[key])}`, textAnchor: "start", dx: 10, fill: ink.text, fontWeight: 600}),
+      Plot.text(labels, {x: "year", y: "labelY", text: d => `${d.scenario}  ${shortMoney(d[key])}`, textAnchor: "start", dx: 10, fill: ink.text, fontWeight: 600}),
       Plot.text([{year: years, v: base.at(-1)[cKey]}], {x: "year", y: "v", text: () => "You put in", textAnchor: "start", dx: 10, fill: ink.muted}),
       Plot.ruleX(paths, Plot.pointerX({x: "year", stroke: ink.muted, strokeOpacity: 0.5})),
       Plot.dot(paths, Plot.pointerX({x: "year", y: key, fill: d => colorOf[d.scenario], r: 4})),
@@ -111,13 +145,13 @@ html`<div class="scenario-cards">${results.map(r => {
 viewof realView = Inputs.toggle({label: "Show in today's money (adjusted for inflation)", value: true})
 ```
 
-## Where the three scenarios come from
+## Where the scenarios come from
 
 ```{ojs}
 //| echo: false
 {
   const bins = d3.bin().thresholds(28).value(d => d.cagr)(windows);
-  const zone = x => x < scenarios[0].rate ? 0 : x <= scenarios[2].rate ? 1 : 2;
+  const zone = x => x < byName.Bear.rate ? 0 : x <= byName.Bull.rate ? 1 : 2;
   const bars = bins.map(b => ({x1: b.x0, x2: b.x1, n: b.length, z: zone((b.x0 + b.x1) / 2)}));
   return Plot.plot({
     width,
@@ -132,15 +166,20 @@ viewof realView = Inputs.toggle({label: "Show in today's money (adjusted for inf
       Plot.rectY(bars, {x1: "x1", x2: "x2", y: "n", fill: d => colors[d.z], fillOpacity: 0.35, insetLeft: 1, insetRight: 1, rx: 3,
         tip: true, title: d => `${(d.x1 * 100).toFixed(1)}–${(d.x2 * 100).toFixed(1)}% a year\n${d.n} stretches`}),
       Plot.ruleY([0], {stroke: ink.muted}),
-      Plot.ruleX(scenarios, {x: "rate", stroke: d => d.color, strokeWidth: 2.5}),
-      Plot.text(scenarios.filter(d => d.name !== "Base"), {x: "rate", text: d => `${d.name} ${(d.rate * 100).toFixed(1)}%`, frameAnchor: "top", dy: -12, fill: ink.text, fontWeight: 600}),
-      Plot.text(scenarios.filter(d => d.name === "Base"), {x: "rate", text: d => `${d.name} ${(d.rate * 100).toFixed(1)}%`, frameAnchor: "top", dy: -28, fill: ink.text, fontWeight: 600})
+      Plot.ruleX(scenarios.filter(d => d.name !== "Black swan"), {x: "rate", stroke: d => d.color, strokeWidth: 2.5}),
+      Plot.ruleX([byName["Black swan"]], {x: "rate", stroke: ink.text, strokeWidth: 2, strokeDasharray: "5,3"}),
+      Plot.text(scenarios.filter(d => d.name === "Bear" || d.name === "Bull"), {x: "rate", text: d => `${d.name} ${(d.rate * 100).toFixed(1)}%`, frameAnchor: "top", dy: -12, fill: ink.text, fontWeight: 600}),
+      Plot.text(scenarios.filter(d => d.name === "Base"), {x: "rate", text: d => `${d.name} ${(d.rate * 100).toFixed(1)}%`, frameAnchor: "top", dy: -28, fill: ink.text, fontWeight: 600}),
+      Plot.text([byName["Black swan"]], {x: "rate", text: d => `Black swan ${(d.rate * 100).toFixed(1)}%`, frameAnchor: "top", dy: -28, textAnchor: "start", dx: -4, fill: ink.text, fontWeight: 600})
     ]
   });
 }
 ```
 
-There have been `{ojs} windows.length` stretches of `{ojs} years` years since 1928. **Bear** is the 10th percentile, so only 1 in 10 stretches did worse. **Base** is the middle of the pack. **Bull** is the 90th percentile, beaten only 1 time in 10.
+```{ojs}
+//| echo: false
+html`<p>There have been ${windows.length} stretches of ${years} years since 1928. <strong>Black swan</strong> is the worst of them all (${swanStart}–${swanEnd}). <strong>Bear</strong> is the 10th percentile, so only 1 in 10 stretches did worse. <strong>Base</strong> is the middle of the pack. <strong>Bull</strong> is the 90th percentile, beaten only 1 time in 10.</p>`
+```
 
 ## The full numbers
 
@@ -219,8 +258,8 @@ dark = Generators.observe(notify => {
 
 colors = dark ? ["#e0703a", "#1fa77d", "#5b8cf0"] : ["#c2410c", "#047857", "#2563eb"]
 ink = dark ? {text: "#e4e3dd", muted: "#9a9a93", bg: "#121312"} : {text: "#1c1c1a", muted: "#6b6b66", bg: "#fcfcfa"}
-scenarioNames = ["Bear", "Base", "Bull"]
-colorOf = Object.fromEntries(scenarioNames.map((n, i) => [n, colors[i]]))
+scenarioNames = ["Black swan", "Bear", "Base", "Bull"]
+colorOf = ({"Black swan": ink.text, "Bear": colors[0], "Base": colors[1], "Bull": colors[2]})
 
 windows = {
   const out = [];
@@ -234,7 +273,11 @@ windows = {
 
 scenarios = {
   const r = windows.map(d => d.cagr);
-  return [0.1, 0.5, 0.9].map((q, k) => ({name: scenarioNames[k], color: colors[k], rate: d3.quantile(r, q)}));
+  const worst = windows.reduce((a, b) => b.cagr < a.cagr ? b : a);
+  return [
+    {name: "Black swan", color: colorOf["Black swan"], rate: worst.cagr, start: worst.start, end: worst.start + years - 1},
+    ...[0.1, 0.5, 0.9].map((q, k) => ({name: scenarioNames[k + 1], color: colors[k], rate: d3.quantile(r, q)}))
+  ];
 }
 
 function simulate(rate) {
@@ -262,8 +305,11 @@ function lasts(start, rate) {
   return Infinity;
 }
 
-bearPath = simulate(scenarios[0].rate)
-bullPath = simulate(scenarios[2].rate)
+byName = Object.fromEntries(scenarios.map(s => [s.name, s]))
+swanStart = byName["Black swan"].start
+swanEnd = byName["Black swan"].end
+bearPath = simulate(byName.Bear.rate)
+bullPath = simulate(byName.Bull.rate)
 paths = scenarios.flatMap(s => simulate(s.rate).map(d => ({...d, scenario: s.name})))
 
 results = scenarios.map(s => {
