@@ -22,8 +22,10 @@ website:
     background: light
     collapse-below: md
     left:
-      - text: Writing
-        href: writing.qmd
+      - text: Home
+        href: index.qmd
+      - text: About
+        href: about.qmd
       - text: Projects
         href: projects.qmd
       - text: Resume
@@ -36,7 +38,7 @@ website:
         href: https://github.com/slrsilva
         aria-label: GitHub
       - icon: rss
-        href: writing.xml
+        href: index.xml
         aria-label: RSS feed
 
   page-footer:

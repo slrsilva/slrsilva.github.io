@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Analytics professional in energy and finance, writing about markets, money, and data.">
+<meta name="description" content="Notes, tools and projects on personal finance, investing and data.">
 
-<title>Sandro Silva — Finance, markets &amp; data – Sandro Silva</title>
+<title>Finance, markets &amp; data – Sandro Silva</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -43,8 +43,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-f8dc6eab18fde03278982b0b35885446.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f9855f469924a361539be61ab2142708.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-2c224d24d29b9b5d447cb5630620603e.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-be11d2422e4c7f68d1e0824168c3fda2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-826d8bd46f68eb456806e206dd0df2e3.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -75,20 +75,20 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-recent .list');
+    const listingTargetEl = window.document.querySelector('#listing-feed .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
     }
 
     const options = {
-      valueNames: ['listing-date','listing-title','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-project','listing-website','listing-format','listing-language','listing-freeze','listing-title-block-banner','listing-date-format','listing-toc','listing-toc-location','listing-code-fold','listing-code-summary','listing-title','listing-description','listing-date','listing-categories','listing-path','listing-outputHref','listing-date-modified','listing-author','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-image','listing-jupyter','listing-editor','listing-number-sections','listing-bibliography','listing-link-citations','listing-draft',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description"],
+      searchColumns: ["listing-project","listing-website","listing-format","listing-language","listing-freeze","listing-title-block-banner","listing-date-format","listing-toc","listing-toc-location","listing-code-fold","listing-code-summary","listing-title","listing-description","listing-date","listing-categories","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-image","listing-jupyter","listing-editor","listing-number-sections","listing-bibliography","listing-link-citations","listing-draft"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-recent'] = new List('listing-recent', options);
+    window['quarto-listings']['listing-feed'] = new List('listing-feed', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -142,17 +142,17 @@ window.Quarto = {
 };
 </script>
 
-<meta property="og:title" content="Sandro Silva — Finance, markets &amp; data">
-<meta property="og:description" content="Analytics professional in energy and finance, writing about markets, money, and data.">
+<link rel="alternate" type="application/rss+xml" title="Sandro Silva" href="index.xml" data-external="1"><meta property="og:title" content="Finance, markets &amp; data">
+<meta property="og:description" content="Notes, tools and projects on personal finance, investing and data.">
 <meta property="og:image" content="https://sandrosilva.site/images/headshot.jpg">
 <meta property="og:site_name" content="Sandro Silva">
-<meta name="twitter:title" content="Sandro Silva — Finance, markets &amp; data">
-<meta name="twitter:description" content="Analytics professional in energy and finance, writing about markets, money, and data.">
+<meta name="twitter:title" content="Finance, markets &amp; data">
+<meta name="twitter:description" content="Notes, tools and projects on personal finance, investing and data.">
 <meta name="twitter:image" content="https://sandrosilva.site/images/headshot.jpg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed fullcontent">
+<body class="nav-fixed">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -170,8 +170,12 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./writing.html"> 
-<span class="menu-text">Writing</span></a>
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./projects.html"> 
@@ -194,7 +198,7 @@ window.Quarto = {
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="./writing.xml"> <i class="bi bi-rss" role="img" aria-label="RSS feed">
+    <a class="nav-link" href="./index.xml"> <i class="bi bi-rss" role="img" aria-label="RSS feed">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -210,155 +214,167 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(8)</span></div><div class="category" data-category="RURB">EDA <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U1FM">SQL <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YmlnLWRhdGE=">big-data <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y2x1c3RlcmluZw==">clustering <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Z2Vvc3BhdGlhbA==">geospatial <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aW50ZXJhY3RpdmU=">interactive <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aW52ZXN0aW5n">investing <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bHN0bQ==">lstm <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bmxw">nlp <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cHl0aG9u">python <span class="quarto-category-count">(7)</span></div><div class="category" data-category="cmVpbmZvcmNlZC1sZWFybmluZw==">reinforced-learning <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cmV0aXJlbWVudA==">retirement <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cyUyNnAtNTAw">s&amp;p-500 <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c2VudGltZW50LWFuYWx5c2lz">sentiment-analysis <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c3VwZXJ2aXNlZC1sZWFybmluZw==">supervised-learning <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dGltZS1zZXJpZXM=">time-series <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dW5zdXBlcnZpc2VkLWxlYXJuaW5n">unsupervised-learning <span class="quarto-category-count">(2)</span></div></div></div>
 <!-- main -->
 <main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
 
-<div class="hero">
-<p><img src="images/headshot.jpg" class="hero-avatar img-fluid" alt="Sandro Silva"></p>
-<section id="sandro-silva" class="level1">
-<h1>Sandro Silva</h1>
-<p><span class="hero-tagline">Analytics in energy and finance. Writing about markets, money, and data.</span></p>
-<p>I’ve spent over 8 years in the energy and financial industries building portfolio optimization tools, running financial and risk analysis, and turning data into recommendations. This site is my sandbox, a place to test out ideas and try things, mostly around finance and data.</p>
-<div class="hero-links">
-<p><a href="mailto:silva.sandroluis@gmail.com">Email</a> <a href="https://www.linkedin.com/in/silva-sandroluis/">LinkedIn</a> <a href="https://github.com/slrsilva">GitHub</a> <a href="./resume.html">Resume</a></p>
-</div>
-</section>
-</div>
-<div class="section-label">
-<p>Recent</p>
-</div>
-<div id="listing-recent" class="quarto-listing quarto-listing-container-default">
-<div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="aW52ZXN0aW5nJTJDcmV0aXJlbWVudCUyQ3MlMjZwLTUwMCUyQ2ludGVyYWN0aXZl" data-listing-date-sort="1795824000000" data-listing-file-modified-sort="1795877631354" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1847">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./writing/2026-11-28-investment-planner/index.html" class="no-external">Do You Have Enough for Retirement?</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./writing/2026-11-28-investment-planner/index.html" class="no-external"></a>
-</div>
-<div class="listing-description">
-<a href="./writing/2026-11-28-investment-planner/index.html" class="no-external">A simple tool to see whether steady monthly investing could get you to retirement, tested against 98 years of S&amp;P 500 history.</a>
+<div id="sidebar-bio" class="sidebar-bio">
+<p><img src="images/headshot.jpg" class="sidebar-avatar img-fluid" alt="Sandro Silva"></p>
+<p><span class="sidebar-name">Sandro Silva</span></p>
+<p>Analytics in energy and finance. This site is my sandbox for ideas on investing, personal finance and data.</p>
+<p><a href="./about.html">About me →</a></p>
+<div class="sidebar-links">
+<p><a href="mailto:silva.sandroluis@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/silva-sandroluis/">LinkedIn</a> · <a href="https://github.com/slrsilva">GitHub</a> · <a href="index.xml">RSS</a></p>
 </div>
 </div>
-<div class="metadata">
-<a href="./writing/2026-11-28-investment-planner/index.html" class="no-external">
-<div class="listing-date">
-Nov 2026
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="1" data-categories="cHl0aG9uJTJDYmlnLWRhdGE=" data-listing-date-sort="1650931200000" data-listing-file-modified-sort="1795874442138" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="513">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./posts/2023-04-26-Music/index.html" class="no-external">Music Through The Years</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./posts/2023-04-26-Music/index.html" class="no-external"></a>
-</div>
-<div class="listing-description">
-<a href="./posts/2023-04-26-Music/index.html" class="no-external">A Big Data Explotatory Data Anslysis on the Music Industry</a>
-</div>
-</div>
-<div class="metadata">
-<a href="./posts/2023-04-26-Music/index.html" class="no-external">
-<div class="listing-date">
-Apr 2022
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="2" data-categories="cHl0aG9uJTJDcmVpbmZvcmNlZC1sZWFybmluZyUyQ3RpbWUtc2VyaWVzJTJDbHN0bQ==" data-listing-date-sort="1650844800000" data-listing-file-modified-sort="1795874442039" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2018">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./posts/2023-04-25-Solar/index.html" class="no-external">Here Comes The Sun</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./posts/2023-04-25-Solar/index.html" class="no-external"></a>
-</div>
-<div class="listing-description">
-<a href="./posts/2023-04-25-Solar/index.html" class="no-external">Predicting Solar Power Supply Generation in the Philippines using Deep Learning</a>
-</div>
-</div>
-<div class="metadata">
-<a href="./posts/2023-04-25-Solar/index.html" class="no-external">
-<div class="listing-date">
-Apr 2022
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="3" data-categories="cHl0aG9uJTJDc3VwZXJ2aXNlZC1sZWFybmluZyUyQ3NlbnRpbWVudC1hbmFseXNpcyUyQ25scA==" data-listing-date-sort="1650758400000" data-listing-file-modified-sort="1795874442031" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3620">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./posts/2023-04-24-unwRappler2/index.html" class="no-external">UnwRappler 2</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./posts/2023-04-24-unwRappler2/index.html" class="no-external"></a>
-</div>
-<div class="listing-description">
-<a href="./posts/2023-04-24-unwRappler2/index.html" class="no-external">Predicting mood and polarity of Rappler articles using machine learning</a>
-</div>
-</div>
-<div class="metadata">
-<a href="./posts/2023-04-24-unwRappler2/index.html" class="no-external">
-<div class="listing-date">
-Apr 2022
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="4" data-categories="cHl0aG9uJTJDdW5zdXBlcnZpc2VkLWxlYXJuaW5nJTJDY2x1c3RlcmluZw==" data-listing-date-sort="1650672000000" data-listing-file-modified-sort="1795874441917" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3048">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./posts/2023-04-23-UnwRappler/index.html" class="no-external">UnwRappler</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./posts/2023-04-23-UnwRappler/index.html" class="no-external"></a>
-</div>
-<div class="listing-description">
-<a href="./posts/2023-04-23-UnwRappler/index.html" class="no-external">Revealing Rappler’s underlying focus</a>
-</div>
-</div>
-<div class="metadata">
-<a href="./posts/2023-04-23-UnwRappler/index.html" class="no-external">
-<div class="listing-date">
-Apr 2022
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="5" data-categories="cHl0aG9uJTJDY2x1c3RlcmluZyUyQ3Vuc3VwZXJ2aXNlZC1sZWFybmluZw==" data-listing-date-sort="1650585600000" data-listing-file-modified-sort="1795874441911" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="32" data-listing-word-count-sort="6262">
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./posts/2023-04-20-Reddit/index.html" class="no-external">Unraveling Subreddits</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./posts/2023-04-20-Reddit/index.html" class="no-external"></a>
-</div>
-<div class="listing-description">
-<a href="./posts/2023-04-20-Reddit/index.html" class="no-external">Identifying underlying themes in Reddit titles using non-supervised clustering </a>
-</div>
-</div>
-<div class="metadata">
-<a href="./posts/2023-04-20-Reddit/index.html" class="no-external">
-<div class="listing-date">
-Apr 2022
-</div>
-</a>
-</div>
-</div>
+<div id="listing-feed" class="quarto-listing quarto-listing-container-custom">
+<div class="list feed">
+
+  <article class="feed-item" data-index="0" data-categories="aW52ZXN0aW5nJTJDcmV0aXJlbWVudCUyQ3MlMjZwLTUwMCUyQ2ludGVyYWN0aXZl" data-listing-date-sort="1795824000000" data-listing-file-modified-sort="1795877919913" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1847">
+    <div class="feed-date" aria-label="28 Nov 2026">
+      <span class="feed-day">28</span>
+      <span class="feed-mon">Nov</span>
+      <span class="feed-yr">2026</span>
+    </div>
+    <div class="feed-body">
+      <h2 class="feed-title anchored"><a href="./writing/2026-11-28-investment-planner/index.html">Do You Have Enough for Retirement?</a></h2>
+      <p class="feed-excerpt">A simple tool to see whether steady monthly investing could get you to retirement, tested against 98 years of S&amp;P 500 history.</p>
+      <div class="feed-meta">
+        <span class="feed-cat">investing</span><span class="feed-cat">retirement</span><span class="feed-cat">s&amp;p-500</span>
+        <a class="feed-more" href="./writing/2026-11-28-investment-planner/index.html">Read more →</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="feed-item" data-index="1" data-categories="cHl0aG9uJTJDYmlnLWRhdGE=" data-listing-date-sort="1650931200000" data-listing-file-modified-sort="1795874442138" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="513">
+    <div class="feed-date" aria-label="26 Apr 2022">
+      <span class="feed-day">26</span>
+      <span class="feed-mon">Apr</span>
+      <span class="feed-yr">2022</span>
+    </div>
+    <div class="feed-body">
+      <h2 class="feed-title anchored"><a href="./posts/2023-04-26-Music/index.html">Music Through The Years</a></h2>
+      <p class="feed-excerpt">A Big Data Explotatory Data Anslysis on the Music Industry</p>
+      <div class="feed-meta">
+        <span class="feed-cat">python</span><span class="feed-cat">big-data</span>
+        <a class="feed-more" href="./posts/2023-04-26-Music/index.html">Read more →</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="feed-item" data-index="2" data-categories="cHl0aG9uJTJDcmVpbmZvcmNlZC1sZWFybmluZyUyQ3RpbWUtc2VyaWVzJTJDbHN0bQ==" data-listing-date-sort="1650844800000" data-listing-file-modified-sort="1795874442039" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2018">
+    <div class="feed-date" aria-label="25 Apr 2022">
+      <span class="feed-day">25</span>
+      <span class="feed-mon">Apr</span>
+      <span class="feed-yr">2022</span>
+    </div>
+    <div class="feed-body">
+      <h2 class="feed-title anchored"><a href="./posts/2023-04-25-Solar/index.html">Here Comes The Sun</a></h2>
+      <p class="feed-excerpt">Predicting Solar Power Supply Generation in the Philippines using Deep Learning</p>
+      <div class="feed-meta">
+        <span class="feed-cat">python</span><span class="feed-cat">reinforced-learning</span><span class="feed-cat">time-series</span>
+        <a class="feed-more" href="./posts/2023-04-25-Solar/index.html">Read more →</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="feed-item" data-index="3" data-categories="cHl0aG9uJTJDc3VwZXJ2aXNlZC1sZWFybmluZyUyQ3NlbnRpbWVudC1hbmFseXNpcyUyQ25scA==" data-listing-date-sort="1650758400000" data-listing-file-modified-sort="1795874442031" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3620">
+    <div class="feed-date" aria-label="24 Apr 2022">
+      <span class="feed-day">24</span>
+      <span class="feed-mon">Apr</span>
+      <span class="feed-yr">2022</span>
+    </div>
+    <div class="feed-body">
+      <h2 class="feed-title anchored"><a href="./posts/2023-04-24-unwRappler2/index.html">UnwRappler 2</a></h2>
+      <p class="feed-excerpt">Predicting mood and polarity of Rappler articles using machine learning</p>
+      <div class="feed-meta">
+        <span class="feed-cat">python</span><span class="feed-cat">supervised-learning</span><span class="feed-cat">sentiment-analysis</span>
+        <a class="feed-more" href="./posts/2023-04-24-unwRappler2/index.html">Read more →</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="feed-item" data-index="4" data-categories="cHl0aG9uJTJDdW5zdXBlcnZpc2VkLWxlYXJuaW5nJTJDY2x1c3RlcmluZw==" data-listing-date-sort="1650672000000" data-listing-file-modified-sort="1795874441917" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3048">
+    <div class="feed-date" aria-label="23 Apr 2022">
+      <span class="feed-day">23</span>
+      <span class="feed-mon">Apr</span>
+      <span class="feed-yr">2022</span>
+    </div>
+    <div class="feed-body">
+      <h2 class="feed-title anchored"><a href="./posts/2023-04-23-UnwRappler/index.html">UnwRappler</a></h2>
+      <p class="feed-excerpt">Revealing Rappler’s underlying focus</p>
+      <div class="feed-meta">
+        <span class="feed-cat">python</span><span class="feed-cat">unsupervised-learning</span><span class="feed-cat">clustering</span>
+        <a class="feed-more" href="./posts/2023-04-23-UnwRappler/index.html">Read more →</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="feed-item" data-index="5" data-categories="cHl0aG9uJTJDY2x1c3RlcmluZyUyQ3Vuc3VwZXJ2aXNlZC1sZWFybmluZw==" data-listing-date-sort="1650585600000" data-listing-file-modified-sort="1795874441911" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="32" data-listing-word-count-sort="6262">
+    <div class="feed-date" aria-label="22 Apr 2022">
+      <span class="feed-day">22</span>
+      <span class="feed-mon">Apr</span>
+      <span class="feed-yr">2022</span>
+    </div>
+    <div class="feed-body">
+      <h2 class="feed-title anchored"><a href="./posts/2023-04-20-Reddit/index.html">Unraveling Subreddits</a></h2>
+      <p class="feed-excerpt">Identifying underlying themes in Reddit titles using non-supervised clustering </p>
+      <div class="feed-meta">
+        <span class="feed-cat">python</span><span class="feed-cat">clustering</span><span class="feed-cat">unsupervised-learning</span>
+        <a class="feed-more" href="./posts/2023-04-20-Reddit/index.html">Read more →</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="feed-item" data-index="6" data-categories="cHl0aG9uJTJDRURBJTJDU1FM" data-listing-date-sort="1650412800000" data-listing-file-modified-sort="1795874441905" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="36" data-listing-word-count-sort="7029">
+    <div class="feed-date" aria-label="20 Apr 2022">
+      <span class="feed-day">20</span>
+      <span class="feed-mon">Apr</span>
+      <span class="feed-yr">2022</span>
+    </div>
+    <div class="feed-body">
+      <h2 class="feed-title anchored"><a href="./posts/2023-04-17-Chess/index.html">An analysis of the opening moves of the highest-ranked chess players</a></h2>
+      <p class="feed-excerpt">The Sicilian Defence is the best offense</p>
+      <div class="feed-meta">
+        <span class="feed-cat">python</span><span class="feed-cat">EDA</span><span class="feed-cat">SQL</span>
+        <a class="feed-more" href="./posts/2023-04-17-Chess/index.html">Read more →</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="feed-item" data-index="7" data-categories="cHl0aG9uJTJDZ2Vvc3BhdGlhbA==" data-listing-date-sort="1650153600000" data-listing-file-modified-sort="1795874441900" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="47" data-listing-word-count-sort="9257">
+    <div class="feed-date" aria-label="17 Apr 2022">
+      <span class="feed-day">17</span>
+      <span class="feed-mon">Apr</span>
+      <span class="feed-yr">2022</span>
+    </div>
+    <div class="feed-body">
+      <h2 class="feed-title anchored"><a href="./posts/2023-04-14-Elections/index.html">Regional Voting Preferences in the 2019 Philippine Senatorial Elections</a></h2>
+      <p class="feed-excerpt">Looks like voting in the Philippines is all about location, location, location! Literacy and religion may not be factors, but hometown pride definitely is.</p>
+      <div class="feed-meta">
+        <span class="feed-cat">python</span><span class="feed-cat">geospatial</span>
+        <a class="feed-more" href="./posts/2023-04-14-Elections/index.html">Read more →</a>
+      </div>
+    </div>
+  </article>
+
 </div>
 <div class="listing-no-matching d-none">
 No matching items
 </div>
 </div>
-<p><a href="./writing.html">All writing →</a> &nbsp;·&nbsp; <a href="./projects.html">All projects →</a></p>
+<script>
+  // Put the bio card at the top of the right-hand sidebar, above Categories
+  document.addEventListener("DOMContentLoaded", () => {
+    const bio = document.getElementById("sidebar-bio");
+    const side = document.getElementById("quarto-margin-sidebar");
+    if (bio && side && getComputedStyle(side).display !== "none") side.prepend(bio);
+  });
+</script>
 
 
 

@@ -1,41 +1,49 @@
 ---
-pagetitle: "Sandro Silva — Finance, markets & data"
-description: "Analytics professional in energy and finance, writing about markets, money, and data."
+pagetitle: "Finance, markets & data"
+description: "Notes, tools and projects on personal finance, investing and data."
 image: "images/headshot.jpg"
+title-block-style: none
+aliases:
+  - writing.html
 listing:
-  id: recent
+  id: feed
   contents:
     - writing
     - posts
   sort: "date desc"
-  type: default
-  max-items: 6
-  fields: [date, title, description]
-  date-format: "MMM YYYY"
+  template: feed.ejs
+  date-format: "D MMM YYYY"
+  categories: true
   sort-ui: false
   filter-ui: false
-  feed: false
+  page-size: 10
+  feed: true
 ---
 
-::: {.hero}
-![](images/headshot.jpg){.hero-avatar fig-alt="Sandro Silva"}
+::: {.sidebar-bio #sidebar-bio}
+![](images/headshot.jpg){.sidebar-avatar fig-alt="Sandro Silva"}
 
-# Sandro Silva
+[Sandro Silva]{.sidebar-name}
 
-[Analytics in energy and finance. Writing about markets, money, and data.]{.hero-tagline}
+Analytics in energy and finance. This site is my sandbox for ideas on investing, personal finance and data.
 
-I've spent over 8 years in the energy and financial industries building portfolio optimization tools, running financial and risk analysis, and turning data into recommendations. This site is my sandbox, a place to test out ideas and try things, mostly around finance and data.
+[About me →](about.qmd)
 
-::: {.hero-links}
-[Email](mailto:silva.sandroluis@gmail.com) [LinkedIn](https://www.linkedin.com/in/silva-sandroluis/) [GitHub](https://github.com/slrsilva) [Resume](resume.qmd)
+::: {.sidebar-links}
+[Email](mailto:silva.sandroluis@gmail.com) · [LinkedIn](https://www.linkedin.com/in/silva-sandroluis/) · [GitHub](https://github.com/slrsilva) · [RSS](index.xml)
 :::
 :::
 
-::: {.section-label}
-Recent
+::: {#feed}
 :::
 
-::: {#recent}
-:::
-
-[All writing →](writing.qmd) &nbsp;·&nbsp; [All projects →](projects.qmd)
+```{=html}
+<script>
+  // Put the bio card at the top of the right-hand sidebar, above Categories
+  document.addEventListener("DOMContentLoaded", () => {
+    const bio = document.getElementById("sidebar-bio");
+    const side = document.getElementById("quarto-margin-sidebar");
+    if (bio && side && getComputedStyle(side).display !== "none") side.prepend(bio);
+  });
+</script>
+```

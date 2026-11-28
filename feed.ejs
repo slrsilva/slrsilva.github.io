@@ -1,0 +1,24 @@
+```{=html}
+<div class="list feed">
+<% for (const item of items) {
+  const parts = (item.date || "").split(" ");
+  const day = parts[0] || "", mon = parts[1] || "", yr = parts[2] || "";
+%>
+  <article class="feed-item" <%= metadataAttrs(item) %>>
+    <div class="feed-date" aria-label="<%= item.date %>">
+      <span class="feed-day"><%= day %></span>
+      <span class="feed-mon"><%= mon %></span>
+      <span class="feed-yr"><%= yr %></span>
+    </div>
+    <div class="feed-body">
+      <h2 class="feed-title"><a href="<%- item.path %>"><%= item.title %></a></h2>
+      <% if (item.description) { %><p class="feed-excerpt"><%= item.description %></p><% } %>
+      <div class="feed-meta">
+        <% for (const c of (item.categories || []).slice(0, 3)) { %><span class="feed-cat"><%= c %></span><% } %>
+        <a class="feed-more" href="<%- item.path %>">Read more →</a>
+      </div>
+    </div>
+  </article>
+<% } %>
+</div>
+```
