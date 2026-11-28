@@ -253,8 +253,8 @@ dark = Generators.observe(notify => {
   return () => obs.disconnect();
 })
 
-colors = dark ? ["#e0703a", "#1fa77d", "#5b8cf0"] : ["#c2410c", "#047857", "#2563eb"]
-ink = dark ? {text: "#e4e3dd", muted: "#9a9a93", bg: "#121312"} : {text: "#1c1c1a", muted: "#6b6b66", bg: "#fcfcfa"}
+colors = dark ? ["#d77a64", "#6f95e0", "#b88f2c"] : ["#b5513f", "#2f5aa8", "#9a7420"]
+ink = dark ? {text: "#e8e5de", muted: "#a09b91", bg: "#18191b"} : {text: "#2a2a2a", muted: "#6b665d", bg: "#fdfcf9"}
 scenarioNames = ["Bear", "Base", "Bull"]
 colorOf = ({"Bear": colors[0], "Base": colors[1], "Bull": colors[2]})
 

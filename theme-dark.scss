@@ -1,13 +1,23 @@
 /*-- scss:defaults --*/
-$body-bg: #121312;
-$body-color: #e4e3dd;
-$link-color: #5fc7a8;
-$primary: #5fc7a8;
-$text-muted: #9a9a93;
-$border-color: #2a2b29;
-$navbar-bg: #121312;
-$navbar-fg: #e4e3dd;
-$navbar-hl: #5fc7a8;
-$footer-bg: #121312;
-$code-bg: #1c1d1b;
-$code-color: #f0a878;
+// Muted Bauhaus — dark
+$body-bg: #18191b;
+$body-color: #e8e5de;
+$link-color: #8fa9d8;
+$primary: #8fa9d8;
+$text-muted: #a09b91;
+$border-color: #303235;
+$navbar-bg: #c9a64f;
+$navbar-fg: #1b1b1b;
+$navbar-hl: #1b1b1b;
+$footer-bg: #18191b;
+$code-bg: #222326;
+$code-color: #e39a84;
+
+/*-- scss:rules --*/
+:root {
+  --bh-red: #d77a64; --bh-blue: #7f9bd0; --bh-yellow: #c9a64f;
+  --bh-ink: #e8e5de; --bh-bar-line: #0e0e0f; --bh-badge: #4b4f55; --bh-badge-fg: #f2f2f2;
+  --bh-bio-bg: #2c3e5e; --bh-bio-fg: #dfe5ef; --bh-bio-link: #e8c877;
+  --bh-panel: rgba(201, 166, 79, 0.07);
+  --c-bear: #d77a64; --c-base: #6f95e0; --c-bull: #b88f2c;
+}
