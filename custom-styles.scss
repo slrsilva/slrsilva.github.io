@@ -144,3 +144,12 @@ a { text-decoration: none; }
 .executive-summary { font-size: 0.95em; }
 .text-center { text-align: center; }
 .aboutme { font-size: 1rem; }
+
+// ---------- Interactive posts ----------
+.planner-table {
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  th { font-weight: 600; font-size: 0.8rem; color: $text-muted; vertical-align: bottom; }
+  td:not(:first-child), th:not(:first-child) { text-align: right; }
+}
+.cell-output-display:has(.planner-table) { overflow-x: auto; }

@@ -1,6 +1,6 @@
 [
   {
-    "listing": "/index.html",
+    "listing": "/projects.html",
     "items": [
       "/posts/2023-04-26-Music/index.html",
       "/posts/2023-04-25-Solar/index.html",
@@ -13,11 +13,14 @@
   },
   {
     "listing": "/writing.html",
-    "items": []
+    "items": [
+      "/writing/2026-11-28-investment-planner/index.html"
+    ]
   },
   {
-    "listing": "/projects.html",
+    "listing": "/index.html",
     "items": [
+      "/writing/2026-11-28-investment-planner/index.html",
       "/posts/2023-04-26-Music/index.html",
       "/posts/2023-04-25-Solar/index.html",
       "/posts/2023-04-24-unwRappler2/index.html",

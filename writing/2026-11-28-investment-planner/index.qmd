@@ -1,0 +1,157 @@
+---
+title: "How Much Will It Grow? A Bear, Base and Bull Case Planner"
+description: "An interactive calculator for growing and spending an investment portfolio, with scenarios drawn from S&P 500 history."
+date: 2026-11-28
+categories: [investing, retirement, s&p-500, interactive]
+toc: false
+---
+
+Set your own numbers below. The three scenarios come from real S&P 500 history: for the number of years you choose, the tool looks at every stretch of that length since 1928 and takes a bad outcome, a typical one, and a strong one.
+
+## Your plan
+
+```{ojs}
+//| echo: false
+viewof initial = Inputs.number([0, 1e9], {label: "Initial amount", value: 10000, step: 1000})
+viewof contribution = Inputs.number([0, 1e8], {label: "Regular contribution", value: 500, step: 50})
+viewof frequency = Inputs.select(new Map([["Monthly", 12], ["Quarterly", 4], ["Yearly", 1]]), {label: "Contribution every", value: 12})
+viewof years = Inputs.range([1, 50], {label: "Years invested", value: 25, step: 1})
+viewof inflation = Inputs.range([0, 10], {label: "Inflation (% a year)", value: 3, step: 0.1})
+viewof growContrib = Inputs.toggle({label: "Raise contributions with inflation", value: true})
+viewof withdrawal = Inputs.range([1, 10], {label: "Withdrawal rate in retirement (%)", value: 4, step: 0.1})
+viewof realView = Inputs.toggle({label: "Show in today's money", value: true})
+```
+
+## Growth by scenario
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width,
+  height: 380,
+  marginLeft: 70,
+  x: {label: "Year", tickFormat: "d"},
+  y: {label: realView ? "Balance (today's money)" : "Balance", grid: true, tickFormat: "~s"},
+  color: {domain: scenarioNames, range: scenarioColors, legend: true},
+  marks: [
+    Plot.ruleY([0]),
+    Plot.line(paths, {x: "year", y: realView ? "real" : "nominal", stroke: "scenario", strokeWidth: 2.5}),
+    Plot.line(paths.filter(d => d.scenario === "Base"), {x: "year", y: realView ? "contribReal" : "contributed", stroke: "#999", strokeDasharray: "4,4"}),
+    Plot.tip(paths, Plot.pointerX({x: "year", y: realView ? "real" : "nominal", stroke: "scenario",
+      title: d => `${d.scenario}, year ${d.year}\nBalance: ${fmt(realView ? d.real : d.nominal)}`}))
+  ]
+})
+```
+
+[The dashed grey line is the total amount you put in.]{.small .text-muted}
+
+## Results
+
+```{ojs}
+//| echo: false
+html`<table class="table planner-table">
+  <thead><tr>${Object.keys(summary[0]).map(k => html`<th>${k}</th>`)}</tr></thead>
+  <tbody>${summary.map(r => html`<tr>${Object.values(r).map(v => html`<td>${v}</td>`)}</tr>`)}</tbody>
+</table>`
+```
+
+**Yearly income** is your withdrawal rate applied to the ending balance, in today's money. **Money lasts** assumes you keep withdrawing that amount, raised with inflation each year, while the rest stays invested at the same scenario's return.
+
+## Where the scenarios come from
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width,
+  height: 240,
+  marginTop: 40,
+  marginLeft: 50,
+  x: {label: `Average yearly return over ${years}-year stretches (%)`, tickFormat: d => (d * 100).toFixed(0)},
+  y: {label: "Number of stretches", grid: true},
+  marks: [
+    Plot.rectY(windows, Plot.binX({y: "count"}, {x: "cagr", fill: "#c9c8c0", thresholds: 30})),
+    Plot.ruleX(scenarios, {x: "rate", stroke: "color", strokeWidth: 2.5}),
+    Plot.text(scenarios.filter(d => d.name !== "Base"), {x: "rate", text: d => `${d.name} ${(d.rate * 100).toFixed(1)}%`, frameAnchor: "top", dy: -10, fill: "color", fontWeight: 600}),
+    Plot.text(scenarios.filter(d => d.name === "Base"), {x: "rate", text: d => `${d.name} ${(d.rate * 100).toFixed(1)}%`, frameAnchor: "top", dy: -26, fill: "color", fontWeight: 600})
+  ]
+})
+```
+
+There are `{ojs} windows.length` stretches of `{ojs} years` years between `{ojs} data[0].year` and `{ojs} data[data.length - 1].year`. **Bear** is the 10th percentile (only 1 in 10 stretches did worse), **Base** is the median, and **Bull** is the 90th percentile.
+
+::: {.callout-note collapse="true"}
+## Method and data
+
+- **Returns** are S&P 500 total returns (price plus reinvested dividends) per calendar year, 1928–2022, computed from Robert Shiller's monthly dataset. Shiller uses monthly average prices, so individual years differ slightly from the official year-end figures. Dividend data after 2022 isn't in the dataset yet, so those years aren't included.
+- **Scenario returns** are the compound annual growth rate of every rolling stretch of your chosen length. Longer stretches mean fewer samples and a narrower spread.
+- **Each scenario uses one steady return every year.** Real markets jump around, and the order of good and bad years matters a lot, especially once you start withdrawing.
+- Contributions are added at the end of each period. Fees and taxes are not included.
+- This is an educational tool, not financial advice.
+:::
+
+```{ojs}
+//| echo: false
+//| output: false
+data = FileAttachment("sp500_annual.csv").csv({typed: true})
+
+windows = {
+  const out = [];
+  for (let i = 0; i + years <= data.length; i++) {
+    let g = 1;
+    for (let j = i; j < i + years; j++) g *= 1 + data[j].total_return;
+    out.push({start: data[i].year, cagr: Math.pow(g, 1 / years) - 1});
+  }
+  return out;
+}
+
+scenarioNames = ["Bear", "Base", "Bull"]
+scenarioColors = ["#c2410c", "#0f6b57", "#2563eb"]
+
+scenarios = {
+  const r = windows.map(d => d.cagr);
+  return [0.1, 0.5, 0.9].map((q, k) => ({name: scenarioNames[k], color: scenarioColors[k], rate: d3.quantile(r, q)}));
+}
+
+function simulate(rate) {
+  const f = frequency, i = inflation / 100;
+  const pr = Math.pow(1 + rate, 1 / f) - 1;
+  let bal = initial, put = initial;
+  const rows = [{year: 0, nominal: bal, contributed: put}];
+  for (let y = 1; y <= years; y++) {
+    const c = growContrib ? contribution * Math.pow(1 + i, y - 1) : contribution;
+    for (let p = 0; p < f; p++) { bal = bal * (1 + pr) + c; put += c; }
+    rows.push({year: y, nominal: bal, contributed: put});
+  }
+  return rows.map(d => ({...d, real: d.nominal / Math.pow(1 + i, d.year), contribReal: d.contributed / Math.pow(1 + i, d.year)}));
+}
+
+function lasts(start, rate) {
+  const i = inflation / 100;
+  let bal = start, w = start * withdrawal / 100;
+  for (let y = 1; y <= 60; y++) {
+    bal -= w;
+    if (bal <= 0) return y - 1;
+    bal *= 1 + rate;
+    w *= 1 + i;
+  }
+  return Infinity;
+}
+
+paths = scenarios.flatMap(s => simulate(s.rate).map(d => ({...d, scenario: s.name})))
+
+fmt = d3.format(",.0f")
+
+summary = scenarios.map(s => {
+  const end = simulate(s.rate).at(-1);
+  const n = lasts(end.nominal, s.rate);
+  return {
+    "Scenario": s.name,
+    "Annual return": (s.rate * 100).toFixed(1) + "%",
+    "Ending balance": fmt(end.nominal),
+    "In today's money": fmt(end.real),
+    "Total put in": fmt(end.contributed),
+    "Yearly income (today's money)": fmt(end.real * withdrawal / 100),
+    "Money lasts": n === Infinity ? "60+ years" : `${n} years`
+  };
+})
+```
