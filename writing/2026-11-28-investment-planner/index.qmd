@@ -10,10 +10,6 @@ Working in private banking and having started to read more about personal financ
 
 I built this tool to picture how investing a little every month, slowly and consistently, could get me there. Plug in your own numbers and see how the plan holds up in a **bear** market, a **typical** one, and a **bull** run, each drawn from real S&P 500 returns from 1928 through 2025.
 
-::: {.made-with}
-*Built with Claude, to test it out.*
-:::
-
 ::: {.aside-note}
 This isn't the final word on investing, just a starting point. Before acting on any plan, think about your ability and willingness to take risk, taxes, fees, and anything else in your own situation that a simple calculator can't see.
 
@@ -225,6 +221,10 @@ There's no single "right" number. Your age, income, family, health, goals and co
 - [ ] **What other income will I have?** Pensions, SSS, rental income, a business.
 
 Use this tool as a compass, not a map. Revisit your plan every year or whenever your life changes, and for decisions that matter, talk to a licensed financial professional.
+
+::: {.made-with}
+*Built with Claude, as a way to get back into coding and test what AI can do. The idea and the numbers are mine; Claude helped with the code and design.*
+:::
 
 ::: {.callout-note collapse="true"}
 ## Method and data
