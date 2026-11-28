@@ -1,17 +1,18 @@
 ---
-title: "Projects"
-description: "Data science and analytics projects — machine learning, NLP, time series, and geospatial work."
+title: "Grad School Projects"
+pagetitle: "Grad School Projects"
+description: "Data science projects from my M.Sc. in Data Science at the Asian Institute of Management (2019–2020): machine learning, NLP, time series and geospatial work."
+title-block-banner: false
 listing:
+  id: projects
   contents: posts
   sort: "date desc"
-  type: grid
-  grid-columns: 2
-  fields: [image, date, title, description, categories]
-  date-format: "MMM YYYY"
+  template: feed.ejs
+  date-format: "D MMM YYYY"
   categories: true
   sort-ui: false
   filter-ui: false
-  image-height: 180px
-page-layout: full
-title-block-banner: false
 ---
+
+::: {#projects}
+:::

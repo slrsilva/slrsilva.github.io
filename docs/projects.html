@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Data science and analytics projects — machine learning, NLP, time series, and geospatial work.">
+<meta name="description" content="Data science projects from my M.Sc. in Data Science at the Asian Institute of Management (2019–2020): machine learning, NLP, time series and geospatial work.">
 
-<title>Projects – Sandro Silva</title>
+<title>Grad School Projects – Sandro Silva</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -75,20 +75,20 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-listing .list');
+    const listingTargetEl = window.document.querySelector('#listing-projects .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
     }
 
     const options = {
-      valueNames: ['listing-image','listing-date','listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-project','listing-website','listing-format','listing-language','listing-freeze','listing-title-block-banner','listing-title','listing-description','listing-date','listing-date-format','listing-categories','listing-image','listing-jupyter','listing-editor','listing-number-sections','listing-bibliography','listing-link-citations','listing-draft','listing-path','listing-outputHref','listing-date-modified','listing-author','listing-filename','listing-file-modified','listing-reading-time','listing-word-count',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description","listing-categories"],
+      searchColumns: ["listing-project","listing-website","listing-format","listing-language","listing-freeze","listing-title-block-banner","listing-title","listing-description","listing-date","listing-date-format","listing-categories","listing-image","listing-jupyter","listing-editor","listing-number-sections","listing-bibliography","listing-link-citations","listing-draft","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
+    window['quarto-listings']['listing-projects'] = new List('listing-projects', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -142,14 +142,12 @@ window.Quarto = {
 };
 </script>
 
-<meta property="og:title" content="Projects – Sandro Silva">
-<meta property="og:description" content="Data science and analytics projects — machine learning, NLP, time series, and geospatial work.">
-<meta property="og:image" content="https://sandrosilva.site/posts/2023-04-26-Music/source-files/thumbnail.jpeg">
+<meta property="og:title" content="Grad School Projects">
+<meta property="og:description" content="Data science projects from my M.Sc. in Data Science at the Asian Institute of Management (2019–2020): machine learning, NLP, time series and geospatial work.">
 <meta property="og:site_name" content="Sandro Silva">
-<meta name="twitter:title" content="Projects – Sandro Silva">
-<meta name="twitter:description" content="Data science and analytics projects — machine learning, NLP, time series, and geospatial work.">
-<meta name="twitter:image" content="https://sandrosilva.site/posts/2023-04-26-Music/source-files/thumbnail.jpeg">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grad School Projects">
+<meta name="twitter:description" content="Data science projects from my M.Sc. in Data Science at the Asian Institute of Management (2019–2020): machine learning, NLP, time series and geospatial work.">
+<meta name="twitter:card" content="summary">
 </head>
 
 <body class="nav-fixed">
@@ -179,7 +177,7 @@ window.Quarto = {
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./projects.html" aria-current="page"> 
-<span class="menu-text">Projects</span></a>
+<span class="menu-text">Grad School</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./resume.html"> 
@@ -211,27 +209,27 @@ window.Quarto = {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
     <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(7)</span></div><div class="category" data-category="RURB">EDA <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U1FM">SQL <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YmlnLWRhdGE=">big-data <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y2x1c3RlcmluZw==">clustering <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Z2Vvc3BhdGlhbA==">geospatial <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bHN0bQ==">lstm <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bmxw">nlp <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cHl0aG9u">python <span class="quarto-category-count">(7)</span></div><div class="category" data-category="cmVpbmZvcmNlZC1sZWFybmluZw==">reinforced-learning <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c2VudGltZW50LWFuYWx5c2lz">sentiment-analysis <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c3VwZXJ2aXNlZC1sZWFybmluZw==">supervised-learning <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dGltZS1zZXJpZXM=">time-series <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dW5zdXBlcnZpc2VkLWxlYXJuaW5n">unsupervised-learning <span class="quarto-category-count">(2)</span></div></div></div>
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content">
+<main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Projects</h1>
+<h1 class="title">Grad School Projects</h1>
 </div>
 
 <div>
   <div class="description">
-    Data science and analytics projects — machine learning, NLP, time series, and geospatial work.
+    Data science projects from my M.Sc. in Data Science at the Asian Institute of Management (2019–2020): machine learning, NLP, time series and geospatial work.
   </div>
 </div>
 
 
-<div class="quarto-title-meta column-page-left">
+<div class="quarto-title-meta">
 
     
   
@@ -243,248 +241,131 @@ window.Quarto = {
 </header>
 
 
+<div id="listing-projects" class="quarto-listing quarto-listing-container-custom">
+<div class="list feed">
 
+  <article class="feed-item" data-index="0" data-categories="cHl0aG9uJTJDYmlnLWRhdGE=" data-listing-date-sort="1650931200000" data-listing-file-modified-sort="1795874442138" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="513">
+    <div class="feed-date" aria-label="26 Apr 2022">
+      <span class="feed-day">26</span>
+      <span class="feed-mon">Apr</span>
+      <span class="feed-yr">2022</span>
+    </div>
+    <div class="feed-body">
+      <h2 class="feed-title anchored"><a href="./posts/2023-04-26-Music/index.html">Music Through The Years</a></h2>
+      <p class="feed-excerpt">A Big Data Explotatory Data Anslysis on the Music Industry</p>
+      <div class="feed-meta">
+        <span class="feed-cat">python</span><span class="feed-cat">big-data</span>
+        <a class="feed-more" href="./posts/2023-04-26-Music/index.html">Read more →</a>
+      </div>
+    </div>
+  </article>
 
+  <article class="feed-item" data-index="1" data-categories="cHl0aG9uJTJDcmVpbmZvcmNlZC1sZWFybmluZyUyQ3RpbWUtc2VyaWVzJTJDbHN0bQ==" data-listing-date-sort="1650844800000" data-listing-file-modified-sort="1795874442039" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2018">
+    <div class="feed-date" aria-label="25 Apr 2022">
+      <span class="feed-day">25</span>
+      <span class="feed-mon">Apr</span>
+      <span class="feed-yr">2022</span>
+    </div>
+    <div class="feed-body">
+      <h2 class="feed-title anchored"><a href="./posts/2023-04-25-Solar/index.html">Here Comes The Sun</a></h2>
+      <p class="feed-excerpt">Predicting Solar Power Supply Generation in the Philippines using Deep Learning</p>
+      <div class="feed-meta">
+        <span class="feed-cat">python</span><span class="feed-cat">reinforced-learning</span><span class="feed-cat">time-series</span>
+        <a class="feed-more" href="./posts/2023-04-25-Solar/index.html">Read more →</a>
+      </div>
+    </div>
+  </article>
 
+  <article class="feed-item" data-index="2" data-categories="cHl0aG9uJTJDc3VwZXJ2aXNlZC1sZWFybmluZyUyQ3NlbnRpbWVudC1hbmFseXNpcyUyQ25scA==" data-listing-date-sort="1650758400000" data-listing-file-modified-sort="1795874442031" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3620">
+    <div class="feed-date" aria-label="24 Apr 2022">
+      <span class="feed-day">24</span>
+      <span class="feed-mon">Apr</span>
+      <span class="feed-yr">2022</span>
+    </div>
+    <div class="feed-body">
+      <h2 class="feed-title anchored"><a href="./posts/2023-04-24-unwRappler2/index.html">UnwRappler 2</a></h2>
+      <p class="feed-excerpt">Predicting mood and polarity of Rappler articles using machine learning</p>
+      <div class="feed-meta">
+        <span class="feed-cat">python</span><span class="feed-cat">supervised-learning</span><span class="feed-cat">sentiment-analysis</span>
+        <a class="feed-more" href="./posts/2023-04-24-unwRappler2/index.html">Read more →</a>
+      </div>
+    </div>
+  </article>
 
-<div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
-<div class="list grid quarto-listing-cols-2">
-<div class="g-col-1" data-index="0" data-categories="cHl0aG9uJTJDYmlnLWRhdGE=" data-listing-date-sort="1650931200000" data-listing-file-modified-sort="1795874442138" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="513">
-<a href="./posts/2023-04-26-Music/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./posts/2023-04-26-Music/source-files/thumbnail.jpeg" class="thumbnail-image card-img" style="height: 180px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Music Through The Years
-</h5>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">
-python
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('YmlnLWRhdGE='); return false;">
-big-data
-</div>
-</div>
-<div class="card-text listing-description">
-A Big Data Explotatory Data Anslysis on the Music Industry
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-Apr 2022
-</div>
-</div>
-</div>
-</div>
-</a>
-</div>
-<div class="g-col-1" data-index="1" data-categories="cHl0aG9uJTJDcmVpbmZvcmNlZC1sZWFybmluZyUyQ3RpbWUtc2VyaWVzJTJDbHN0bQ==" data-listing-date-sort="1650844800000" data-listing-file-modified-sort="1795874442039" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2018">
-<a href="./posts/2023-04-25-Solar/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./posts/2023-04-25-Solar/source-files/thumbnail.png" class="thumbnail-image card-img" style="height: 180px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Here Comes The Sun
-</h5>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">
-python
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('cmVpbmZvcmNlZC1sZWFybmluZw=='); return false;">
-reinforced-learning
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('dGltZS1zZXJpZXM='); return false;">
-time-series
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('bHN0bQ=='); return false;">
-lstm
-</div>
-</div>
-<div class="card-text listing-description">
-Predicting Solar Power Supply Generation in the Philippines using Deep Learning
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-Apr 2022
-</div>
-</div>
-</div>
-</div>
-</a>
-</div>
-<div class="g-col-1" data-index="2" data-categories="cHl0aG9uJTJDc3VwZXJ2aXNlZC1sZWFybmluZyUyQ3NlbnRpbWVudC1hbmFseXNpcyUyQ25scA==" data-listing-date-sort="1650758400000" data-listing-file-modified-sort="1795874442031" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3620">
-<a href="./posts/2023-04-24-unwRappler2/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./posts/2023-04-24-unwRappler2/source/thumbnail.png" class="thumbnail-image card-img" style="height: 180px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-UnwRappler 2
-</h5>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">
-python
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('c3VwZXJ2aXNlZC1sZWFybmluZw=='); return false;">
-supervised-learning
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('c2VudGltZW50LWFuYWx5c2lz'); return false;">
-sentiment-analysis
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('bmxw'); return false;">
-nlp
-</div>
-</div>
-<div class="card-text listing-description">
-Predicting mood and polarity of Rappler articles using machine learning
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-Apr 2022
-</div>
-</div>
-</div>
-</div>
-</a>
-</div>
-<div class="g-col-1" data-index="3" data-categories="cHl0aG9uJTJDdW5zdXBlcnZpc2VkLWxlYXJuaW5nJTJDY2x1c3RlcmluZw==" data-listing-date-sort="1650672000000" data-listing-file-modified-sort="1795874441917" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3048">
-<a href="./posts/2023-04-23-UnwRappler/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./posts/2023-04-23-UnwRappler/post-thumbnail.jpeg" class="thumbnail-image card-img" style="height: 180px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-UnwRappler
-</h5>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">
-python
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('dW5zdXBlcnZpc2VkLWxlYXJuaW5n'); return false;">
-unsupervised-learning
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('Y2x1c3RlcmluZw=='); return false;">
-clustering
-</div>
-</div>
-<div class="card-text listing-description">
-Revealing Rappler’s underlying focus
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-Apr 2022
-</div>
-</div>
-</div>
-</div>
-</a>
-</div>
-<div class="g-col-1" data-index="4" data-categories="cHl0aG9uJTJDY2x1c3RlcmluZyUyQ3Vuc3VwZXJ2aXNlZC1sZWFybmluZw==" data-listing-date-sort="1650585600000" data-listing-file-modified-sort="1795874441911" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="32" data-listing-word-count-sort="6262">
-<a href="./posts/2023-04-20-Reddit/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./posts/2023-04-20-Reddit/thumbnail.jpeg" class="thumbnail-image card-img" style="height: 180px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Unraveling Subreddits
-</h5>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">
-python
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('Y2x1c3RlcmluZw=='); return false;">
-clustering
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('dW5zdXBlcnZpc2VkLWxlYXJuaW5n'); return false;">
-unsupervised-learning
-</div>
-</div>
-<div class="card-text listing-description">
-Identifying underlying themes in Reddit titles using non-supervised clustering
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-Apr 2022
-</div>
-</div>
-</div>
-</div>
-</a>
-</div>
-<div class="g-col-1" data-index="5" data-categories="cHl0aG9uJTJDRURBJTJDU1FM" data-listing-date-sort="1650412800000" data-listing-file-modified-sort="1795874441905" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="36" data-listing-word-count-sort="7029">
-<a href="./posts/2023-04-17-Chess/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./posts/2023-04-17-Chess/thumbnail.jpeg" class="thumbnail-image card-img" style="height: 180px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-An analysis of the opening moves of the highest-ranked chess players
-</h5>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">
-python
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('RURB'); return false;">
-EDA
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('U1FM'); return false;">
-SQL
-</div>
-</div>
-<div class="card-text listing-description">
-The Sicilian Defence is the best offense
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-Apr 2022
-</div>
-</div>
-</div>
-</div>
-</a>
-</div>
-<div class="g-col-1" data-index="6" data-categories="cHl0aG9uJTJDZ2Vvc3BhdGlhbA==" data-listing-date-sort="1650153600000" data-listing-file-modified-sort="1795874441900" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="47" data-listing-word-count-sort="9257">
-<a href="./posts/2023-04-14-Elections/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./posts/2023-04-14-Elections/thumbnail.jpeg" class="thumbnail-image card-img" style="height: 180px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Regional Voting Preferences in the 2019 Philippine Senatorial Elections
-</h5>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('cHl0aG9u'); return false;">
-python
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('Z2Vvc3BhdGlhbA=='); return false;">
-geospatial
-</div>
-</div>
-<div class="card-text listing-description">
-Looks like voting in the Philippines is all about location, location, location! Literacy and religion may not be factors, but hometown pride definitely is.
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-Apr 2022
-</div>
-</div>
-</div>
-</div>
-</a>
-</div>
+  <article class="feed-item" data-index="3" data-categories="cHl0aG9uJTJDdW5zdXBlcnZpc2VkLWxlYXJuaW5nJTJDY2x1c3RlcmluZw==" data-listing-date-sort="1650672000000" data-listing-file-modified-sort="1795874441917" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3048">
+    <div class="feed-date" aria-label="23 Apr 2022">
+      <span class="feed-day">23</span>
+      <span class="feed-mon">Apr</span>
+      <span class="feed-yr">2022</span>
+    </div>
+    <div class="feed-body">
+      <h2 class="feed-title anchored"><a href="./posts/2023-04-23-UnwRappler/index.html">UnwRappler</a></h2>
+      <p class="feed-excerpt">Revealing Rappler’s underlying focus</p>
+      <div class="feed-meta">
+        <span class="feed-cat">python</span><span class="feed-cat">unsupervised-learning</span><span class="feed-cat">clustering</span>
+        <a class="feed-more" href="./posts/2023-04-23-UnwRappler/index.html">Read more →</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="feed-item" data-index="4" data-categories="cHl0aG9uJTJDY2x1c3RlcmluZyUyQ3Vuc3VwZXJ2aXNlZC1sZWFybmluZw==" data-listing-date-sort="1650585600000" data-listing-file-modified-sort="1795874441911" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="32" data-listing-word-count-sort="6262">
+    <div class="feed-date" aria-label="22 Apr 2022">
+      <span class="feed-day">22</span>
+      <span class="feed-mon">Apr</span>
+      <span class="feed-yr">2022</span>
+    </div>
+    <div class="feed-body">
+      <h2 class="feed-title anchored"><a href="./posts/2023-04-20-Reddit/index.html">Unraveling Subreddits</a></h2>
+      <p class="feed-excerpt">Identifying underlying themes in Reddit titles using non-supervised clustering </p>
+      <div class="feed-meta">
+        <span class="feed-cat">python</span><span class="feed-cat">clustering</span><span class="feed-cat">unsupervised-learning</span>
+        <a class="feed-more" href="./posts/2023-04-20-Reddit/index.html">Read more →</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="feed-item" data-index="5" data-categories="cHl0aG9uJTJDRURBJTJDU1FM" data-listing-date-sort="1650412800000" data-listing-file-modified-sort="1795874441905" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="36" data-listing-word-count-sort="7029">
+    <div class="feed-date" aria-label="20 Apr 2022">
+      <span class="feed-day">20</span>
+      <span class="feed-mon">Apr</span>
+      <span class="feed-yr">2022</span>
+    </div>
+    <div class="feed-body">
+      <h2 class="feed-title anchored"><a href="./posts/2023-04-17-Chess/index.html">An analysis of the opening moves of the highest-ranked chess players</a></h2>
+      <p class="feed-excerpt">The Sicilian Defence is the best offense</p>
+      <div class="feed-meta">
+        <span class="feed-cat">python</span><span class="feed-cat">EDA</span><span class="feed-cat">SQL</span>
+        <a class="feed-more" href="./posts/2023-04-17-Chess/index.html">Read more →</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="feed-item" data-index="6" data-categories="cHl0aG9uJTJDZ2Vvc3BhdGlhbA==" data-listing-date-sort="1650153600000" data-listing-file-modified-sort="1795874441900" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="47" data-listing-word-count-sort="9257">
+    <div class="feed-date" aria-label="17 Apr 2022">
+      <span class="feed-day">17</span>
+      <span class="feed-mon">Apr</span>
+      <span class="feed-yr">2022</span>
+    </div>
+    <div class="feed-body">
+      <h2 class="feed-title anchored"><a href="./posts/2023-04-14-Elections/index.html">Regional Voting Preferences in the 2019 Philippine Senatorial Elections</a></h2>
+      <p class="feed-excerpt">Looks like voting in the Philippines is all about location, location, location! Literacy and religion may not be factors, but hometown pride definitely is.</p>
+      <div class="feed-meta">
+        <span class="feed-cat">python</span><span class="feed-cat">geospatial</span>
+        <a class="feed-more" href="./posts/2023-04-14-Elections/index.html">Read more →</a>
+      </div>
+    </div>
+  </article>
+
 </div>
 <div class="listing-no-matching d-none">
 No matching items
 </div>
-</div></main> <!-- /main -->
+</div>
+
+
+
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
   const toggleBodyColorMode = (bsSheetEl) => {
