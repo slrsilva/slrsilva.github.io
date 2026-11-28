@@ -2,14 +2,14 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.3.313">
+<meta name="generator" content="quarto-1.6.40">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2022-04-17">
 <meta name="description" content="Looks like voting in the Philippines is all about location, location, location! Literacy and religion may not be factors, but hometown pride definitely is.">
 
-<title>Sandro Luis R. Silva - Regional Voting Preferences in the 2019 Philippine Senatorial Elections</title>
+<title>Regional Voting Preferences in the 2019 Philippine Senatorial Elections – Sandro Silva</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -24,7 +24,7 @@ ul.task-list li input[type="checkbox"] {
 }
 /* CSS for syntax highlighting */
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span { line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -35,7 +35,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
   { counter-reset: source-line 0; }
@@ -72,17 +72,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-86daaaaad7353f9cc0c554efc1dd6d94.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-f8dc6eab18fde03278982b0b35885446.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-09799b96f977cfffc97288c17c3e2c51.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-b2b3485914d148989b260a9ec3a69833.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
   "panel-placement": "end",
   "type": "overlay",
-  "limit": 20,
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -91,8 +99,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-more-match-text": "more match in this document",
     "search-more-matches-text": "more matches in this document",
     "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
     "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit"
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
   }
 }</script>
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-9FYFKWYLVG"></script>
@@ -104,13 +114,45 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-9FYFKWYLVG', { 'anonymize_ip': true});
 </script>
+<style>html{ scroll-behavior: smooth; }</style>
 
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
-<meta name="twitter:title" content="Sandro Luis R. Silva - Regional Voting Preferences in the 2019 Philippine Senatorial Elections">
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="Regional Voting Preferences in the 2019 Philippine Senatorial Elections – Sandro Silva">
+<meta property="og:description" content="Looks like voting in the Philippines is all about location, location, location! Literacy and religion may not be factors, but hometown pride definitely is.">
+<meta property="og:image" content="https://sandrosilva.site/posts/2023-04-14-Elections/thumbnail.jpeg">
+<meta property="og:site_name" content="Sandro Silva">
+<meta name="twitter:title" content="Regional Voting Preferences in the 2019 Philippine Senatorial Elections – Sandro Silva">
 <meta name="twitter:description" content="Looks like voting in the Philippines is all about location, location, location! Literacy and religion may not be factors, but hometown pride definitely is.">
-<meta name="twitter:image" content="thumbnail.jpeg">
+<meta name="twitter:image" content="https://sandrosilva.site/posts/2023-04-14-Elections/thumbnail.jpeg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -118,85 +160,96 @@ gtag('config', 'G-9FYFKWYLVG', { 'anonymize_ip': true});
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg navbar-dark ">
+    <nav class="navbar navbar-expand-md " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
-      <div class="navbar-brand-container">
+      <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">Sandro Luis R. Silva</span>
+    <span class="navbar-title">Sandro Silva</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html" rel="" target="">
- <span class="menu-text">Home</span></a>
+    <a class="nav-link" href="../../writing.html"> 
+<span class="menu-text">Writing</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../projects.html" rel="" target="">
- <span class="menu-text">Projects</span></a>
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../resume.html" rel="" target="">
- <span class="menu-text">Resume</span></a>
+    <a class="nav-link" href="../../resume.html"> 
+<span class="menu-text">Resume</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/slrsilva/slrsilva.github.io" rel="" target=""><i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://www.linkedin.com/in/silva-sandroluis/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
 </i> 
- <span class="menu-text"></span></a>
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/slrsilva"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../writing.xml"> <i class="bi bi-rss" role="img" aria-label="RSS feed">
+</i> 
+<span class="menu-text"></span></a>
   </li>  
 </ul>
-            <div class="quarto-navbar-tools">
-</div>
           </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
 <!-- content -->
-<header id="title-block-header" class="quarto-title-block default page-columns page-full">
-  <div class="quarto-title-banner page-columns page-full">
-    <div class="quarto-title column-body">
-      <h1 class="title">Regional Voting Preferences in the 2019 Philippine Senatorial Elections</h1>
-                  <div>
-        <div class="description">
-          Looks like voting in the Philippines is all about location, location, location! Literacy and religion may not be factors, but hometown pride definitely is.
-        </div>
-      </div>
-                          <div class="quarto-categories">
-                <div class="quarto-category">python</div>
-                <div class="quarto-category">geospatial</div>
-              </div>
-                  </div>
-  </div>
-    
-  
-  <div class="quarto-title-meta">
-
-      
-      <div>
-      <div class="quarto-title-meta-heading">Published</div>
-      <div class="quarto-title-meta-contents">
-        <p class="date">April 17, 2022</p>
-      </div>
-    </div>
-    
-      
-    </div>
-    
-  
-  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content">
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Regional Voting Preferences in the 2019 Philippine Senatorial Elections</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">python</div>
+    <div class="quarto-category">geospatial</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Looks like voting in the Philippines is all about location, location, location! Literacy and religion may not be factors, but hometown pride definitely is.
+  </div>
+</div>
 
 
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">April 17, 2022</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
 
 
 <!-- <h4>Looks like voting in the Philippines is all about location, location, location! Literacy and religion may not be factors, but hometown pride definitely is.</h4> -->
@@ -224,7 +277,7 @@ Pre-requisites: Load Requirement Package
 </h3>
 <p>Before anything else, let us first load all important modules for this exercise.</p>
 <div class="cell" data-execution_count="1">
-<details>
+<details class="code-fold">
 <summary>Loading required modules</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> io</span>
@@ -249,7 +302,7 @@ Step 1: Extract and collect the 2019 Elections (Results) data
 </h3>
 <p>The first directory to explore is the 2019 Election <code>results</code>. The <code>results</code> directory contains all electoral results from a regional level down to the barangay level. For each level, a specific <code>coc.json</code> file is stored. This file contains all electoral results data and metadata for both national and local elections. However for the purposes of this analysis, we will only look at the aggregated elections data at the regional level. The files that we are interested are the coc.json files associated to each province, as these files contain the metadata and data on the election results.</p>
 <p>The main structure of each coc.json file contains the following main keys: <code>vbc</code>, <code>rs</code>, <code>sts</code>, <code>obs</code>, and <code>cos</code>. For the purpose of this exercise, the important key the group needs to extract is the <code>rs</code> key as this provides the each candidate’s total votes per area. Under the <code>rs</code> key, the following keys can be found: <code>cc</code>, <code>bo</code>, <code>v</code>, <code>tot</code>, <code>per</code>, and <code>ser</code>. Cross referencing these keys with official statements and comelec documentations suggests that important keys are as follows: <code>cc</code> pertaining to contest_type, <code>bo</code> pertaining to the candidate_id, and <code>v</code> pertaining to votes_per_province.</p>
-<table class="table">
+<table class="caption-top table">
 <thead>
 <tr class="header">
 <th style="text-align: left;">Paremeter</th>
@@ -283,7 +336,7 @@ Step 1: Extract and collect the 2019 Elections (Results) data
 <h4 class="anchored">
 </h4>
 <div class="cell" data-execution_count="2">
-<details>
+<details class="code-fold">
 <summary>Function for get_province_coc()</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_province_coc(filepath):</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
@@ -316,7 +369,7 @@ Step 1: Extract and collect the 2019 Elections (Results) data
 </details>
 </div>
 <div class="cell" data-execution_count="3">
-<details>
+<details class="code-fold">
 <summary>Function for get_all_province_coc()</summary>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_all_province_coc(tree):</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
@@ -349,7 +402,7 @@ Step 1: Extract and collect the 2019 Elections (Results) data
 </details>
 </div>
 <div class="cell" data-execution_count="4">
-<details>
+<details class="code-fold">
 <summary>Function for get_ncr_coc()</summary>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_ncr_coc(filepath):</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
@@ -383,7 +436,7 @@ Step 1: Extract and collect the 2019 Elections (Results) data
 </details>
 </div>
 <div class="cell" data-execution_count="5">
-<details>
+<details class="code-fold">
 <summary>Function for get_all_ncr_coc()</summary>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_all_ncr_coc(tree):</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
@@ -414,7 +467,7 @@ Step 1: Extract and collect the 2019 Elections (Results) data
 <h4 class="anchored" data-anchor-id="with-these-utility-functions-inplace-the-team-can-now-apply-these-methods-for-easier-access-to-the-2019-elections-data.">With these utility functions inplace, the team can now apply these methods for easier access to the 2019 elections data.</h4>
 <p>We can now compile all of the election results with the following line:</p>
 <div class="cell" data-execution_count="6">
-<details>
+<details class="code-fold">
 <summary>Compiling provinces data with NCR data</summary>
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>tree <span class="op">=</span> <span class="st">'/mnt/data/public/elections/nle2019/results/*/*/*'</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>ncr_tree <span class="op">=</span> <span class="st">'/mnt/data/public/elections/nle2019/results/*/*/*/*'</span></span>
@@ -424,7 +477,7 @@ Step 1: Extract and collect the 2019 Elections (Results) data
 </details>
 </div>
 <p>Let’s see what we have:</p>
-<table class="table">
+<table class="caption-top table">
 <colgroup>
 <col style="width: 5%">
 <col style="width: 10%">
@@ -520,7 +573,7 @@ Step 1: Extract and collect the 2019 Elections (Results) data
 <p>By cross checking the results with <a href="https://www.comelec.gov.ph/?r=2019NLE/ListsOfCandidates/CertifiedListofCandidates">Comelec data</a>, we can identify the senators and party names.</p>
 <p>Just to check our data, we can look at an example senator from the dataset. By choosing <code>cc=1</code> and <code>bo=46</code>, we are actually highlighting Imee Marcos’ senatorial candidacy results.</p>
 <div class="cell" data-execution_count="7">
-<details>
+<details class="code-fold">
 <summary>Code of creating a bar graph for Imee Marcos highest voting province in ascending order</summary>
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">'Votes'</span>)</span>
@@ -534,19 +587,19 @@ Step 1: Extract and collect the 2019 Elections (Results) data
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="image1.png" class="img-fluid figure-img"></p>
-<p></p><figcaption class="figure-caption">FIGURE: Total Votes for Imee Marcos by Region</figcaption><p></p>
+<figcaption>FIGURE: Total Votes for Imee Marcos by Region</figcaption>
 </figure>
 </div>
 <p>Additionally, let us check some descriptive statistics for the 2019 Elections dataset. More specifically, let us examine the <code>v</code> or <code>votes</code> column. The group will be highly dependent on the <code>votes</code> data so let us first do some initial statistics and visualizations.</p>
 <div class="cell" data-execution_count="8">
-<details>
+<details class="code-fold">
 <summary>Code to groupby sum up by region and province</summary>
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>df_regions <span class="op">=</span> df_results.groupby([<span class="st">'region'</span>, <span class="st">'province'</span>])[<span class="st">'v'</span>].<span class="bu">sum</span>().to_frame()</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>df_regions <span class="op">=</span> df_regions.rename(columns<span class="op">=</span>{<span class="st">'v'</span>: <span class="st">'votes'</span>})</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>df_regions.head(<span class="dv">16</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<table class="table">
+<table class="caption-top table">
 <thead>
 <tr class="header">
 <th style="text-align: left;">region</th>
@@ -639,7 +692,7 @@ Step 1: Extract and collect the 2019 Elections (Results) data
 </table>
 <p>Just to explore, the code and image below shows the total votes in region 3. Notice that Bulacan has the highest number of votes, followed by Nueva Ecija, then Pampanga.</p>
 <div class="cell" data-execution_count="9">
-<details>
+<details class="code-fold">
 <summary>Code to plot summary for Region 3 total votes</summary>
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">'Votes'</span>)</span>
@@ -649,12 +702,12 @@ Step 1: Extract and collect the 2019 Elections (Results) data
 <div class="quarto-figure quarto-figure-left">
 <figure class="figure">
 <p><img src="image2.png" class="img-fluid figure-img"></p>
-<p></p><figcaption class="figure-caption">FIGURE: Votes Distribution in Region III</figcaption><p></p>
+<figcaption>FIGURE: Votes Distribution in Region III</figcaption>
 </figure>
 </div>
 <p>Here we explore the vote distribution in the National Capital Region. The classification of district and cities were broken down by area (Manila, Taguig-Pateros, Second District, Third District, and Fourth District).The top number of votes came from the second district (mainly because of Quezon City), followed by the Fourth District, then the Third District.</p>
 <div class="cell" data-execution_count="10">
-<details>
+<details class="code-fold">
 <summary>Code to plot summary for NCR total votes</summary>
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">'Votes'</span>)</span>
@@ -664,12 +717,12 @@ Step 1: Extract and collect the 2019 Elections (Results) data
 <div class="quarto-figure quarto-figure-left">
 <figure class="figure">
 <p><img src="image3.png" class="img-fluid figure-img"></p>
-<p></p><figcaption class="figure-caption">FIGURE: Votes Distribution in the National Capital Region</figcaption><p></p>
+<figcaption>FIGURE: Votes Distribution in the National Capital Region</figcaption>
 </figure>
 </div>
 <p>Next, we explore the distribution of votes in Region 4-A. Unsurprisingly, the population of votes is high in the population centers of Cavite, then Batangas, then Laguna.</p>
 <div class="cell" data-execution_count="11">
-<details>
+<details class="code-fold">
 <summary>Code to plot summary for Region 4-A total votes</summary>
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">'Votes'</span>)</span>
@@ -679,12 +732,12 @@ Step 1: Extract and collect the 2019 Elections (Results) data
 <div class="quarto-figure quarto-figure-left">
 <figure class="figure">
 <p><img src="image4.png" class="img-fluid figure-img"></p>
-<p></p><figcaption class="figure-caption">FIGURE: Votes Distribution in the Region IV-A</figcaption><p></p>
+<figcaption>FIGURE: Votes Distribution in the Region IV-A</figcaption>
 </figure>
 </div>
 <p>For now, let us also examine the distribution of election votes in region 7. Unsurprisingly, the votes are concentrated first in Cebu, followed by Bohol and Siquijor.</p>
 <div class="cell" data-execution_count="12">
-<details>
+<details class="code-fold">
 <summary>Code to plot summary for Region 7 total votes</summary>
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">'Votes'</span>)</span>
@@ -694,12 +747,12 @@ Step 1: Extract and collect the 2019 Elections (Results) data
 <div class="quarto-figure quarto-figure-left">
 <figure class="figure">
 <p><img src="image5.png" class="img-fluid figure-img"></p>
-<p></p><figcaption class="figure-caption">FIGURE: Votes Distribution in the Region VII</figcaption><p></p>
+<figcaption>FIGURE: Votes Distribution in the Region VII</figcaption>
 </figure>
 </div>
 <p>To match the contestant ID to the contestant name, the <code>contest</code> files were also downloaded from the <a href="https://2019electionresults.comelec.gov.ph/#/dashboard">Commission of Elections’ 2019 National and Local Elections website</a> and stored in the local repository. Similar to the <code>results</code> directory, the <code>contest</code> directory contained json files for each contest type/position. Upon inspection of a sample file within the directory, the following values were obtained:</p>
 <p>The pertinent keys from each json files were:</p>
-<table class="table">
+<table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Parameter</th>
@@ -730,7 +783,7 @@ Step 1: Extract and collect the 2019 Elections (Results) data
 </tbody>
 </table>
 <p>Under the <code>bos</code> key, we can extract each of the candidates’ parameters. The more useful ones for the group’s study include:</p>
-<table class="table">
+<table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Parameter</th>
@@ -764,7 +817,7 @@ Step 2: Extract and collect the 2019 Elections (Contestant) data
 </ol>
 <p>Similar to the <code>get_all_province_coc</code>, the <code>get_contestants_attrib</code> method is a walker that goes through each of the <code>contest</code> directory. The method will first append all <code>{contest_numer}.json</code> files into a singular dataframe. Next, the method creates a new column that identifies who among the senatorial candidates are part of the <strong>Hugpong ng Pagbabago (HNP)</strong> or <strong>Otso Diretso campaign</strong>.</p>
 <div class="cell" data-execution_count="13">
-<details>
+<details class="code-fold">
 <summary>Function for get_contestant_attrib()</summary>
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_contestant_attrib(filepath):</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
@@ -796,7 +849,7 @@ Step 2: Extract and collect the 2019 Elections (Contestant) data
 </details>
 </div>
 <div class="cell" data-execution_count="14">
-<details>
+<details class="code-fold">
 <summary>Function for get_contestants_attrib</summary>
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_contestants_attrib(filepath):</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
@@ -838,7 +891,7 @@ Step 2: Extract and collect the 2019 Elections (Contestant) data
 </div>
 <p>Let us run the <code>get_contestants_attrib</code>. This will be used later in the blog for our further analysis.</p>
 <div class="cell" data-execution_count="15">
-<details>
+<details class="code-fold">
 <summary>Executing get_contestants_attrib function</summary>
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>contestant_filepaths <span class="op">=</span> <span class="st">'/mnt/data/public/elections/nle2019/contests/*'</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>df_contestants <span class="op">=</span> get_contestants_attrib(contestant_filepaths)</span>
@@ -846,7 +899,7 @@ Step 2: Extract and collect the 2019 Elections (Contestant) data
 </details>
 </div>
 <div class="table">
-<table class="table">
+<table class="caption-top table">
 <colgroup>
 <col style="width: 2%">
 <col style="width: 3%">
@@ -988,7 +1041,7 @@ Step 2: Extract and collect the 2019 Elections (Contestant) data
 </div>
 <p>We now have two dataframes: <code>df_results</code> containing the 2019 election results, and <code>df_contestants</code> containing the contestant information. These two dataframes can now be merged into a single dataframe. Let us also drop certain columns which we have deemed as unimportant.</p>
 <div class="cell" data-execution_count="16">
-<details>
+<details class="code-fold">
 <summary>Function for merge_comelec()</summary>
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> merge_comelec(results, contestants):</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
@@ -1018,7 +1071,7 @@ Step 2: Extract and collect the 2019 Elections (Contestant) data
 </div>
 <p>Let’s merge the tables, then just check the unique regions using the <code>unique</code> method.</p>
 <div class="cell" data-execution_count="17">
-<details>
+<details class="code-fold">
 <summary>Merging the results and contestants dataframes</summary>
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>nle2019 <span class="op">=</span> merge_comelec(df_results, df_contestants)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>nle2019.region.unique()</span>
@@ -1038,7 +1091,7 @@ Loading the geospatial data
 <p>The Philippines is composed of <strong>seventeen (17) administrative regions</strong>. We can use the <code>geopandas</code> module to manage and pre-process geospatial data.</p>
 <p>Let us first load up a geopandas graph of the Philippines.</p>
 <div class="cell" data-execution_count="18">
-<details>
+<details class="code-fold">
 <summary>Code to plot a map of the Philippines</summary>
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">15</span>), frameon<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1058,14 +1111,14 @@ Loading the geospatial data
 <div class="quarto-figure quarto-figure-left">
 <figure class="figure">
 <p><img src="image6-map.png" class="img-fluid figure-img"></p>
-<p></p><figcaption class="figure-caption">FIGURE: Map of the Philippines</figcaption><p></p>
+<figcaption>FIGURE: Map of the Philippines</figcaption>
 </figure>
 </div>
 <h4 class="anchored">
 Looking at Senatorial Results
 </h4>
 <p>Let us look at the senatorial candidates. Let us total up the votes by candidate and see the top 12 winners.</p>
-<table class="table">
+<table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Index</th>
@@ -1138,7 +1191,7 @@ Looking at Senatorial Results
 </table>
 <p>Let’s visualize this with a plot:</p>
 <div class="cell" data-execution_count="19">
-<details>
+<details class="code-fold">
 <summary>Code to plot top senators by vote</summary>
 <div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">15</span>,<span class="dv">8</span>))</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({<span class="st">'font.size'</span>: <span class="dv">14</span>})</span>
@@ -1151,7 +1204,7 @@ Looking at Senatorial Results
 <div class="quarto-figure quarto-figure-left">
 <figure class="figure">
 <p><img src="image7-top12.png" class="img-fluid figure-img"></p>
-<p></p><figcaption class="figure-caption">FIGURE:Top 12 senators by vote</figcaption><p></p>
+<figcaption>FIGURE:Top 12 senators by vote</figcaption>
 </figure>
 </div>
 <h4 class="anchored">
@@ -1162,7 +1215,7 @@ Top Senator Per Region
 <p>For the Mindanao regions, the top candidate is <strong>Bong Go</strong>, former special assistant to President Duterte, who is from Mindanao.</p>
 <p>These show that Philippine politics is <strong>very regional in nature</strong>. Voters will naturally support their hometown candidate, regardless of the issues surrounding that candidate.</p>
 <div class="cell" data-execution_count="20">
-<details>
+<details class="code-fold">
 <summary>Code to get top senator by region and the associated number of votes</summary>
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>df_senator_region <span class="op">=</span> df_senators.groupby(</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    [<span class="st">'region'</span>, <span class="st">'candidate_name'</span>]).agg({<span class="st">'votes_per_province'</span>: <span class="bu">sum</span>})</span>
@@ -1173,7 +1226,7 @@ Top Senator Per Region
 <span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>df_senator_region</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<table class="table">
+<table class="caption-top table">
 <thead>
 <tr class="header">
 <th style="text-align: right;"></th>
@@ -1313,14 +1366,14 @@ Top Senator Per Region
 </tbody>
 </table>
 <div class="cell" data-execution_count="21">
-<details>
+<details class="code-fold">
 <summary>Code to get top senator by region and the associated number of votes</summary>
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>(df_senator_region[df_senator_region[<span class="st">'Rank'</span>] <span class="op">==</span> <span class="dv">1</span>].reset_index().groupby(</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Candidate Name'</span>)[<span class="st">'Rank'</span>].<span class="bu">sum</span>().to_frame().sort_values(by<span class="op">=</span><span class="st">'Rank'</span>)</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a> .reset_index())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<table class="table">
+<table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Candidate Name</th>
@@ -1347,7 +1400,7 @@ Top Senator Per Region
 </tbody>
 </table>
 <div class="cell" data-execution_count="22">
-<details>
+<details class="code-fold">
 <summary>Code</summary>
 <div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a> fig, ax <span class="op">=</span> plt.subplots()</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>(df_senator_region[df_senator_region[<span class="st">'Rank'</span>] <span class="op">==</span> <span class="dv">1</span>].reset_index().groupby(</span>
@@ -1359,7 +1412,7 @@ Top Senator Per Region
 <div class="quarto-figure quarto-figure-left">
 <figure class="figure">
 <p><img src="image8-rank.png" class="img-fluid figure-img"></p>
-<p></p><figcaption class="figure-caption">FIGURE: Instances of candidate ranking 1 per province</figcaption><p></p>
+<figcaption>FIGURE: Instances of candidate ranking 1 per province</figcaption>
 </figure>
 </div>
 <p>As we can see, Cynthia Villar was ranked 1st 10 times, followed by Bong Go at 5 times, Imee Marcos at 2 times, and Grace Poe 1 time.</p>
@@ -1377,7 +1430,7 @@ Partito Demokratiko Pilipino Lakas ng Bayan (PDP-Laban)
 </li></ol>
 <p>We looked at the <font color="BF5209">dominant or majority political party</font> per administrative region, and identify if any regions have any affiliations to a certain party.</p>
 <div class="cell" data-execution_count="23">
-<details>
+<details class="code-fold">
 <summary>Code to retrieve top Party Per Region</summary>
 <div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>df_party <span class="op">=</span> df_senators.groupby([<span class="st">'region_raw'</span>, <span class="st">'party_name'</span>]).agg({</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">'votes_per_province'</span>: <span class="bu">sum</span>})</span>
@@ -1391,7 +1444,7 @@ Partito Demokratiko Pilipino Lakas ng Bayan (PDP-Laban)
 </details>
 </div>
 <p>This is the resulting table:</p>
-<table class="table">
+<table class="caption-top table">
 <colgroup>
 <col style="width: 16%">
 <col style="width: 68%">
@@ -1494,7 +1547,7 @@ Partito Demokratiko Pilipino Lakas ng Bayan (PDP-Laban)
 </table>
 <p>Next, let us generate the code to create a map with majority winners.</p>
 <div class="cell" data-execution_count="24">
-<details>
+<details class="code-fold">
 <summary>Code to create a map of majority winners</summary>
 <div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>merged <span class="op">=</span> ph0.merge(df_leading_party, left_on<span class="op">=</span><span class="st">'region'</span>, right_on<span class="op">=</span><span class="st">'Region'</span>)</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> <span class="dv">18</span></span>
@@ -1518,7 +1571,7 @@ Partito Demokratiko Pilipino Lakas ng Bayan (PDP-Laban)
 <div class="quarto-figure quarto-figure-left">
 <figure class="figure">
 <p><img src="image9-mapmajority.png" class="img-fluid figure-img"></p>
-<p></p><figcaption class="figure-caption">FIGURE: Top Party by Region</figcaption><p></p>
+<figcaption>FIGURE: Top Party by Region</figcaption>
 </figure>
 </div>
 <p>We can clearly see a voting bias of each region.</p>
@@ -1531,7 +1584,7 @@ Step 5: Finding the Dominant Coalition Per Region
 <p>Aside from individual candidates and parties, we also looked at the <strong>dominant coalition per region</strong> by counting the number of senate seats obtained by each coalition. The results indicate that HNP gained a majority of the seats across all regions, especially in Mindanao.</p>
 <p>The only regions where HNP did not gain a solid majority are in Bicol Region (Region V) and Eastern Visayas (Region VI), known bailwicks of the Liberal Party. Below we created a function to get the number of seats won per coalition per region, and the associated map. The more seats won, the darker the color.</p>
 <div class="cell" data-execution_count="25">
-<details>
+<details class="code-fold">
 <summary>Function for get_coalition_sets()</summary>
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_coalition_seats():</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
@@ -1575,7 +1628,7 @@ Step 5: Finding the Dominant Coalition Per Region
 </details>
 </div>
 <div class="cell" data-execution_count="26">
-<details>
+<details class="code-fold">
 <summary>Code to merge coalition dataframe and coalition_seat_counts, code to display heat map.</summary>
 <div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>coalition <span class="op">=</span> get_coalition_seats()</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>merged <span class="op">=</span> ph0.merge(coalition[[</span>
@@ -1591,7 +1644,7 @@ Step 5: Finding the Dominant Coalition Per Region
 <div class="quarto-figure quarto-figure-left">
 <figure class="figure">
 <p><img src="image10-hnp.png" class="img-fluid figure-img"></p>
-<p></p><figcaption class="figure-caption">FIGURE: Number of HNP Senate Seats Won</figcaption><p></p>
+<figcaption>FIGURE: Number of HNP Senate Seats Won</figcaption>
 </figure>
 </div>
 <h3 class="anchored">
@@ -1601,7 +1654,7 @@ Step 6: Is Demographics Related To Voting Preferences?
 <p>The <code>get_census_religion</code> loads the imporant columns and rows from sheet <code>T8</code>. It also adds an additional column based on the region. Similarly, the <code>get_census_education</code> loads the imporant columns and rows from sheet <code>T11</code>. It also aggregates each individual years experience column into a singular cumulative column.</p>
 <p>Finally, the <code>read_census_files</code> aggregates the 2016 regional data into singular dataframe by using <code>get_census_religion</code> and <code>get_census_education</code> functions. To extract only the regional files, the <code>read_census_files</code> uses regex to get filenames with only underscores in the beginning (this is an indicator of regional data).</p>
 <div class="cell" data-execution_count="27">
-<details>
+<details class="code-fold">
 <summary>Function for get_censis_religion()</summary>
 <div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_census_religion(path):</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
@@ -1631,7 +1684,7 @@ Step 6: Is Demographics Related To Voting Preferences?
 </details>
 </div>
 <div class="cell" data-execution_count="28">
-<details>
+<details class="code-fold">
 <summary>Function for get_census_education()</summary>
 <div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_census_education(path):</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
@@ -1667,7 +1720,7 @@ Step 6: Is Demographics Related To Voting Preferences?
 </details>
 </div>
 <div class="cell" data-execution_count="29">
-<details>
+<details class="code-fold">
 <summary>Function for get_census_files()</summary>
 <div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> read_census_files(path):</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">'''</span></span>
@@ -1701,7 +1754,7 @@ Step 6: Is Demographics Related To Voting Preferences?
 </details>
 </div>
 <div class="cell" data-execution_count="30">
-<details>
+<details class="code-fold">
 <summary>Code to execute get_census_education amd get_census_religion</summary>
 <div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>census_path <span class="op">=</span> <span class="st">'/mnt/data/public/census/*'</span></span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>census_dict <span class="op">=</span> read_census_files(census_path)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -1713,7 +1766,7 @@ Step 6.1: Is literacy rate related to voting preference?
 <p>We looked at the number of seats obtained by each coalition per region, then correlated it to literacy rate. Education information was obtained from the 2015 Census data.</p>
 <p>We looked at the literacy rate <span class="math inline">\(\frac{n_{educated}}{n_{total}}\)</span> of each administrative region:</p>
 <div class="cell" data-execution_count="31">
-<details>
+<details class="code-fold">
 <summary>Function for get_education_percent()</summary>
 <div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_education_percent():</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">'''</span></span>
@@ -1734,7 +1787,7 @@ Step 6.1: Is literacy rate related to voting preference?
 </details>
 </div>
 <div class="cell" data-execution_count="32">
-<details>
+<details class="code-fold">
 <summary>Function for get_agg_education_percent()</summary>
 <div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_agg_education_percent():</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">'''</span></span>
@@ -1762,14 +1815,14 @@ Step 6.1: Is literacy rate related to voting preference?
 </details>
 </div>
 <div class="cell" data-execution_count="33">
-<details>
+<details class="code-fold">
 <summary>Code to run get_agg_education_percent()</summary>
 <div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>df_educ <span class="op">=</span> get_agg_education_percent()</span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>df_educ</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
 <p>The output table shows the literacy table per region. The main columns shows the percentage that are <code>educated</code>, <code>not_educated</code> and <code>unknown</code>.</p>
-<table class="table">
+<table class="caption-top table">
 <thead>
 <tr class="header">
 <th>region</th>
@@ -1891,7 +1944,7 @@ Step 6.1: Is literacy rate related to voting preference?
 </table>
 <p>We then checked if the number of seats obtained by each coalition is correlated to the literacy rate of that region. First, we obtained the number of seats obtained by each coalition per region:</p>
 <div class="cell" data-execution_count="34">
-<details>
+<details class="code-fold">
 <summary>Function for get_coalition_rank()</summary>
 <div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_coalition_rank():</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
@@ -1916,7 +1969,7 @@ Step 6.1: Is literacy rate related to voting preference?
 </div>
 <p>We then merge this with the education dataframe, then get the correlation by using python’s <code>corr</code> method:</p>
 <div class="cell" data-execution_count="35">
-<details>
+<details class="code-fold">
 <summary>Code to run get_agg_education_percent() and create a a correlation graph.</summary>
 <div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>df_coal_educ <span class="op">=</span> get_agg_education_percent().set_index(<span class="st">'region'</span>).join(get_coalition_rank())</span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>df_coal_educ[<span class="st">'Educated'</span>] <span class="op">=</span> df_coal_educ[<span class="st">'educated'</span>]</span>
@@ -1929,7 +1982,7 @@ Step 6.1: Is literacy rate related to voting preference?
 <div class="quarto-figure quarto-figure-left">
 <figure class="figure">
 <p><img src="image11-correlation.png" class="img-fluid figure-img"></p>
-<p></p><figcaption class="figure-caption">FIGURE: Correlation Matrix between Education and Coalition</figcaption><p></p>
+<figcaption>FIGURE: Correlation Matrix between Education and Coalition</figcaption>
 </figure>
 </div>
 <p>The Census and election data show that the voting preference of a region has no correlation with its literacy rate. We now look at religion to see if it has a correlation with the voting preference.</p>
@@ -1939,7 +1992,7 @@ Step 6.2: Is literacy rate related to voting preference?
 <p>We also looked into the religious affiliation per region, and checked if it is correlatd with voting preference.</p>
 <p>First, we obtained the distribution of religions per region from the Census data:</p>
 <div class="cell" data-execution_count="36">
-<details>
+<details class="code-fold">
 <summary>Function for get_religion_percent()</summary>
 <div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_religion_percent():</span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
@@ -1963,14 +2016,14 @@ Step 6.2: Is literacy rate related to voting preference?
 </div>
 <p>We then merged the religion census data with the coalition ranking data to check if religion has correlation with the number of seats obtained by each coalition:</p>
 <div class="cell" data-execution_count="37">
-<details>
+<details class="code-fold">
 <summary>Joining the coalition rank dataframe with the output from the get_religion_percent() function.</summary>
 <div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>df_coal_rel <span class="op">=</span> get_religion_percent().join(get_coalition_rank())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
 <p>From getting the correlation of the religion data with the number of seats per coalition, it is apparent that the Voting preference of a region has <strong>no correlation with its religious affiliation</strong>.</p>
 <div class="cell" data-execution_count="38">
-<details>
+<details class="code-fold">
 <summary>Code to get a correlation graph between Religion and Top Coalition Party.</summary>
 <div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>df_coal_rel[<span class="st">'Roman Catholic'</span>] <span class="op">=</span> df_coal_rel[<span class="st">'religion_pct_Roman Catholic, including Catholic Charismatic'</span>]</span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>df_coal_rel[<span class="st">'Islam'</span>] <span class="op">=</span> df_coal_rel[<span class="st">'religion_pct_Islam'</span>]</span>
@@ -1984,7 +2037,7 @@ Step 6.2: Is literacy rate related to voting preference?
 <div class="quarto-figure quarto-figure-left">
 <figure class="figure">
 <p><img src="image12-correlation.png" class="img-fluid figure-img"></p>
-<p></p><figcaption class="figure-caption">FIGURE: Correlation Matrix between Religion and Coalition</figcaption><p></p>
+<figcaption>FIGURE: Correlation Matrix between Religion and Coalition</figcaption>
 </figure>
 </div>
 <h2 class="anchored" data-anchor-id="next-let-us-examine-the-obtained-dataset-with-actual-election-results.">
@@ -2020,6 +2073,150 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }
   }
   toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
   const icon = "";
   const anchorJS = new window.AnchorJS();
   anchorJS.options = {
@@ -2035,18 +2232,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }
     return false;
   }
-  const clipboard = new window.ClipboardJS('.code-copy-button', {
-    text: function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
-        }
-      }
-      return codeEl.innerText;
-    }
-  });
-  clipboard.on('success', function(e) {
+  const onCopySuccess = function(e) {
     // button target
     const button = e.trigger;
     // don't keep focus
@@ -2078,11 +2264,53 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }, 1000);
     // clear code selection
     e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
   });
-  function tippyHover(el, contentFn) {
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/sandrosilva\.site");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+          // target, if specified
+          link.setAttribute("target", "_blank");
+          if (link.getAttribute("rel") === null) {
+            link.setAttribute("rel", "noopener");
+          }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
     const config = {
       allowHTML: true,
-      content: contentFn,
       maxWidth: 500,
       delay: 100,
       arrow: false,
@@ -2092,8 +2320,17 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       interactive: true,
       interactiveBorder: 10,
       theme: 'quarto',
-      placement: 'bottom-start'
+      placement: 'bottom-start',
     };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
     window.tippy(el, config); 
   }
   const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
@@ -2105,7 +2342,129 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       try { href = new URL(href).hash; } catch {}
       const id = href.replace(/^#\/?/, "");
       const note = window.document.getElementById(id);
-      return note.innerHTML;
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
     });
   }
       let selectedAnnoteEl;
@@ -2149,6 +2508,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             }
             div.style.top = top - 2 + "px";
             div.style.height = height + 4 + "px";
+            div.style.left = 0;
             let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
             if (gutterDiv === null) {
               gutterDiv = window.document.createElement("div");
@@ -2174,6 +2534,32 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
         });
         selectedAnnoteEl = undefined;
       };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
       // Attach click handler to the DT
       const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
       for (const annoteDlNode of annoteDls) {
@@ -2234,7 +2620,22 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 });
 </script>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Sandro Luis R. Silva</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
 
 
 
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

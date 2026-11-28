@@ -1,0 +1,14 @@
+# Settings shared by every post in writing/
+
+# Save code outputs so the site can be rebuilt without re-running notebooks
+freeze: true
+
+title-block-banner: false
+date-format: "MMM D, YYYY"
+toc: true
+toc-location: right
+code-fold: true
+code-summary: "Show code"
+format:
+  html:
+    fig-align: center

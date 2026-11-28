@@ -1,0 +1,15 @@
+---
+title: "Writing"
+description: "Notes on finance, markets, and investing — with the data behind them."
+listing:
+  contents: writing
+  sort: "date desc"
+  type: default
+  fields: [date, title, description]
+  date-format: "MMM D, YYYY"
+  categories: true
+  sort-ui: false
+  filter-ui: false
+  feed: true
+  page-size: 20
+---

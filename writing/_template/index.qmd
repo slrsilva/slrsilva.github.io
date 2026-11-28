@@ -1,0 +1,42 @@
+---
+# HOW TO USE THIS TEMPLATE
+# 1. Copy this whole folder to writing/YYYY-MM-DD-short-name/
+#    (folders starting with "_" are ignored, so this one never gets published)
+# 2. Fill in the fields below and write your post.
+# 3. Run `quarto render` (or ask Claude to) and push.
+
+title: "Post title"
+description: "One-sentence summary shown in the post list."
+date: 2026-01-01
+categories: [finance]        # e.g. markets, investing, personal-finance, portfolio, macro, python
+image: thumbnail.png         # optional, used for link previews
+draft: true                  # remove this line when the post is ready to publish
+# jupyter: python3           # uncomment if the post runs Python code
+---
+
+## The question
+
+What are you trying to figure out, and why does it matter?
+
+## The data
+
+Where the data comes from and how you prepared it.
+
+```{python}
+#| eval: false
+import pandas as pd
+import yfinance as yf
+
+prices = yf.download(["SPY", "TLT"], start="2015-01-01")["Close"]
+returns = prices.pct_change().dropna()
+returns.describe()
+```
+
+## What I found
+
+Charts, tables, and the key takeaways.
+
+## Takeaways
+
+- Point one
+- Point two

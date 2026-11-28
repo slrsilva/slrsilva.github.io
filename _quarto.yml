@@ -1,32 +1,58 @@
 project:
   type: website
   output-dir: docs
+  # Files Quarto doesn't discover on its own (PDFs shown in iframes, etc.)
+  # are copied into the published site so a rebuild never drops them.
+  resources:
+    - documents/*.pdf
+    - "posts/**/*.pdf"
 
 website:
-  title: "Sandro Luis R. Silva"
+  title: "Sandro Silva"
+  site-url: https://sandrosilva.site
+  description: "Finance, markets, and data — notes and projects by Sandro Luis R. Silva."
   favicon: "images/profile.png"
   google-analytics: "G-9FYFKWYLVG"
   twitter-card: true
+  open-graph: true
+  page-navigation: false
+  back-to-top-navigation: false
 
   navbar:
+    background: light
+    collapse-below: md
     left:
-      - text: Home
-        href: index.qmd
+      - text: Writing
+        href: writing.qmd
       - text: Projects
-        href: projects.qmd  
+        href: projects.qmd
       - text: Resume
         href: resume.qmd
-
     right:
+      - icon: linkedin
+        href: https://www.linkedin.com/in/silva-sandroluis/
+        aria-label: LinkedIn
       - icon: github
-        href: https://github.com/slrsilva/slrsilva.github.io
-      # - icon: twitter
-      #   href: https://twitter.com
+        href: https://github.com/slrsilva
+        aria-label: GitHub
+      - icon: rss
+        href: writing.xml
+        aria-label: RSS feed
+
+  page-footer:
+    left: "© 2026 Sandro Luis R. Silva"
+    right: "Built with [Quarto](https://quarto.org)"
+
 format:
   html:
-    theme: 
-      - journal
-      - custom-styles.scss
-
-
-
+    theme:
+      light: [cosmo, theme-light.scss, custom-styles.scss]
+      dark: [cosmo, theme-dark.scss, custom-styles.scss]
+    mainfont: Inter
+    monofont: "JetBrains Mono"
+    fontsize: 1rem
+    linestretch: 1.7
+    toc: false
+    smooth-scroll: true
+    link-external-newwindow: true
+    highlight-style: github

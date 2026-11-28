@@ -1,73 +1,41 @@
 ---
-title: "About"
+pagetitle: "Sandro Silva — Finance, markets & data"
+description: "Analytics professional in energy and finance, writing about markets, money, and data."
 image: "images/profile.png"
-about:
-  template: trestles
-  links:
-    - icon: mailbox
-      text: Email
-      href: mailto:silva.sandroluis@gmail.com
-    - icon: linkedin
-      text: LinkedIn
-      href: https://www.linkedin.com/in/silva-sandroluis/
-    - icon: github
-      text: Github
-      href: https://github.com/slrsilva  
-
-editor: 
-  render-on-save: true
-
-website:
-  favicon: "images/profile.png"
+listing:
+  id: recent
+  contents:
+    - writing
+    - posts
+  sort: "date desc"
+  type: default
+  max-items: 6
+  fields: [date, title, description]
+  date-format: "MMM YYYY"
+  sort-ui: false
+  filter-ui: false
+  feed: false
 ---
 
-<!-- :::{#hero-heading} -->
+::: {.hero}
+![](images/profile.png){.hero-avatar fig-alt="Sandro Silva"}
 
-<h2> Hello, World! </h2>
-<p class='aboutme'>
-This website will be where I share my journey of mastering the art and science of data science and analytics, showcasing my past projects, and writing about the topics that I find truly fascinating. So, please stay tuned and let's explore this exciting world together!
-</p>
+# Sandro Silva
 
-<h2> About Me </h2>
-<div class='aboutme'>
-With over 8 years of experience in the energy and financial industries as an Analytics Officer, I have a proven track record of developing portfolio optimization tools, conducting financial and risk analysis, and providing data-driven recommendations. Through my proficiency in Python and other data analytics tools, I have streamlined data collection, mining, and wrangling, developed data-informed suggestions and reports, and successfully communicated my insights to a range of stakeholders. 
+[Analytics in energy and finance. Writing about markets, money, and data.]{.hero-tagline}
 
+I've spent over 8 years in the energy and financial industries building portfolio optimization tools, running financial and risk analysis, and turning data into recommendations. This is where I write about finance and markets, and share the projects I build along the way.
 
-My career has been focused on solving complex multidisciplinary problems, and I have developed a strong interest in data science as a tool to solve real-world business and policy problems. I am actively pursuing opportunities to utilize and enhance my data science and analytical skills, with a focus on improving business analytics and data science practices.
-</div>
+::: {.hero-links}
+[Email](mailto:silva.sandroluis@gmail.com) [LinkedIn](https://www.linkedin.com/in/silva-sandroluis/) [GitHub](https://github.com/slrsilva) [Resume](resume.qmd)
+:::
+:::
 
+::: {.section-label}
+Recent
+:::
 
+::: {#recent}
+:::
 
-# Education
-
-<strong> M.Sc., Data Science </strong><br>
-<p class='institute'>Asian Insitute of Management -- Manila, Philippines</p>
-<p class='year'>2019 - 2020</p>
-
-
-<strong> B.A., Double Major in Economics and Mathematics </strong><br>
-<p class='institute'>College of the Holy Cross -- Massachusetts, USA</p>
-<p class='year'>2009 - 2013</p>
-
-# Experience
-
-<strong> Analytis and Optimization Manager </strong><br>
-<p class='company'>Aboitiz Power Corporation</p>
-
-<strong> Data Analytics and Digital Solutions Manager </strong><br>
-<p class='company'>TeaM Energy Corporation</p>
-
-<strong> Financial Risk Consultant </strong><br>
-<p class='company'>AIA Philippines</p>
-
-<strong> Innovations Programs Manager </strong><br>
-<p class='company'>Aboitiz Power Corporation</p>
-
-<strong> Margin Optimization Specialist </strong><br>
-<p class='company'>Aboitiz Power Corporation</p>
-
-<strong> Market Analyst</strong><br>
-<p class='company'>Aboitiz Power Corporation</p>
-
-
-
+[All writing →](writing.qmd) &nbsp;·&nbsp; [All projects →](projects.qmd)
