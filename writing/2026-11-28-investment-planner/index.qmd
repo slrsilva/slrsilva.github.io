@@ -147,7 +147,9 @@ viewof realView = Inputs.toggle({label: "Show in today's money (adjusted for inf
 {
   const bins = d3.bin().thresholds(28).value(d => d.cagr)(windows);
   const zone = x => x < byName.Bear.hist ? 0 : x <= byName.Bull.hist ? 1 : 2;
-  const bars = bins.map(b => ({x1: b.x0, x2: b.x1, n: b.length, z: zone((b.x0 + b.x1) / 2)}));
+  const bars = bins.map(b => ({x1: b.x0, x2: b.x1, n: b.length, z: zone((b.x0 + b.x1) / 2),
+    starts: b.map(d => `${d.start}–${d.start + years - 1}`)}));
+  const listYears = a => a.length <= 6 ? a.join("\n") : [...a.slice(0, 6), `+ ${a.length - 6} more`].join("\n");
   return Plot.plot({
     width,
     height: 260,
@@ -159,7 +161,7 @@ viewof realView = Inputs.toggle({label: "Show in today's money (adjusted for inf
     y: {label: "Stretches", grid: true},
     marks: [
       Plot.rectY(bars, {x1: "x1", x2: "x2", y: "n", fill: d => colors[d.z], fillOpacity: 0.35, insetLeft: 1, insetRight: 1, rx: 3,
-        tip: true, title: d => `${(d.x1 * 100).toFixed(1)}–${(d.x2 * 100).toFixed(1)}% a year\n${d.n} stretches`}),
+        tip: true, title: d => `${(d.x1 * 100).toFixed(1)}–${(d.x2 * 100).toFixed(1)}% a year · ${d.n} stretch${d.n === 1 ? "" : "es"}\n${listYears(d.starts)}`}),
       Plot.ruleY([0], {stroke: ink.muted}),
       Plot.ruleX(scenarios, {x: "hist", stroke: d => d.color, strokeWidth: 2.5}),
       Plot.text(scenarios.filter(d => d.name !== "Base"), {x: "hist", text: d => `${d.name} ${(d.hist * 100).toFixed(1)}%`, frameAnchor: "top", dy: -12, fill: ink.text, fontWeight: 600}),
@@ -171,7 +173,7 @@ viewof realView = Inputs.toggle({label: "Show in today's money (adjusted for inf
 
 ```{ojs}
 //| echo: false
-html`<p>There have been ${windows.length} stretches of ${years} years since 1928. <strong>Bear</strong> is the 20th percentile, so only 1 in 5 stretches did worse. <strong>Base</strong> is the median, the middle of the pack. <strong>Bull</strong> is the 80th percentile, beaten only 1 time in 5. All figures are after inflation.</p>`
+html`<p class="chart-note"><strong>How to read this:</strong> each bar counts how many of the ${windows.length} stretches of ${years} years since 1928 earned that average yearly return after inflation. Hover a bar to see which years. <strong>Bear</strong> is the 20th percentile (1 in 5 did worse), <strong>Base</strong> the median, and <strong>Bull</strong> the 80th percentile (1 in 5 did better). The wider the bars spread, the more your start date matters. Try a shorter horizon to see it widen, or a longer one to see it narrow.</p>`
 ```
 
 ## The full numbers

@@ -192,6 +192,8 @@ a { text-decoration: none; }
 .aboutme { font-size: 1rem; }
 
 // ---------- Interactive posts ----------
+.chart-note { font-size: 0.8rem; line-height: 1.55; color: $text-muted; margin-top: 0.25rem; strong { color: $body-color; font-weight: 600; } }
+
 .aside-note {
   border-left: 3px solid $border-color;
   padding: 0.2rem 0 0.2rem 1rem;
