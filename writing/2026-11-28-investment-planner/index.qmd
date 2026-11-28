@@ -42,9 +42,12 @@ All returns here are **real returns**: what the S&P 500 earned **after inflation
 Your plan
 :::
 
+::: {.usd-note}
+**All amounts are in US dollars (USD).** The returns come from the S&P 500, which is priced in dollars. If you save in pesos, convert your numbers to dollars first.
+:::
+
 ```{ojs}
 //| echo: false
-viewof currency = Inputs.radio(["$", "₱"], {label: "Currency", value: "$"})
 viewof initial = amountInput({label: "Starting amount", value: 10000})
 viewof contribution = amountInput({label: "Regular contribution", value: 500})
 viewof frequency = Inputs.select(new Map([["Every month", 12], ["Every quarter", 4], ["Every year", 1]]), {label: "How often", value: 12})
@@ -246,11 +249,13 @@ Use this tool as a compass, not a map. Revisit your plan every year or whenever 
 //| output: false
 data = FileAttachment("sp500_annual.csv").csv({typed: true})
 
+currency = "$"
+
 // Money input: shows commas as you type, plus a plain-words hint ("1.2 million")
 function amountInput({label, value = 0}) {
   const input = html`<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false">`;
   const hint = html`<span class="amount-hint"></span>`;
-  const form = html`<form class="oi-amount amount-input"><label>${label}</label><div class="amount-row">${input}${hint}</div></form>`;
+  const form = html`<form class="oi-amount amount-input"><label>${label}</label><div class="amount-row"><span class="amount-field"><span class="amount-prefix">US$</span>${input}</span>${hint}</div></form>`;
   const withCommas = d3.format(",");
   const words = v => v >= 1e9 ? `${+(v / 1e9).toFixed(2)} billion`
     : v >= 1e6 ? `${+(v / 1e6).toFixed(2)} million`

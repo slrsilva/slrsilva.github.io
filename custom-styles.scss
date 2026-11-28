@@ -401,3 +401,15 @@ figure svg[class^="plot-"], svg[class^="plot-"] { color: $body-color; background
   padding: 0.7rem 1rem; margin: 1.25rem 0; font-size: 0.95rem;
   p { margin: 0; }
 }
+
+// Planner: dollars note and "US$" prefix inside money inputs
+.usd-note {
+  background: rgba(61, 90, 140, 0.08); border-left: 4px solid var(--bh-blue);
+  padding: 0.55rem 0.8rem; margin: 0 0 1rem; font-size: 0.85rem; line-height: 1.5;
+  p { margin: 0; }
+}
+.amount-input .amount-field { position: relative; display: inline-flex; align-items: center; }
+.amount-input .amount-prefix {
+  position: absolute; left: 0.6rem; font-size: 0.85rem; font-weight: 600; color: $text-muted; pointer-events: none;
+}
+.amount-input .amount-field input[type=text] { padding-left: 2.6rem !important; }
