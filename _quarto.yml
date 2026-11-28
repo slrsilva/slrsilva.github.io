@@ -4,7 +4,6 @@ project:
   # Files Quarto doesn't discover on its own (PDFs shown in iframes, etc.)
   # are copied into the published site so a rebuild never drops them.
   resources:
-    - documents/*.pdf
     - "posts/**/*.pdf"
 
 website:

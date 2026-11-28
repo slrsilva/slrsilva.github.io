@@ -3,8 +3,6 @@ title: "Resume"
 title-block-banner: false
 ---
 
-[Download PDF](documents/Sandro_Silva_Resume_202304_v2.pdf){.btn .btn-outline-primary .btn-sm}
-
 ## Experience
 
 ::: {.cv-item}
@@ -55,7 +53,3 @@ title-block-banner: false
 [College of the Holy Cross — Massachusetts, USA]{.cv-org}<br>
 [2009 – 2013]{.cv-year}
 :::
-
-## Full resume
-
-<iframe class="resume-frame" src="documents/Sandro_Silva_Resume_202304_v2.pdf" title="Resume PDF"></iframe>
