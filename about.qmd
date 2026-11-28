@@ -13,7 +13,7 @@ aliases:
 
 [Analytics and data science in the power and banking industries.]{.hero-tagline}
 
-I use data science and analytics to solve problems in the power and banking industries, from forecasting and optimization to risk analysis. This site is my sandbox for learning. It's where I test out ideas, mostly around finance and data, and where I try out new technologies like AI and Claude along the way.
+I use data science and analytics to solve problems in the power and banking industries, from forecasting and optimization to risk analysis. Today I work in investment strategy and research. This site is my sandbox for learning. It's where I test out ideas, mostly around finance and data, and where I try out new technologies like AI and Claude along the way.
 
 ::: {.hero-links}
 [Email](mailto:silva.sandroluis@gmail.com) [LinkedIn](https://www.linkedin.com/in/silva-sandroluis/) [GitHub](https://github.com/slrsilva) [Experience](#experience)
@@ -23,8 +23,9 @@ I use data science and analytics to solve problems in the power and banking indu
 ## Experience {#experience}
 
 ::: {.cv-item}
-[Research Specialist]{.cv-role}<br>
-[BDO Private Bank]{.cv-org}
+[Investment Strategy and Research Specialist]{.cv-role}<br>
+[BDO Private Bank]{.cv-org}<br>
+[Sept 2023 – present]{.cv-year}
 :::
 
 ::: {.cv-item}
