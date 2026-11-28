@@ -198,27 +198,27 @@ html`<div class="table-scroll"><table class="table planner-table">
 
 ## Caveats and limitations
 
-This tool is a simplified picture, and a few of its limits are worth knowing:
-
-- **History isn't a forecast.** The scenarios come from 98 years of the US stock market, one of the best-performing markets in the world. The future may be kinder or harsher.
-- **Real markets are bumpy.** Each scenario assumes one steady return every year. In reality, a crash right before or after you retire can hurt far more than the same crash 20 years earlier.
-- **It assumes 100% stocks.** Most real portfolios also hold bonds or cash, which lowers both the ups and the downs.
-- **Taxes, fees and currency aren't included.** Taxes on dividends and gains, advisory or platform fees, and the exchange rate (if you invest in US funds but spend in pesos) can all reduce what you keep.
-- **Retirement is simplified.** It ignores pensions, SSS or other income, healthcare costs, and spending that changes as you age.
-- **It assumes perfect discipline.** In real life, people pause contributions or sell in a panic, and that costs more than any fee.
+- **The past isn't a forecast.** This uses 98 years of US stocks, one of the world's best markets. The future could be better or worse.
+- **Real markets are bumpy.** The scenarios assume a steady return. A crash near retirement hurts far more than one decades earlier.
+- **It's all stocks.** Most portfolios also hold bonds or cash, which smooths the ride.
+- **It's in US dollars.** The returns are for the S&P 500, measured in dollars. If you invest from the Philippines, moves in the peso–dollar exchange rate (FX) can add to or take away from your returns, so factor that in.
+- **No taxes, fees or currency.** All three can cut what you keep, especially if you invest in dollars but spend in pesos.
+- **Retirement is simplified.** It leaves out pensions, SSS, healthcare costs and changing spending.
+- **It assumes you stay the course.** Pausing contributions or panic-selling often costs more than any fee.
 
 ## Everyone's journey is different
 
-There's no single "right" number. Your age, income, family, health, goals and comfort with risk all shape what "enough" means for you. Before plugging in numbers, it helps to run through a quick mental checklist and be honest about where you are today:
+Personal finance is, well, personal. What's "enough" for you depends on your age, income, family, health, goals and comfort with risk. Start with an honest check:
 
-- [ ] **Where am I now?** What I own, what I owe, and what I save each month.
-- [ ] **Do I have an emergency fund?** Usually 3–6 months of expenses, kept somewhere safe and easy to reach.
-- [ ] **Have I dealt with high-interest debt?** Paying off a credit card at 30% beats almost any investment return.
-- [ ] **Am I protected?** Health insurance, and life insurance if anyone depends on me.
-- [ ] **What do I actually spend in a year?** That's the starting point for my retirement income goal.
-- [ ] **When do I want to retire, and what kind of life do I want then?**
-- [ ] **How much risk can I take, and how much can I stomach?** Being able to afford a loss and being calm through one are not the same thing.
-- [ ] **What other income will I have?** Pensions, SSS, rental income, a business.
+- [ ] **Where am I now?** What I have, what I owe, and how much I save each month.
+- [ ] **Do I have emergency savings?** Usually 3–6 months of expenses, kept somewhere safe and easy to get.
+- [ ] **Have I paid off costly debt?** Paying off a credit card at 30% is better than almost any investment.
+- [ ] **Am I insured?** Health insurance, and life insurance if someone depends on me.
+- [ ] **How much do I spend in a year?** That's where my retirement goal starts.
+- [ ] **Do I have to pay for school or other obligations?** Tuition, support for parents or family, a home loan, or other big costs before I retire.
+- [ ] **When do I want to retire, and how do I want to live?**
+- [ ] **How much risk can I take?** Affording a loss and staying calm through one are two different things.
+- [ ] **What other income will I have?** Pensions, SSS, rent, a business.
 
 Use this tool as a compass, not a map. Revisit your plan every year or whenever your life changes, and for decisions that matter, talk to a licensed financial professional.
 
