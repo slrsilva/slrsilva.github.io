@@ -394,3 +394,10 @@ figure svg[class^="plot-"], svg[class^="plot-"] { color: $body-color; background
 .callout.callout-style-default { border-left: 6px solid var(--bh-yellow) !important; border-color: var(--bh-ink); }
 .callout .callout-header { background: var(--bh-panel) !important; }
 .callout .callout-icon::before, .callout-note .callout-icon::before { filter: grayscale(1); }
+
+// "Made with" note on posts: soft mustard highlight
+.made-with {
+  background: rgba(220, 184, 95, 0.16); border-left: 4px solid var(--bh-yellow);
+  padding: 0.7rem 1rem; margin: 1.25rem 0; font-size: 0.95rem;
+  p { margin: 0; }
+}

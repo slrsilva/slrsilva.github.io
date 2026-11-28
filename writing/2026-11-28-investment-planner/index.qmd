@@ -6,9 +6,13 @@ categories: [investing, retirement, s&p-500, interactive]
 toc: false
 ---
 
-Working in finance and reading about personal finance, I keep coming back to one question: am I saving enough for retirement?
+Working in private banking and having started to read more about personal finance, I keep coming back to one question: am I saving enough for retirement?
 
 I built this tool to picture how investing a little every month, slowly and consistently, could get me there. Plug in your own numbers and see how the plan holds up in a **bear** market, a **typical** one, and a **bull** run, each drawn from real S&P 500 returns from 1928 through 2025.
+
+::: {.made-with}
+*I built this article and tool with Claude, to kill two birds with one stone. I hadn't been coding in a while, and this was a good excuse to get back into it and try building with AI.*
+:::
 
 ::: {.aside-note}
 This isn't the final word on investing, just a starting point. Before acting on any plan, think about your ability and willingness to take risk, taxes, fees, and anything else in your own situation that a simple calculator can't see.
