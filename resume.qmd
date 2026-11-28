@@ -8,6 +8,11 @@ title-block-banner: false
 ## Experience
 
 ::: {.cv-item}
+[Research Specialist]{.cv-role}<br>
+[BDO Private Bank]{.cv-org}
+:::
+
+::: {.cv-item}
 [Analytics and Optimization Manager]{.cv-role}<br>
 [Aboitiz Power Corporation]{.cv-org}
 :::
