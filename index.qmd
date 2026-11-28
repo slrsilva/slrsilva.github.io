@@ -24,7 +24,7 @@ listing:
 
 [Analytics in energy and finance. Writing about markets, money, and data.]{.hero-tagline}
 
-I've spent over 8 years in the energy and financial industries building portfolio optimization tools, running financial and risk analysis, and turning data into recommendations. This is where I write about finance and markets, and share the projects I build along the way.
+I've spent over 8 years in the energy and financial industries building portfolio optimization tools, running financial and risk analysis, and turning data into recommendations. This site is my sandbox, a place to test out ideas and try things, mostly around finance and data.
 
 ::: {.hero-links}
 [Email](mailto:silva.sandroluis@gmail.com) [LinkedIn](https://www.linkedin.com/in/silva-sandroluis/) [GitHub](https://github.com/slrsilva) [Resume](resume.qmd)
