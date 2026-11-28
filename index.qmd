@@ -1,7 +1,7 @@
 ---
 pagetitle: "Sandro Silva — Finance, markets & data"
 description: "Analytics professional in energy and finance, writing about markets, money, and data."
-image: "images/profile.png"
+image: "images/headshot.jpg"
 listing:
   id: recent
   contents:
@@ -18,7 +18,7 @@ listing:
 ---
 
 ::: {.hero}
-![](images/profile.png){.hero-avatar fig-alt="Sandro Silva"}
+![](images/headshot.jpg){.hero-avatar fig-alt="Sandro Silva"}
 
 # Sandro Silva
 
