@@ -1,12 +1,12 @@
 ---
 title: "Do You Have Enough for Retirement?"
-description: "Plug in your numbers and see how your plan holds up in a bad, typical, and great market, using 95 years of S&P 500 history."
+description: "Plug in your numbers and see how your plan holds up in a bad, typical, and great market, using 98 years of S&P 500 history."
 date: 2026-11-28
 categories: [investing, retirement, s&p-500, interactive]
 toc: false
 ---
 
-Most retirement calculators assume one neat return every year. Markets don't work that way, so this one gives you three futures, each pulled from real S&P 500 history since 1928: a **bear** market, a **typical** one, and a **bull** run.
+Most retirement calculators assume one neat return every year. Markets don't work that way, so this one gives you three futures, each pulled from real S&P 500 returns from 1928 through 2025: a **bear** market, a **typical** one, and a **bull** run.
 
 ::: {.planner-panel}
 ::: {.planner-panel-title}
@@ -157,7 +157,9 @@ html`<div class="table-scroll"><table class="table planner-table">
 ::: {.callout-note collapse="true"}
 ## Method and data
 
-- **Returns** are S&P 500 total returns (price plus reinvested dividends) per calendar year, 1928–2022, computed from Robert Shiller's monthly dataset. Shiller uses monthly average prices, so individual years differ slightly from the official year-end figures. Dividend data after 2022 isn't in the dataset yet, so those years aren't included.
+- **Returns** are S&P 500 total returns (price plus reinvested dividends) for each calendar year, 1928–2025.
+  - **2001–2025:** the actual returns of the iShares Core S&P 500 ETF (IVV), from Yahoo Finance's dividend-adjusted prices. These are what an investor in the fund really earned, after its small fee.
+  - **1928–2000:** IVV didn't exist yet (it launched in May 2000), so these years use the S&P 500 index itself, computed from Robert Shiller's monthly dataset. Shiller uses monthly average prices, so individual years differ slightly from the official year-end figures.
 - **Scenario returns** are the compound annual growth rate of every rolling stretch of your chosen length. Longer stretches mean fewer samples and a narrower spread.
 - **Each scenario uses one steady return every year.** Real markets jump around, and the order of good and bad years matters a lot, especially once you start withdrawing.
 - **What you need** is your yearly income goal divided by your withdrawal rate.
