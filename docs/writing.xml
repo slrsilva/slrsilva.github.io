@@ -63,19 +63,9 @@ background-color: null;
 font-style: inherit;">"$"</span>})</span>
 <span id="cb1-27">viewof initial <span class="op" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">=</span> Inputs<span class="op" style="color: #5E5E5E;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">number</span>([<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">,</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1e10</span>]<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">,</span> {<span class="dt" style="color: #AD0000;
+font-style: inherit;">amountInput</span>({<span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">label</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -89,30 +79,12 @@ font-style: inherit;">value</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">:</span> <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">10000</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">step</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">:</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1000</span>})</span>
+font-style: inherit;">10000</span>})</span>
 <span id="cb1-28">viewof contribution <span class="op" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">=</span> Inputs<span class="op" style="color: #5E5E5E;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">number</span>([<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">,</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1e9</span>]<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">,</span> {<span class="dt" style="color: #AD0000;
+font-style: inherit;">amountInput</span>({<span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">label</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -126,15 +98,7 @@ font-style: inherit;">value</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">:</span> <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">500</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">step</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">:</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">50</span>})</span>
+font-style: inherit;">500</span>})</span>
 <span id="cb1-29">viewof frequency <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> Inputs<span class="op" style="color: #5E5E5E;
@@ -224,19 +188,9 @@ background-color: null;
 font-style: inherit;">1</span>})</span>
 <span id="cb1-31">viewof goal <span class="op" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">=</span> Inputs<span class="op" style="color: #5E5E5E;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">number</span>([<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">,</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1e9</span>]<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">,</span> {<span class="dt" style="color: #AD0000;
+font-style: inherit;">amountInput</span>({<span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">label</span><span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -250,15 +204,7 @@ font-style: inherit;">value</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">:</span> <span class="dv" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">40000</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">,</span> <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">step</span><span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">:</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1000</span>})</span>
+font-style: inherit;">40000</span>})</span>
 <span id="cb1-32">viewof withdrawal <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> Inputs<span class="op" style="color: #5E5E5E;
@@ -2881,8 +2827,495 @@ font-style: inherit;">true</span>})</span>
 <span id="cb8-182"></span>
 <span id="cb8-183"><span class="co" style="color: #5E5E5E;
 background-color: null;
+font-style: inherit;">// Money input: shows commas as you type, plus a plain-words hint ("1.2 million")</span></span>
+<span id="cb8-184"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">amountInput</span>({label<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> value <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>}) {</span>
+<span id="cb8-185">  <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">const</span> input <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">html</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">`&lt;input type="text" inputmode="numeric" autocomplete="off" spellcheck="false"&gt;`</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb8-186">  <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">const</span> hint <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">html</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">`&lt;span class="amount-hint"&gt;&lt;/span&gt;`</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb8-187">  <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">const</span> form <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">html</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">`&lt;form class="oi-amount amount-input"&gt;&lt;label&gt;</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">${</span>label<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">}</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">&lt;/label&gt;&lt;div class="amount-row"&gt;</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">${</span>input<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">}${</span>hint<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">}</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">&lt;/div&gt;&lt;/form&gt;`</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb8-188">  <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">const</span> withCommas <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> d3<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">format</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">","</span>)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb8-189">  <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">const</span> words <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> v <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span> v <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;=</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1e9</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">?</span> <span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">`</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">${</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span>(v <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1e9</span>)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">toFixed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">}</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;"> billion`</span></span>
+<span id="cb8-190">    <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> v <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;=</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1e6</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">?</span> <span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">`</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">${</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span>(v <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1e6</span>)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">toFixed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">}</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;"> million`</span></span>
+<span id="cb8-191">    <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> v <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;=</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1e3</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">?</span> <span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">`</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">${</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span>(v <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1e3</span>)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">toFixed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">}</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;"> thousand`</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">""</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb8-192">  <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">const</span> show <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> v <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span> { form<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">value</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> v<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span> hint<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">textContent</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">words</span>(v)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span> }<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb8-193">  input<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">addEventListener</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"input"</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> () <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span> {</span>
+<span id="cb8-194">    <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">const</span> caret <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> input<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">selectionStart</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">??</span> input<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">value</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">length</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb8-195">    <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">const</span> digitsBefore <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> input<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">value</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">slice</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> caret)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">replace</span>(<span class="ss" style="color: #20794D;
+background-color: null;
+font-style: inherit;">/</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\D</span><span class="ss" style="color: #20794D;
+background-color: null;
+font-style: inherit;">/g</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">""</span>)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">length</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb8-196">    <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">const</span> digits <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> input<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">value</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">replace</span>(<span class="ss" style="color: #20794D;
+background-color: null;
+font-style: inherit;">/</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\D</span><span class="ss" style="color: #20794D;
+background-color: null;
+font-style: inherit;">/g</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">""</span>)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">replace</span>(<span class="ss" style="color: #20794D;
+background-color: null;
+font-style: inherit;">/</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="ss" style="color: #20794D;
+background-color: null;
+font-style: inherit;">0</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+(?</span><span class="ss" style="color: #20794D;
+background-color: null;
+font-style: inherit;">=</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\d)</span><span class="ss" style="color: #20794D;
+background-color: null;
+font-style: inherit;">/</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">""</span>)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">slice</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">13</span>)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb8-197">    <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">const</span> v <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> digits <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">?</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span>digits <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb8-198">    input<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">value</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> digits <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">?</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">withCommas</span>(v) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">""</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb8-199">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">// keep the cursor next to the same digit after commas are added or removed</span></span>
+<span id="cb8-200">    <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">let</span> pos <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> seen <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb8-201">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">while</span> (pos <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&lt;</span> input<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">value</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">length</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&amp;&amp;</span> seen <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&lt;</span> digitsBefore) { <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> (<span class="ss" style="color: #20794D;
+background-color: null;
+font-style: inherit;">/</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\d</span><span class="ss" style="color: #20794D;
+background-color: null;
+font-style: inherit;">/</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">test</span>(input<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">value</span>[pos])) seen<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">++;</span> pos<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">++;</span> }</span>
+<span id="cb8-202">    input<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">setSelectionRange</span>(pos<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> pos)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb8-203">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">show</span>(v)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb8-204">  })<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb8-205">  form<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">addEventListener</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"submit"</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> e <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span> e<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">preventDefault</span>())<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb8-206">  input<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">value</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">withCommas</span>(value)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb8-207">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">show</span>(value)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb8-208">  <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> form<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span>
+<span id="cb8-209">}</span>
+<span id="cb8-210"></span>
+<span id="cb8-211"><span class="co" style="color: #5E5E5E;
+background-color: null;
 font-style: inherit;">// Follow the site's light/dark toggle so chart colors match the theme</span></span>
-<span id="cb8-184">dark <span class="op" style="color: #5E5E5E;
+<span id="cb8-212">dark <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> Generators<span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -2892,7 +3325,7 @@ font-style: inherit;">observe</span>(notify <span class="kw" style="color: #003B
 background-color: null;
 font-weight: bold;
 font-style: inherit;">=&gt;</span> {</span>
-<span id="cb8-185">  <span class="kw" style="color: #003B4F;
+<span id="cb8-213">  <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">const</span> check <span class="op" style="color: #5E5E5E;
@@ -2921,12 +3354,12 @@ background-color: null;
 font-style: inherit;">"quarto-dark"</span>))<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-186">  <span class="fu" style="color: #4758AB;
+<span id="cb8-214">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">check</span>()<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-187">  <span class="kw" style="color: #003B4F;
+<span id="cb8-215">  <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">const</span> obs <span class="op" style="color: #5E5E5E;
@@ -2939,7 +3372,7 @@ background-color: null;
 font-style: inherit;">MutationObserver</span>(check)<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-188">  obs<span class="op" style="color: #5E5E5E;
+<span id="cb8-216">  obs<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -2969,7 +3402,7 @@ background-color: null;
 font-style: inherit;">"class"</span>]})<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-189">  <span class="cf" style="color: #003B4F;
+<span id="cb8-217">  <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">return</span> () <span class="kw" style="color: #003B4F;
@@ -2982,9 +3415,9 @@ background-color: null;
 font-style: inherit;">disconnect</span>()<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-190">})</span>
-<span id="cb8-191"></span>
-<span id="cb8-192">colors <span class="op" style="color: #5E5E5E;
+<span id="cb8-218">})</span>
+<span id="cb8-219"></span>
+<span id="cb8-220">colors <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> dark <span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -3011,7 +3444,7 @@ background-color: null;
 font-style: inherit;">,</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"#2563eb"</span>]</span>
-<span id="cb8-193">ink <span class="op" style="color: #5E5E5E;
+<span id="cb8-221">ink <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> dark <span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -3062,7 +3495,7 @@ background-color: null;
 font-style: inherit;">:</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"#fcfcfa"</span>}</span>
-<span id="cb8-194">scenarioNames <span class="op" style="color: #5E5E5E;
+<span id="cb8-222">scenarioNames <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> [<span class="st" style="color: #20794D;
 background-color: null;
@@ -3075,7 +3508,7 @@ background-color: null;
 font-style: inherit;">,</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Bull"</span>]</span>
-<span id="cb8-195">colorOf <span class="op" style="color: #5E5E5E;
+<span id="cb8-223">colorOf <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="bu" style="color: null;
 background-color: null;
@@ -3095,11 +3528,11 @@ font-weight: bold;
 font-style: inherit;">=&gt;</span> [n<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span> colors[i]]))</span>
-<span id="cb8-196"></span>
-<span id="cb8-197">windows <span class="op" style="color: #5E5E5E;
+<span id="cb8-224"></span>
+<span id="cb8-225">windows <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> {</span>
-<span id="cb8-198">  <span class="kw" style="color: #003B4F;
+<span id="cb8-226">  <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">const</span> out <span class="op" style="color: #5E5E5E;
@@ -3107,7 +3540,7 @@ background-color: null;
 font-style: inherit;">=</span> []<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-199">  <span class="cf" style="color: #003B4F;
+<span id="cb8-227">  <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">for</span> (<span class="kw" style="color: #003B4F;
@@ -3132,7 +3565,7 @@ background-color: null;
 font-style: inherit;">;</span> i<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">++</span>) {</span>
-<span id="cb8-200">    <span class="kw" style="color: #003B4F;
+<span id="cb8-228">    <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">let</span> g <span class="op" style="color: #5E5E5E;
@@ -3142,7 +3575,7 @@ background-color: null;
 font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-201">    <span class="cf" style="color: #003B4F;
+<span id="cb8-229">    <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">for</span> (<span class="kw" style="color: #003B4F;
@@ -3173,7 +3606,7 @@ background-color: null;
 font-style: inherit;">total_return</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-202">    out<span class="op" style="color: #5E5E5E;
+<span id="cb8-230">    out<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -3210,19 +3643,19 @@ background-color: null;
 font-style: inherit;">1</span>})<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-203">  }</span>
-<span id="cb8-204">  <span class="cf" style="color: #003B4F;
+<span id="cb8-231">  }</span>
+<span id="cb8-232">  <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">return</span> out<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-205">}</span>
-<span id="cb8-206"></span>
-<span id="cb8-207">scenarios <span class="op" style="color: #5E5E5E;
+<span id="cb8-233">}</span>
+<span id="cb8-234"></span>
+<span id="cb8-235">scenarios <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> {</span>
-<span id="cb8-208">  <span class="kw" style="color: #003B4F;
+<span id="cb8-236">  <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">const</span> r <span class="op" style="color: #5E5E5E;
@@ -3241,7 +3674,7 @@ background-color: null;
 font-style: inherit;">cagr</span>)<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-209">  <span class="cf" style="color: #003B4F;
+<span id="cb8-237">  <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">return</span> [<span class="fl" style="color: #AD0000;
@@ -3288,15 +3721,15 @@ background-color: null;
 font-style: inherit;">,</span> q)}))<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-210">}</span>
-<span id="cb8-211"></span>
-<span id="cb8-212"><span class="kw" style="color: #003B4F;
+<span id="cb8-238">}</span>
+<span id="cb8-239"></span>
+<span id="cb8-240"><span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">simulate</span>(rate) {</span>
-<span id="cb8-213">  <span class="kw" style="color: #003B4F;
+<span id="cb8-241">  <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">const</span> f <span class="op" style="color: #5E5E5E;
@@ -3312,7 +3745,7 @@ background-color: null;
 font-style: inherit;">100</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-214">  <span class="kw" style="color: #003B4F;
+<span id="cb8-242">  <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">const</span> pr <span class="op" style="color: #5E5E5E;
@@ -3340,7 +3773,7 @@ background-color: null;
 font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-215">  <span class="kw" style="color: #003B4F;
+<span id="cb8-243">  <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">let</span> bal <span class="op" style="color: #5E5E5E;
@@ -3352,7 +3785,7 @@ background-color: null;
 font-style: inherit;">=</span> initial<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-216">  <span class="kw" style="color: #003B4F;
+<span id="cb8-244">  <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">const</span> rows <span class="op" style="color: #5E5E5E;
@@ -3378,7 +3811,7 @@ background-color: null;
 font-style: inherit;">:</span> put}]<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-217">  <span class="cf" style="color: #003B4F;
+<span id="cb8-245">  <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">for</span> (<span class="kw" style="color: #003B4F;
@@ -3397,7 +3830,7 @@ background-color: null;
 font-style: inherit;">;</span> y<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">++</span>) {</span>
-<span id="cb8-218">    <span class="kw" style="color: #003B4F;
+<span id="cb8-246">    <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">const</span> c <span class="op" style="color: #5E5E5E;
@@ -3427,7 +3860,7 @@ background-color: null;
 font-style: inherit;">:</span> contribution<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-219">    <span class="cf" style="color: #003B4F;
+<span id="cb8-247">    <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">for</span> (<span class="kw" style="color: #003B4F;
@@ -3462,7 +3895,7 @@ background-color: null;
 font-style: inherit;">+=</span> c<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span> }</span>
-<span id="cb8-220">    rows<span class="op" style="color: #5E5E5E;
+<span id="cb8-248">    rows<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -3485,8 +3918,8 @@ background-color: null;
 font-style: inherit;">:</span> put})<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-221">  }</span>
-<span id="cb8-222">  <span class="cf" style="color: #003B4F;
+<span id="cb8-249">  }</span>
+<span id="cb8-250">  <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">return</span> rows<span class="op" style="color: #5E5E5E;
@@ -3557,9 +3990,9 @@ background-color: null;
 font-style: inherit;">year</span>)}))<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-223">}</span>
-<span id="cb8-224"></span>
-<span id="cb8-225"><span class="kw" style="color: #003B4F;
+<span id="cb8-251">}</span>
+<span id="cb8-252"></span>
+<span id="cb8-253"><span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
@@ -3567,7 +4000,7 @@ background-color: null;
 font-style: inherit;">lasts</span>(start<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">,</span> rate) {</span>
-<span id="cb8-226">  <span class="kw" style="color: #003B4F;
+<span id="cb8-254">  <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">const</span> i <span class="op" style="color: #5E5E5E;
@@ -3579,7 +4012,7 @@ background-color: null;
 font-style: inherit;">100</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-227">  <span class="kw" style="color: #003B4F;
+<span id="cb8-255">  <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">let</span> bal <span class="op" style="color: #5E5E5E;
@@ -3597,7 +4030,7 @@ background-color: null;
 font-style: inherit;">100</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-228">  <span class="cf" style="color: #003B4F;
+<span id="cb8-256">  <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">for</span> (<span class="kw" style="color: #003B4F;
@@ -3618,12 +4051,12 @@ background-color: null;
 font-style: inherit;">;</span> y<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">++</span>) {</span>
-<span id="cb8-229">    bal <span class="op" style="color: #5E5E5E;
+<span id="cb8-257">    bal <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">-=</span> w<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-230">    <span class="cf" style="color: #003B4F;
+<span id="cb8-258">    <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">if</span> (bal <span class="op" style="color: #5E5E5E;
@@ -3640,7 +4073,7 @@ background-color: null;
 font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-231">    bal <span class="op" style="color: #5E5E5E;
+<span id="cb8-259">    bal <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">*=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
@@ -3649,7 +4082,7 @@ background-color: null;
 font-style: inherit;">+</span> rate<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-232">    w <span class="op" style="color: #5E5E5E;
+<span id="cb8-260">    w <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">*=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
@@ -3658,8 +4091,8 @@ background-color: null;
 font-style: inherit;">+</span> i<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-233">  }</span>
-<span id="cb8-234">  <span class="cf" style="color: #003B4F;
+<span id="cb8-261">  }</span>
+<span id="cb8-262">  <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">return</span> <span class="kw" style="color: #003B4F;
@@ -3668,9 +4101,9 @@ font-weight: bold;
 font-style: inherit;">Infinity</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-235">}</span>
-<span id="cb8-236"></span>
-<span id="cb8-237">bearPath <span class="op" style="color: #5E5E5E;
+<span id="cb8-263">}</span>
+<span id="cb8-264"></span>
+<span id="cb8-265">bearPath <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -3681,7 +4114,7 @@ background-color: null;
 font-style: inherit;">.</span><span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">rate</span>)</span>
-<span id="cb8-238">bullPath <span class="op" style="color: #5E5E5E;
+<span id="cb8-266">bullPath <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -3692,7 +4125,7 @@ background-color: null;
 font-style: inherit;">.</span><span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">rate</span>)</span>
-<span id="cb8-239">paths <span class="op" style="color: #5E5E5E;
+<span id="cb8-267">paths <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> scenarios<span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -3727,8 +4160,8 @@ background-color: null;
 font-style: inherit;">.</span><span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">name</span>})))</span>
-<span id="cb8-240"></span>
-<span id="cb8-241">results <span class="op" style="color: #5E5E5E;
+<span id="cb8-268"></span>
+<span id="cb8-269">results <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> scenarios<span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -3738,7 +4171,7 @@ font-style: inherit;">map</span>(s <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">=&gt;</span> {</span>
-<span id="cb8-242">  <span class="kw" style="color: #003B4F;
+<span id="cb8-270">  <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">const</span> end <span class="op" style="color: #5E5E5E;
@@ -3760,7 +4193,7 @@ background-color: null;
 font-style: inherit;">1</span>)<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-243">  <span class="cf" style="color: #003B4F;
+<span id="cb8-271">  <span class="cf" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">return</span> {<span class="op" style="color: #5E5E5E;
@@ -3806,9 +4239,9 @@ background-color: null;
 font-style: inherit;">rate</span>)}<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">;</span></span>
-<span id="cb8-244">})</span>
-<span id="cb8-245"></span>
-<span id="cb8-246">target <span class="op" style="color: #5E5E5E;
+<span id="cb8-272">})</span>
+<span id="cb8-273"></span>
+<span id="cb8-274">target <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> goal <span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -3817,8 +4250,8 @@ background-color: null;
 font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">100</span>)</span>
-<span id="cb8-247"></span>
-<span id="cb8-248">money <span class="op" style="color: #5E5E5E;
+<span id="cb8-275"></span>
+<span id="cb8-276">money <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> v <span class="kw" style="color: #003B4F;
 background-color: null;
@@ -3838,7 +4271,7 @@ background-color: null;
 font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">round</span>(v))</span>
-<span id="cb8-249">shortMoney <span class="op" style="color: #5E5E5E;
+<span id="cb8-277">shortMoney <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> v <span class="kw" style="color: #003B4F;
 background-color: null;
@@ -3978,6 +4411,13 @@ font-style: inherit;">"B"</span>)</span></code></pre></div>
 <div class="cell-output cell-output-display hidden">
 <div>
 <div id="ojs-cell-8-17" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-8-18" data-nodetype="declaration">
 
 </div>
 </div>
