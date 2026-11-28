@@ -25,7 +25,7 @@ listing:
 
 [Sandro Silva]{.sidebar-name}
 
-Analytics and data science in the power and banking industries. This site is my sandbox for ideas on investing, personal finance and data.
+This site is my sandbox for ideas on investing, personal finance and data. I write about wealth management and financial markets, and share earlier projects in data science and machine learning.
 
 [About me →](about.qmd)
 
