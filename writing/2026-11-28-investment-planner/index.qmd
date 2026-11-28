@@ -196,6 +196,32 @@ html`<div class="table-scroll"><table class="table planner-table">
 
 **Yearly income** is your withdrawal rate applied to your ending balance, in today's money. **Future dollars** is the same amount in the dollars of your retirement year, using your inflation setting. **Money lasts** assumes you take that income every year (kept at today's buying power) while the rest stays invested at the same scenario's return.
 
+## Caveats and limitations
+
+This tool is a simplified picture, and a few of its limits are worth knowing:
+
+- **History isn't a forecast.** The scenarios come from 98 years of the US stock market, one of the best-performing markets in the world. The future may be kinder or harsher.
+- **Real markets are bumpy.** Each scenario assumes one steady return every year. In reality, a crash right before or after you retire can hurt far more than the same crash 20 years earlier.
+- **It assumes 100% stocks.** Most real portfolios also hold bonds or cash, which lowers both the ups and the downs.
+- **Taxes, fees and currency aren't included.** Taxes on dividends and gains, advisory or platform fees, and the exchange rate (if you invest in US funds but spend in pesos) can all reduce what you keep.
+- **Retirement is simplified.** It ignores pensions, SSS or other income, healthcare costs, and spending that changes as you age.
+- **It assumes perfect discipline.** In real life, people pause contributions or sell in a panic, and that costs more than any fee.
+
+## Everyone's journey is different
+
+There's no single "right" number. Your age, income, family, health, goals and comfort with risk all shape what "enough" means for you. Before plugging in numbers, it helps to run through a quick mental checklist and be honest about where you are today:
+
+- [ ] **Where am I now?** What I own, what I owe, and what I save each month.
+- [ ] **Do I have an emergency fund?** Usually 3–6 months of expenses, kept somewhere safe and easy to reach.
+- [ ] **Have I dealt with high-interest debt?** Paying off a credit card at 30% beats almost any investment return.
+- [ ] **Am I protected?** Health insurance, and life insurance if anyone depends on me.
+- [ ] **What do I actually spend in a year?** That's the starting point for my retirement income goal.
+- [ ] **When do I want to retire, and what kind of life do I want then?**
+- [ ] **How much risk can I take, and how much can I stomach?** Being able to afford a loss and being calm through one are not the same thing.
+- [ ] **What other income will I have?** Pensions, SSS, rental income, a business.
+
+Use this tool as a compass, not a map. Revisit your plan every year or whenever your life changes, and for decisions that matter, talk to a licensed financial professional.
+
 ::: {.callout-note collapse="true"}
 ## Method and data
 
