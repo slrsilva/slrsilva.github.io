@@ -55,7 +55,7 @@ format:
       dark: [cosmo, theme-dark.scss, custom-styles.scss]
     mainfont: Inter
     monofont: "JetBrains Mono"
-    fontsize: 1rem
+    fontsize: 0.9375rem
     linestretch: 1.7
     toc: false
     smooth-scroll: true
