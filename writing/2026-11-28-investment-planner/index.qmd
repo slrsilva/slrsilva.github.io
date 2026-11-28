@@ -233,7 +233,7 @@ Use this tool as a compass, not a map. Revisit your plan every year or whenever 
 ## Method and data
 
 - **Returns** are S&P 500 total returns (price plus reinvested dividends) for each calendar year, 1928–2025, adjusted for that year's actual US inflation (CPI-U, December to December, from the St. Louis Fed's FRED database).
-  - **2001–2025:** the actual returns of the iShares Core S&P 500 ETF (IVV), from Yahoo Finance's dividend-adjusted prices. These are what an investor in the fund really earned, after its small fee.
+  - **2001–2025:** the actual returns of BlackRock's [iShares Core S&P 500 ETF (IVV)](https://www.ishares.com/us/products/239726/ishares-core-sp-500-etf), from Yahoo Finance's dividend-adjusted prices. These are what an investor in the fund really earned, after its small fee.
   - **1928–2000:** IVV didn't exist yet (it launched in May 2000), so these years use the S&P 500 index itself, computed from Robert Shiller's monthly dataset. Shiller uses monthly average prices, so individual years differ slightly from the official year-end figures.
 - **Scenario returns** are the real compound annual growth rate (CAGR) of every rolling stretch of your chosen length. Bear is the 20th percentile, base the median and bull the 80th percentile.
 - **Your inflation setting** doesn't change the returns. It's only used to show amounts in future dollars and, if you tick the box, to raise your contributions each year.
