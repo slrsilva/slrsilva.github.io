@@ -27,8 +27,6 @@ website:
         href: about.qmd
       - text: Grad School
         href: projects.qmd
-      - text: Resume
-        href: resume.qmd
     right:
       - icon: linkedin
         href: https://www.linkedin.com/in/silva-sandroluis/
