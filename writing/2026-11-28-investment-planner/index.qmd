@@ -1,12 +1,20 @@
 ---
 title: "Do You Have Enough for Retirement?"
-description: "Plug in your numbers and see how your plan holds up in a bad, typical, and great market, using 98 years of S&P 500 history."
+description: "A simple tool to see whether steady monthly investing could get you to retirement, tested against 98 years of S&P 500 history."
 date: 2026-11-28
 categories: [investing, retirement, s&p-500, interactive]
 toc: false
 ---
 
-Most retirement calculators assume one neat return every year. Markets don't work that way, so this one gives you three futures, each pulled from real S&P 500 returns from 1928 through 2025: a **bear** market, a **typical** one, and a **bull** run.
+Working in finance and reading about personal finance, I keep coming back to one question: am I saving enough for retirement?
+
+I built this tool to picture how investing a little every month, slowly and consistently, could get me there. Plug in your own numbers and see how the plan holds up in a **bear** market, a **typical** one, and a **bull** run, each drawn from real S&P 500 returns from 1928 through 2025.
+
+::: {.aside-note}
+This isn't the final word on investing, just a starting point. Before acting on any plan, think about your ability and willingness to take risk, taxes, fees, and anything else in your own situation that a simple calculator can't see.
+
+*This is not financial advice. It's for educational purposes only.*
+:::
 
 ::: {.planner-panel}
 ::: {.planner-panel-title}
