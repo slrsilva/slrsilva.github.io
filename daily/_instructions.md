@@ -1,4 +1,4 @@
-# Morning Notes: how to write each issue
+# My Morning Brief: how to write each issue
 
 The daily scheduled task follows this file. Edit it to change what the page covers.
 

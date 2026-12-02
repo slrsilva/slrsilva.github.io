@@ -5,7 +5,7 @@ project:
   # are copied into the published site so a rebuild never drops them.
   resources:
     - "posts/**/*.pdf"
-    # Morning Notes: plain HTML built by daily/_build.py
+    # My Morning Brief: plain HTML built by daily/_build.py
     - "daily/*.html"
     - "daily/*.css"
     - "daily/*.js"
@@ -28,12 +28,12 @@ website:
     left:
       - text: Home
         href: index.qmd
-      - text: About
-        href: about.qmd
+      - text: My Morning Brief
+        href: daily/index.html
       - text: Grad School
         href: projects.qmd
-      - text: Morning Notes
-        href: daily/index.html
+      - text: About
+        href: about.qmd
     right:
       - icon: linkedin
         href: https://www.linkedin.com/in/silva-sandroluis/
