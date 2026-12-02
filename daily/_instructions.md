@@ -35,6 +35,26 @@ S&P 500, QQQ, PSEi, USD/PHP, US 2Y, US 10Y, PH 2Y, PH 10Y, Brent, WTI, Gold, DXY
 - **Bottom line:** about 10 short bold-titled points: what the day's news means and what to watch. Each point adds analysis beyond
   restating a headline. Heading stays "Bottom line".
 - **Desk notes:** FX, Rates, Equities, Commodities: 2–3 sentences each with figures and a source.
+- **Latest economic statistics:** a new section placed after the desk notes and before "What's next", headed exactly
+  `<h2>Latest economic statistics</h2>`. It lists the most recent release of the key macroeconomic indicators, grouped by country:
+  - **United States:** CPI and core CPI, PCE / core PCE, nonfarm payrolls, unemployment rate, GDP, ISM manufacturing and services,
+    retail sales, JOLTS job openings, initial jobless claims, fed funds target rate.
+  - **Philippines:** headline and core inflation, GDP, unemployment rate, S&P Global manufacturing PMI, BSP policy rate,
+    OFW remittances, trade balance, gross international reserves.
+  - **Other major economies:** China (GDP, CPI, official and Caixin PMIs), Euro area (HICP inflation, GDP, ECB deposit rate),
+    Japan (CPI, BoJ policy rate), United Kingdom (CPI, BoE bank rate); add others (e.g. India, South Korea, ASEAN peers)
+    only when a release that week matters for markets.
+  - About 20–30 rows in total. Use the latest published figure for each (it may be weeks old); mark any indicator released since
+    the previous issue with a `<span class="new">New</span>` tag after its name.
+  - Columns: Indicator (with the reference period, e.g. "CPI, y/y (Oct)"), Release (the latest value, linked to its source),
+    Prior (the previous period's value, revised if the source says so), and "What it means": one short sentence on what
+    the reading means or could mean for markets, rates or the peso. Put the release date in the Release cell as small text.
+  - Use official statistics agencies and central banks where possible (BLS, BEA, Census, Federal Reserve, ISM, PSA, BSP,
+    NBS China, Eurostat, ECB, Statistics Bureau of Japan, BoJ, ONS, BoE) or Trading Economics / Reuters / Bloomberg reports of them.
+    Never invent or estimate a figure; leave out an indicator you can't source and mark single-secondary-source values with †.
+  - HTML: inside `<section class="band" style="padding-top:0"><div class="wrap">`, use one table in a `<div class="scroll">`
+    with `class="econ"`, a `<tbody>` per country whose first row is `<tr class="grp"><th colspan="4">United States</th></tr>`,
+    and rows `<tr><td>CPI, y/y (Oct)</td><td><a href="…">3.4%</a><small>13 Nov</small></td><td>3.2%</td><td>What it means…</td></tr>`.
 - **What's next:** 5 upcoming US and PH events for the next ~7 days, with why each matters.
 
 ## Sources

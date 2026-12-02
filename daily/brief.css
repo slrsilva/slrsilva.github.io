@@ -51,3 +51,9 @@ td:first-child{white-space:nowrap;font-weight:600}
 .disclaimer{position:sticky;top:0;z-index:10;box-shadow:0 2px 6px rgba(0,0,0,.12);background:light-dark(#fbf3dc,#2a2414);color:light-dark(#4a3d16,#e9dcb4);border-left:4px solid #dcb85f;font-size:14px;padding:10px max(5vw,16px)}
 .disclaimer b{font-weight:600}
 @media(max-width:560px){.disclaimer{font-size:12.5px;line-height:1.4;padding-block:8px}}
+/* Latest economic statistics */
+table.econ td:first-child{white-space:normal;font-weight:600;min-width:11em}
+table.econ td:nth-child(2) small{display:block;color:var(--mute);font-size:12px;font-weight:400}
+table.econ td:nth-child(2),table.econ td:nth-child(3){font-variant-numeric:tabular-nums;white-space:nowrap}
+table.econ tr.grp th{padding-top:18px;font-size:14px;color:var(--ink);text-transform:uppercase;letter-spacing:.04em}
+table.econ .new{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:light-dark(#e6f0fb,#14304f);color:var(--link);font-size:11px;font-weight:600;vertical-align:middle}
