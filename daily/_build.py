@@ -26,11 +26,13 @@ SITEBAR = """<nav class="sitebar"><div class="wrap">
 <a href="/">← Sandro Silva</a>
 <span><a href="/daily/">Latest</a> · <a href="/daily/archive/">Past issues</a></span>
 </div></nav>
+<aside class="disclaimer"><div class="wrap">Researched and written by Claude each weekday morning, as an experiment in what AI can do. Figures come from the linked sources and may contain errors. <b>This is not financial advice. It's for educational purposes only.</b></div></aside>
 """
 
 
 def with_sitebar(page: str) -> str:
     page = re.sub(r'<nav class="sitebar">.*?</nav>\n?', "", page, flags=re.S)
+    page = re.sub(r'<aside class="disclaimer">.*?</aside>\n?', "", page, flags=re.S)
     return re.sub(r"<body[^>]*>\n?", lambda m: m.group(0) + SITEBAR, page, count=1)
 
 

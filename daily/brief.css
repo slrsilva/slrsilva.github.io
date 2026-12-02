@@ -48,3 +48,5 @@ td:first-child{white-space:nowrap;font-weight:600}
 .archive li span{display:block;color:var(--mute);font-size:15px}
 @media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) max-content 4.6em}.track{grid-column:1/-1;grid-row:3}.why{grid-row:2}}
+.disclaimer{background:light-dark(#fbf3dc,#2a2414);color:light-dark(#4a3d16,#e9dcb4);border-left:4px solid #dcb85f;font-size:14px;padding:10px max(5vw,16px)}
+.disclaimer b{font-weight:600}
