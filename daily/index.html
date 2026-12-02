@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Tape · 2 Dec 2026 · Sandro Silva</title>
+<title>Morning Notes · 2 Dec 2026 · Sandro Silva</title>
 <meta name="description" content="Stocks bounced after the worst November since 2008, but red-hot job openings and mine strikes near Hormuz pushed US yields and oil sharply higher. The dollar sits near a 20-month high; the PSEi slipped on an ICTSI rout.">
 <link rel="icon" type="image/png" href="/images/favicon-s.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +19,7 @@
 <section class="band top">
 <div class="wrap">
 <div class="head">
-<h1>The Tape</h1>
+<h1>Morning Notes</h1>
 <div class="date">Wed 2 Dec 2026 · covers Tue 1 Dec close</div>
 </div>
 <p class="lede">Stocks bounced after the worst November since 2008, but red-hot job openings and mine strikes near Hormuz pushed US yields and oil sharply higher. The dollar sits near a 20-month high; the PSEi slipped on an ICTSI rout.</p>
@@ -44,7 +44,7 @@
 <h2>Bottom line</h2>
 <ul>
 <li><b>A December hike is close to priced</b>Fed funds futures put about 95% odds on a 25 bp hike on Dec 9. <span class="src"><a href="https://247wallst.com/investing/2026/12/01/stock-market-today-sp-500-looks-to-put-worst-november-since-2008-behind-it-as-nvidia-surges/">24/7 Wall St.</a></span></li>
-<li><b>The US curve is flattening from the front</b>Over the past month the 2-year rose 18 bps while the 10-year was flat to slightly lower, a classic hike-pricing move (chart below).</li>
+<li><b>The US curve is flattening from the front</b>Over the past month the 2-year rose 18 bps while the 10-year was flat to slightly lower, a classic hike-pricing move. <span class="src"><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=202610">US Treasury</a> · <a href="https://fred.stlouisfed.org/series/DGS10">FRED</a></span></li>
 <li><b>The dollar is the pressure point</b>DXY is holding near a 20-month high; that keeps the peso and gold on the back foot. <span class="src"><a href="https://www.brecorder.com/news/40451498/dollar-hovers-near-20-month-high-ahead-of-us-labour-data">Business Recorder</a></span></li>
 <li><b>PH is caught between inflation and growth</b>Inflation hit 7.8% in October with the BSP at 5.5%, while Q3 growth slowed to 2.1%. <span class="src"><a href="https://bworldonline.com/top-stories/2026/12/01/797968/philippine-factory-activity-shrinks-in-nov">BusinessWorld</a></span></li>
 <li><b>Watch Marvell for the AI trade</b>Its sales outlook fell short of the highest estimates, weighing on Nasdaq 100 futures overnight. <span class="src"><a href="https://www.cnbc.com/2026/12/01/stocks-moving-the-most-today-live-updates.html">CNBC</a></span></li>
@@ -60,16 +60,6 @@
 <div class="desk"><h3>Rates</h3><p>US 2s10s steepened slightly to about 21 bps on the day. In Manila, 91-day bills averaged 6.564% at auction, down 2 bps, as the Treasury fell short of its target. <span class="src"><a href="https://www.cnbc.com/2026/12/01/treasury-yields-bonds-fed.html">CNBC</a> · <a href="https://bworldonline.com/banking-finance/2026/12/01/797952/yields-mixed-as-btr-falls-short-of-target/">BusinessWorld</a></span></p></div>
 <div class="desk"><h3>Equities</h3><p>The PSEi lost 43.53 points to 5,568.44 as ICTSI slumped and traders took profits after Friday's rally; intraday range 5,534.83–5,656.58. <span class="src"><a href="https://business.inquirer.net/623591/ictsi-rout-sends-psei-into-the-red">Inquirer</a> · <a href="https://businessupturn.com/asia/southeast-asia/philippines/philippine-shares-fall-as-psei-closes-lower-on-tuesday/">Business Upturn</a></span></p></div>
 <div class="desk"><h3>Commodities</h3><p>Brent settled at $94.79 (+4.81%) and WTI at $86.41 (+4.87%). COMEX gold reversed a midday gain to settle at $3,600.40 (−1.03%) as yields and the dollar rose. <span class="src"><a href="https://www.thenationalnews.com/business/energy/2026/12/01/oil-up-nearly-5-on-supply-concerns-amid-rising-regional-tension/">The National</a> · <a href="https://edgeconsultancykw.com/commodities-wrap-1-december-2026/">The Edge</a></span></p></div>
-</div>
-</div>
-</section>
-
-<section class="band" style="padding-top:0">
-<div class="wrap">
-<h2>Yield curves: now vs a month ago</h2>
-<div class="curves">
-<div class="curve" id="curve-us"></div>
-<div class="curve" id="curve-ph"></div>
 </div>
 </div>
 </section>
@@ -107,21 +97,7 @@ const rows=[
 ["Gold","$3,600.40",-1.03,"Stronger dollar and yields.","https://edgeconsultancykw.com/commodities-wrap-1-december-2026/","The Edge"],
 ["DXY †","104.45",null,"Steady near a 20-month high of 104.59.","https://www.brecorder.com/news/40451498/dollar-hovers-near-20-month-high-ahead-of-us-labour-data","Business Recorder","flat",0]
 ];
-const curves=[
-{id:"us",title:"US Treasuries",
- note:"Official yields; the 30 Nov 30-year is from StockMarketWatch. Since then the 2-year has risen to 4.843% and the 10-year to 5.056% (CNBC, 1 Dec close).",
- series:[
-  {key:"latest",label:"Latest",date:"30 Nov",src:"Fed H.15 via FRED",url:"https://fred.stlouisfed.org/series/DGS10",pts:{"1Y":4.64,"2Y":4.74,"5Y":4.76,"10Y":4.93,"30Y":5.31}},
-  {key:"prior",label:"Month ago",date:"30 Oct",src:"US Treasury",url:"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=202610",pts:{"2Y":4.56,"5Y":4.71,"10Y":4.94,"30Y":5.31}}
- ]},
-{id:"ph",title:"Philippine government bonds",
- note:"A month-ago PH curve for these tenors wasn't available from sources reachable this morning, so only the latest curve is shown.",
- series:[
-  {key:"latest",label:"Latest",date:"24 Nov",src:"AsianBondsOnline",url:"https://asianbondsonline.adb.org/philippines/",pts:{"2Y":7.192,"5Y":7.570,"10Y":7.646}}
- ]}
-];
 </script>
 <script src="/daily/board.js"></script>
-<script src="/daily/curve.js"></script>
 </body>
 </html>

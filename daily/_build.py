@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build The Tape pages from daily/_issues/*.html.
+"""Build the Morning Notes pages from daily/_issues/*.html.
 
 Each issue is a full HTML page named YYYY-MM-DD.html. This script:
   * adds the site bar (back to sandrosilva.site, latest, past issues) to each issue,
@@ -65,8 +65,8 @@ def main() -> None:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Past issues · The Tape · Sandro Silva</title>
-<meta name="description" content="Every issue of The Tape.">
+<title>Past issues · Morning Notes · Sandro Silva</title>
+<meta name="description" content="Every issue of Morning Notes.">
 <link rel="icon" type="image/png" href="/images/favicon-s.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -87,7 +87,7 @@ def main() -> None:
     if DOCS.exists():
         shutil.rmtree(DOCS)
     DOCS.mkdir(parents=True)
-    for name in ("index.html", "brief.css", "board.js", "curve.js"):
+    for name in ("index.html", "brief.css", "board.js"):
         shutil.copy2(HERE / name, DOCS / name)
     shutil.copytree(ARCHIVE, DOCS / "archive")
     print(f"built {len(issues)} issue(s); latest {issues[-1].stem}")
