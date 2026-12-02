@@ -19,6 +19,11 @@ S&P 500, QQQ, PSEi, USD/PHP, US 2Y, US 10Y, PH 2Y, PH 10Y, Brent, WTI, Gold, DXY
   If only a level is available, put its date as the label (e.g. `"24 Nov"`) and `barValue` 0.
 - A one-line "why" and a link to the source of that figure.
 - A figure from a single secondary source gets ` †` after its name. Never invent or estimate a number.
+- **PH 2Y and PH 10Y:** always take these from the Bureau of the Treasury homepage section "PDEx Fixed Income (FI) Market Summary –
+  PHP BVAL Reference Rates". Run `node daily/_tools/ph_bval.js`; it prints the table's date and each tenor's BVAL rate and
+  bp change as JSON. Use the 2Y and 10Y values, label the change like `"−0.5 bp"` with `barValue` = bp/10, link to
+  https://www.treasury.gov.ph/ with source label "BTr · PDEx BVAL", and put the table's date in the "why" text
+  (the BTr often posts a few days late). If the script fails, say so in the "why" and fall back to the latest reported value with †.
 
 ## Sections
 - **Top headlines:** 20 market-moving news articles, most important first, each a distinct story (no near-duplicates) with a bold title,
