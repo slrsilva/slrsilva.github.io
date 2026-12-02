@@ -19,13 +19,16 @@ S&P 500, QQQ, PSEi, USD/PHP, US 2Y, US 10Y, PH 2Y, PH 10Y, Brent, WTI, Gold, DXY
   If only a level is available, put its date as the label (e.g. `"24 Nov"`) and `barValue` 0.
 - A one-line "why" and a link to the source of that figure.
 - A figure from a single secondary source gets ` †` after its name. Never invent or estimate a number.
-- **PH 2Y and PH 10Y:** always take these from the Bureau of the Treasury homepage section "PDEx Fixed Income (FI) Market Summary –
-  PHP BVAL Reference Rates". Run `node daily/_tools/ph_bval.js`; it prints the table's date and each tenor's BVAL rate and
-  bp change as JSON. Use the 2Y and 10Y values, label the change like `"−0.5 bp"` with `barValue` = bp/10, link to
-  https://www.treasury.gov.ph/ with source label "BTr · PDEx BVAL", and put the table's date in the "why" text
-  (the BTr often posts a few days late). If the script fails, say so in the "why" and fall back to the latest reported value with †.
-
-## Sections
+- **PH 2Y and PH 10Y:** always take these from the PHP BVAL reference rates. Run `node daily/_tools/ph_bval.js`; it prints
+  JSON with the fixing date, the source, and each tenor's BVAL rate and bp change.
+  - Primary source is PDS, "PHP BVAL Benchmark Tenors" on https://www.pds.com.ph/government-securities/ (published 5 pm Manila;
+    the script steps back to the latest published date). Link to that URL with source label "PDS BVAL".
+  - If PDS fails, the script falls back to the Bureau of the Treasury homepage table "PDEx Fixed Income (FI) Market Summary –
+    PHP BVAL Reference Rates" ("source":"BTr"), which often runs several days behind. Link to https://www.treasury.gov.ph/
+    with source label "BTr · PDEx BVAL".
+  - Show the value to 3 decimals, label the change like `"+6.1 bp"` with `barValue` = bp/10, and put the fixing date in the
+    "why" text (e.g. "BVAL reference rate, 1 Dec close."). If `chg_bp` is null, label with the date instead and `barValue` 0.
+  - If the script fails entirely, say so in the "why" and use the latest reported value from news with †.
 - **Top headlines:** 20 market-moving news articles, most important first, each a distinct story (no near-duplicates) with a bold title,
   one or two sentences, and 1–2 linked sources. Spread them across: US macro and the Fed, US stocks and earnings, tech and AI,
   geopolitics and energy, China and Asia, Europe and global, and the Philippines (at least 5 Philippine stories: economy, BSP, PSE, peso, companies).
