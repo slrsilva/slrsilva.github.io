@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Build the Morning Markets Brief pages from markets/_issues/*.html.
+"""Build the Daily Markets pages from daily/_issues/*.html.
 
 Each issue is a full HTML page named YYYY-MM-DD.html. This script:
   * adds the site bar (back to sandrosilva.site, latest, past issues) to each issue,
-  * writes markets/archive/YYYY-MM-DD.html for every issue,
+  * writes daily/archive/YYYY-MM-DD.html for every issue,
   * writes markets/index.html as a copy of the newest issue,
-  * writes markets/archive/index.html listing every issue,
-  * mirrors the result into docs/markets/ so GitHub Pages serves it without a Quarto render.
+  * writes daily/archive/index.html listing every issue,
+  * mirrors the result into docs/daily/ so GitHub Pages serves it without a Quarto render.
 
-Run from anywhere:  python3 markets/_build.py
+Run from anywhere:  python3 daily/_build.py
 """
 import html
 import re
@@ -20,11 +20,11 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 ISSUES = HERE / "_issues"
 ARCHIVE = HERE / "archive"
-DOCS = ROOT / "docs" / "markets"
+DOCS = ROOT / "docs" / "daily"
 
 SITEBAR = """<nav class="sitebar"><div class="wrap">
 <a href="/">← Sandro Silva</a>
-<span><a href="/markets/">Latest brief</a> · <a href="/markets/archive/">Past issues</a></span>
+<span><a href="/daily/">Latest</a> · <a href="/daily/archive/">Past issues</a></span>
 </div></nav>
 """
 
@@ -42,7 +42,7 @@ def lede(page: str) -> str:
 def main() -> None:
     issues = sorted(p for p in ISSUES.glob("*.html") if re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.stem))
     if not issues:
-        raise SystemExit("no issues in markets/_issues")
+        raise SystemExit("no issues in daily/_issues")
 
     ARCHIVE.mkdir(exist_ok=True)
     items = []
@@ -52,7 +52,7 @@ def main() -> None:
         d = date.fromisoformat(p.stem)
         label = f"{d:%a} {d.day} {d:%b %Y}"
         items.append(
-            f'<li><a href="/markets/archive/{p.name}">{label}</a>'
+            f'<li><a href="/daily/archive/{p.name}">{label}</a>'
             f"<span>{html.escape(lede(page))}</span></li>"
         )
 
@@ -65,12 +65,12 @@ def main() -> None:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Past issues · Morning Markets Brief · Sandro Silva</title>
-<meta name="description" content="Every issue of the Morning Markets Brief.">
+<title>Past issues · Daily Markets · Sandro Silva</title>
+<meta name="description" content="Every issue of Daily Markets.">
 <link rel="icon" type="image/png" href="/images/favicon-s.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/markets/brief.css">
+<link rel="stylesheet" href="/daily/brief.css">
 </head>
 <body>
 {SITEBAR}<section class="band top"><div class="wrap"><h1>Past issues</h1></div></section>
@@ -87,7 +87,7 @@ def main() -> None:
     if DOCS.exists():
         shutil.rmtree(DOCS)
     DOCS.mkdir(parents=True)
-    for name in ("index.html", "brief.css", "board.js"):
+    for name in ("index.html", "brief.css", "board.js", "curve.js"):
         shutil.copy2(HERE / name, DOCS / name)
     shutil.copytree(ARCHIVE, DOCS / "archive")
     print(f"built {len(issues)} issue(s); latest {issues[-1].stem}")

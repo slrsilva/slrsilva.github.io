@@ -5,11 +5,11 @@ project:
   # are copied into the published site so a rebuild never drops them.
   resources:
     - "posts/**/*.pdf"
-    # Morning Markets Brief: plain HTML built by markets/_build.py
-    - "markets/*.html"
-    - "markets/*.css"
-    - "markets/*.js"
-    - "markets/archive/*.html"
+    # Daily Markets: plain HTML built by daily/_build.py
+    - "daily/*.html"
+    - "daily/*.css"
+    - "daily/*.js"
+    - "daily/archive/*.html"
 
 website:
   title: "Sandro Silva"
@@ -32,8 +32,8 @@ website:
         href: about.qmd
       - text: Grad School
         href: projects.qmd
-      - text: Markets Brief
-        href: markets/index.html
+      - text: Daily Markets
+        href: daily/index.html
     right:
       - icon: linkedin
         href: https://www.linkedin.com/in/silva-sandroluis/
