@@ -1,4 +1,4 @@
-# Daily Markets: how to write each issue
+# The Tape: how to write each issue
 
 The daily scheduled task follows this file. Edit it to change what the page covers.
 

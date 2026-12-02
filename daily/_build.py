@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Daily Markets pages from daily/_issues/*.html.
+"""Build The Tape pages from daily/_issues/*.html.
 
 Each issue is a full HTML page named YYYY-MM-DD.html. This script:
   * adds the site bar (back to sandrosilva.site, latest, past issues) to each issue,
@@ -65,8 +65,8 @@ def main() -> None:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Past issues · Daily Markets · Sandro Silva</title>
-<meta name="description" content="Every issue of Daily Markets.">
+<title>Past issues · The Tape · Sandro Silva</title>
+<meta name="description" content="Every issue of The Tape.">
 <link rel="icon" type="image/png" href="/images/favicon-s.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">

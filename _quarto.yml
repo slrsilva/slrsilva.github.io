@@ -5,7 +5,7 @@ project:
   # are copied into the published site so a rebuild never drops them.
   resources:
     - "posts/**/*.pdf"
-    # Daily Markets: plain HTML built by daily/_build.py
+    # The Tape: plain HTML built by daily/_build.py
     - "daily/*.html"
     - "daily/*.css"
     - "daily/*.js"
@@ -32,7 +32,7 @@ website:
         href: about.qmd
       - text: Grad School
         href: projects.qmd
-      - text: Daily Markets
+      - text: The Tape
         href: daily/index.html
     right:
       - icon: linkedin
