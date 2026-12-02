@@ -12,9 +12,9 @@ Bottom line point and desk note must come from that morning's research. Use the 
 its HTML structure.
 
 ## Snapshot board (the `rows` array), in this order
-S&P 500, QQQ, PSEi, USD/PHP, US 2Y, US 10Y, PH 2Y, PH 10Y, Brent, WTI, Gold, DXY.
+S&P 500, QQQ, PSEi, USD/PHP, US 2Y, US 10Y, PH 2Y, PH 10Y, Brent, WTI, Gold (11 rows). Do not include DXY.
 - Row: `[name, value, pctChange|null, why, url, sourceLabel, changeLabel?, barValue?]`.
-- Equities, FX, commodities, DXY: level and % change.
+- Equities, FX, commodities: level and % change.
 - Yields: `pctChange` is `null`; label the bp change (e.g. `"+8 bp"`) and set `barValue` = bp/10.
   If only a level is available, put its date as the label (e.g. `"24 Nov"`) and `barValue` 0.
 - A one-line "why" and a link to the source of that figure.
