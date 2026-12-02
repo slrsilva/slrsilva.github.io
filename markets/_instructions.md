@@ -18,7 +18,7 @@ S&P 500, Nasdaq Composite, MSCI ACWX (non-US stocks), PSEi, USD/PHP, US 10Y, PH 
 
 **Top headlines:** 5 market-moving stories (US macro and Fed, big tech and AI, geopolitics and energy, China, Philippines), each with 1–2 linked sources.
 
-**Key takeaways:** 4–5 short bold-titled points: what it means and what to watch.
+**Bottom line:** 4–5 short bold-titled points: what it means and what to watch. (Section heading: "Bottom line".)
 
 **Desk notes:** FX, Rates, Equities, Commodities, each 2–3 sentences with figures and a source.
 
