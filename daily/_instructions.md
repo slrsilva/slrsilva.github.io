@@ -13,6 +13,11 @@ its HTML structure.
 
 ## Snapshot board (the `rows` array), in this order
 S&P 500, QQQ, PSEi, USD/PHP, US 2Y, US 10Y, PH 2Y, PH 10Y, Brent, WTI, Gold (11 rows). Do not include DXY.
+- The board shows the markets in three columns, Stocks & FX · Bond yields · Commodities (board.js sorts them by name:
+  names ending in a tenor such as "US 10Y" are yields; Brent, WTI and Gold are commodities). Keep the names in that form.
+  Each row shows the name with its source in small text underneath, the value and the change; the "why" text appears
+  when a reader hovers over the row. Below the board keep the note:
+  `<p class="note">Hover over a market to see why it moved. † = from a single secondary source; not confirmed against official data.</p>`
 - Row: `[name, value, pctChange|null, why, url, sourceLabel, changeLabel?, barValue?]`.
 - Equities, FX, commodities: level and % change.
 - Yields: `pctChange` is `null`; label the bp change (e.g. `"+8 bp"`) and set `barValue` = bp/10.
