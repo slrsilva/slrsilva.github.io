@@ -8,7 +8,7 @@ Plain, factual and short. No hype, no predictions stated as fact. Not investment
 
 ## Do a fresh run every day
 Research from scratch. Don't reuse the previous issue's stories, wording or links: every headline,
-Bottom line point and desk note must come from that morning's research. Use the previous issue only for
+takeaway point and desk note must come from that morning's research. Use the previous issue only for
 its HTML structure.
 
 ## Snapshot board (the `rows` array), in this order
@@ -29,11 +29,19 @@ S&P 500, QQQ, PSEi, USD/PHP, US 2Y, US 10Y, PH 2Y, PH 10Y, Brent, WTI, Gold (11 
   - Show the value to 3 decimals, label the change like `"+6.1 bp"` with `barValue` = bp/10, and put the fixing date in the
     "why" text (e.g. "BVAL reference rate, 1 Dec close."). If `chg_bp` is null, label with the date instead and `barValue` 0.
   - If the script fails entirely, say so in the "why" and use the latest reported value from news with †.
-- **Top headlines:** 20 market-moving news articles, most important first, each a distinct story (no near-duplicates) with a bold title,
-  one or two sentences, and 1–2 linked sources. Spread them across: US macro and the Fed, US stocks and earnings, tech and AI,
-  geopolitics and energy, China and Asia, Europe and global, and the Philippines (at least 5 Philippine stories: economy, BSP, PSE, peso, companies).
-- **Bottom line:** about 10 short bold-titled points: what the day's news means and what to watch. Each point adds analysis beyond
-  restating a headline. Heading stays "Bottom line".
+- **Top headlines:** 32 news articles in four groups of exactly 8, most important first within each group. Each is a distinct story
+  (no near-duplicates, no story in two groups) with a bold title, one or two sentences, and 1–2 linked sources.
+  - **Markets:** what moved in stocks, bonds, currencies and commodities, and why (US, Philippines, Asia, global).
+  - **Economics:** data releases, central banks and policy, forecasts, growth, inflation and jobs (US, Philippines, other major economies).
+  - **Politics:** government, legislation, elections, courts, regulation and geopolitics that matter for markets or the Philippines.
+  - **Business:** companies: earnings, deals, launches, leadership and industry news (US, Philippines, global).
+  - Include at least 2 Philippine stories in each group, and keep Markets from crowding out the others: a market move belongs in
+    Markets, its political or corporate cause in Politics or Business.
+  - HTML: `<h2>Top headlines</h2>` then `<div class="cats">` holding four `<div class="cat"><h3>Markets</h3><ol>…</ol></div>`
+    blocks in the order Markets, Economics, Politics, Business.
+- **The takeaway:** its own full-width section directly below Top headlines (it replaces the old "Bottom line" column), headed
+  exactly `<h2>The takeaway</h2>`, with about 10 short bold-titled points in `<ul class="takeaway">`: what the day's news means
+  and what to watch, drawing across all four groups. Each point adds analysis beyond restating a headline.
 - **Desk notes:** FX, Rates, Equities, Commodities: 2–3 sentences each with figures and a source.
 - **Latest economic statistics:** a new section placed after the desk notes and before "Upcoming economic indicators", headed exactly
   `<h2>Latest economic statistics</h2>`. It lists the most recent release of the key macroeconomic indicators, grouped by country:
