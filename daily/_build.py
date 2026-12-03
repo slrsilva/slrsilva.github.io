@@ -4,7 +4,8 @@
 Each issue is a full HTML page named YYYY-MM-DD.html. This script:
   * adds the site bar (back to sandrosilva.site, latest, past issues) to each issue,
   * writes daily/archive/YYYY-MM-DD.html for every issue,
-  * writes markets/index.html as a copy of the newest issue,
+  * records each issue's publish time (Manila) and shows it in the header date line,
+  * writes daily/index.html as a copy of the newest issue,
   * writes daily/archive/index.html listing every issue,
   * mirrors the result into docs/daily/ so GitHub Pages serves it without a Quarto render.
 
@@ -13,7 +14,7 @@ Run from anywhere:  python3 daily/_build.py
 import html
 import re
 import shutil
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -36,6 +37,45 @@ def with_sitebar(page: str) -> str:
     return re.sub(r"<body[^>]*>\n?", lambda m: m.group(0) + SITEBAR, page, count=1)
 
 
+MANILA = timezone(timedelta(hours=8))
+PUB_META = re.compile(r'<meta name="published" content="([^"]*)">\n?')
+
+
+def stamp_published(p: Path) -> str:
+    """Make sure the issue source records when it was published, and return its source.
+
+    The time lives in <meta name="published" content="2026-12-03T09:23:00+08:00"> inside
+    daily/_issues/YYYY-MM-DD.html, so rebuilding never changes it. A new issue copied from the
+    previous one carries that issue's stamp; when the stamp's date doesn't match the file's
+    date (or there is none), it is replaced with the current Manila time.
+    """
+    src = p.read_text(encoding="utf-8")
+    m = PUB_META.search(src)
+    if m:
+        try:
+            if datetime.fromisoformat(m.group(1)).astimezone(MANILA).date().isoformat() == p.stem:
+                return src
+        except ValueError:
+            pass
+        src = PUB_META.sub("", src)
+    now = datetime.now(MANILA).replace(second=0, microsecond=0).isoformat()
+    src = src.replace("</title>\n", f'</title>\n<meta name="published" content="{now}">\n', 1)
+    p.write_text(src, encoding="utf-8")
+    return src
+
+
+def with_published(page: str) -> str:
+    """Append "Published 9:23 am PHT" to the header date line."""
+    m = PUB_META.search(page)
+    if not m:
+        return page
+    t = datetime.fromisoformat(m.group(1)).astimezone(MANILA)
+    label = f"{t.hour % 12 or 12}:{t:%M} {'am' if t.hour < 12 else 'pm'} PHT"
+    tag = f' · <span class="pub">Published <time datetime="{m.group(1)}">{label}</time></span>'
+    page = re.sub(r' · <span class="pub">.*?</span>', "", page)
+    return re.sub(r'(<div class="date">.*?)(</div>)', lambda d: d.group(1) + tag + d.group(2), page, count=1)
+
+
 def lede(page: str) -> str:
     m = re.search(r'<meta name="description" content="([^"]*)"', page)
     return html.unescape(m.group(1)) if m else ""
@@ -49,7 +89,7 @@ def main() -> None:
     ARCHIVE.mkdir(exist_ok=True)
     items = []
     for p in issues:
-        page = with_sitebar(p.read_text(encoding="utf-8"))
+        page = with_published(with_sitebar(stamp_published(p)))
         (ARCHIVE / p.name).write_text(page, encoding="utf-8")
         d = date.fromisoformat(p.stem)
         label = f"{d:%a} {d.day} {d:%b %Y}"
@@ -59,7 +99,7 @@ def main() -> None:
         )
 
     (HERE / "index.html").write_text(
-        with_sitebar(issues[-1].read_text(encoding="utf-8")), encoding="utf-8"
+        with_published(with_sitebar(issues[-1].read_text(encoding="utf-8"))), encoding="utf-8"
     )
 
     archive_page = f"""<!doctype html>

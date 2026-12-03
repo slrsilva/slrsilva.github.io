@@ -75,7 +75,9 @@ Every figure and headline needs a working link.
 - Save as `daily/_issues/YYYY-MM-DD.html` (today's date, Asia/Manila).
 - Update `<title>`, the meta description (= the lede), the date line ("Wed 2 Dec 2026 · covers Tue 1 Dec close"),
   the lede, every section, `rows`, and the issue number in the footer (previous + 1).
-- Then run `python3 daily/_build.py`. Don't add the site bar yourself.
+- Then run `python3 daily/_build.py`. Don't add the site bar, the disclaimer or the publish time yourself: the build
+  stamps `<meta name="published">` with the current Manila time and shows "Published 6:41 am PHT" in the header date line.
+  Leave the copied `<meta name="published">` tag alone; the build replaces it because its date won't match the new file.
 
 ## Skip days
 If neither US nor PH markets traded in the previous session, don't publish a new issue.
