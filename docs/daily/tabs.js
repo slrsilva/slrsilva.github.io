@@ -23,8 +23,7 @@
     b.id=id+'-tab';
     b.setAttribute('role','tab');
     b.setAttribute('aria-controls',g.id);
-    const n=g.querySelectorAll('li').length;
-    b.innerHTML='<span>'+name+'</span><small>'+n+'</small>';
+    b.textContent=name;
     g.setAttribute('aria-labelledby',b.id);
     bar.appendChild(b);
     return b;
