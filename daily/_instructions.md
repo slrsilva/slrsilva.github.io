@@ -8,7 +8,7 @@ Plain, factual and short. No hype, no predictions stated as fact. Not investment
 
 ## Do a fresh run every day
 Research from scratch. Don't reuse the previous issue's stories, wording or links: every headline,
-takeaway point and desk note must come from that morning's research. Use the previous issue only for
+and takeaway point must come from that morning's research. Use the previous issue only for
 its HTML structure.
 
 ## Snapshot board (the `rows` array), in this order
@@ -53,8 +53,7 @@ S&P 500, QQQ, PSEi, USD/PHP, US 2Y, US 10Y, PH 2Y, PH 10Y, Brent, WTI, Gold (11 
     `<span class="refs">Related: <a href="#politics-1">Politics 1</a> · <a href="#markets-1">Markets 1</a></span>`.
     No other source links in takeaway points: the related articles carry the sources.
   - The build stops with an error if a point has no Related links or links to a headline that doesn't exist; fix the point and rebuild.
-- **Desk notes:** FX, Rates, Equities, Commodities: 2–3 sentences each with figures and a source.
-- **Latest economic statistics:** a new section placed after the desk notes and before "Upcoming economic indicators", headed exactly
+- **Latest economic statistics:** a section placed after The takeaway and before "Upcoming economic indicators", headed exactly
   `<h2>Latest economic statistics</h2>`. It lists the most recent release of the key macroeconomic indicators, grouped by country:
   - **United States:** CPI and core CPI, PCE / core PCE, nonfarm payrolls, unemployment rate, GDP, ISM manufacturing and services,
     retail sales, JOLTS job openings, initial jobless claims, fed funds target rate.
@@ -74,6 +73,8 @@ S&P 500, QQQ, PSEi, USD/PHP, US 2Y, US 10Y, PH 2Y, PH 10Y, Brent, WTI, Gold (11 
   - HTML: inside `<section class="band" style="padding-top:0"><div class="wrap">`, use one table in a `<div class="scroll">`
     with `class="econ"`, a `<tbody>` per country whose first row is `<tr class="grp"><th colspan="4">United States</th></tr>`,
     and rows `<tr><td>CPI, y/y (Oct)</td><td><a href="…">3.4%</a><small>13 Nov</small></td><td>3.2%</td><td>What it means…</td></tr>`.
+- **No desk notes:** don't add the old FX / Rates / Equities / Commodities section (`<div class="desks">`); it was removed
+  on 3 Dec 2026. Market detail belongs in the snapshot board and the Markets headlines.
 - **Upcoming economic indicators:** the last section, headed exactly `<h2>Upcoming economic indicators</h2>` (it replaces the
   old "What's next"). About 10–14 scheduled releases and central-bank decisions over the next ~2 weeks, in date order: all major
   US and Philippine releases, plus the most market-moving ones elsewhere (China, Euro area, Japan, UK, Australia, others as needed).

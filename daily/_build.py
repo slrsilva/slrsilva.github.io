@@ -215,10 +215,20 @@ def archive_page(entries: list[str]) -> str:
 # ── Build ─────────────────────────────────────────────────────────────────────────────────────
 
 
+def check_no_desk_notes(issue_name: str, page: str) -> None:
+    """Stop the build if a current-layout issue still has the FX / Rates / Equities / Commodities desk notes.
+
+    That section was dropped on 3 Dec 2026; the 2 Dec issue (older layout) keeps it in the archive.
+    """
+    if has_grouped_headlines(page) and 'class="desks"' in page:
+        raise SystemExit(f"{issue_name}: remove the desk notes section (<div class=\"desks\">); it is no longer used")
+
+
 def build_issue(issue: Path) -> str:
     """Turn one source issue into the finished page, checking it on the way."""
     page = add_publish_time(add_page_furniture(stamp_published(issue)))
     check_takeaway_links(issue.name, page)
+    check_no_desk_notes(issue.name, page)
     return page
 
 
