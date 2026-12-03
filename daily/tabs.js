@@ -58,4 +58,21 @@
   let start=0;
   try{const saved=localStorage.getItem(key);const k=groups.findIndex(g=>g.id===saved);if(k>=0)start=k;}catch(e){}
   show(start,false);
+
+  // Takeaway "Related" links point at headlines (#markets-3): open that tab, scroll to the article and highlight it.
+  function reveal(hash){
+    const el=hash&&hash.length>1?document.getElementById(decodeURIComponent(hash.slice(1))):null;
+    if(!el) return false;
+    const i=groups.findIndex(g=>g.contains(el));
+    if(i<0) return false;
+    show(i,false);
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+    el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+    return true;
+  }
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]');
+    if(a&&reveal(a.getAttribute('href'))){e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));}
+  });
+  reveal(location.hash);
 })();

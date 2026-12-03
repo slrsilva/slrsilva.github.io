@@ -81,3 +81,9 @@ ul.takeaway li{break-inside:avoid}
 .cats.tabbed .cat:focus-visible{outline:2px solid var(--link);outline-offset:6px;border-radius:4px}
 .tabbar button{flex-shrink:0}
 @media(max-width:560px){.tabbar{gap:0}.tabbar button{flex:1 0 auto;justify-content:center;padding:10px 8px 9px;font-size:14px}}
+/* Takeaway links back to the day's headlines */
+ul.takeaway .refs{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+ul.takeaway .refs a{white-space:nowrap}
+.cat li{scroll-margin-top:110px;border-radius:6px;transition:background-color .6s}
+.cat li.flash{animation:flash 2.2s ease-out}
+@keyframes flash{0%,35%{background:light-dark(#fff4cc,#3a3214)}100%{background:transparent}}

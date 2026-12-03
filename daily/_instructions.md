@@ -41,9 +41,18 @@ S&P 500, QQQ, PSEi, USD/PHP, US 2Y, US 10Y, PH 2Y, PH 10Y, Brent, WTI, Gold (11 
     blocks in the order Markets, Economics, Politics, Business.
     On the page these become tabs (one group shown at a time) via daily/tabs.js, which the build adds; keep each
     group's `<h3>` because it becomes the tab label.
-- **The takeaway:** its own full-width section directly below Top headlines (it replaces the old "Bottom line" column), headed
-  exactly `<h2>The takeaway</h2>`, with about 10 short bold-titled points in `<ul class="takeaway">`: what the day's news means
-  and what to watch, drawing across all four groups. Each point adds analysis beyond restating a headline.
+- **The takeaway:** its own full-width section directly below Top headlines, headed exactly `<h2>The takeaway</h2>`, with about 10
+  short bold-titled points in `<ul class="takeaway">`: what that day's news means and what to watch.
+  - **Every point must come from that day's Top headlines.** Use only facts, figures and quotes that appear in that issue's 32 articles
+    (and the snapshot board); don't bring in a figure, event or source that isn't in the headlines. If a point needs a fact that isn't
+    there, add the story to the right headline group first or drop the point.
+  - Each point connects or interprets 1–4 related articles (ideally across groups) and adds analysis beyond restating a headline.
+    Cover all four groups across the ~10 points, so Politics and Business are not left out.
+  - End each point with links to the articles it draws on, using the ids the build gives each headline (group name in lower case
+    plus its position: markets-1 … markets-8, economics-1 …, politics-1 …, business-1 …):
+    `<span class="refs">Related: <a href="#politics-1">Politics 1</a> · <a href="#markets-1">Markets 1</a></span>`.
+    No other source links in takeaway points: the related articles carry the sources.
+  - The build stops with an error if a point has no Related links or links to a headline that doesn't exist; fix the point and rebuild.
 - **Desk notes:** FX, Rates, Equities, Commodities: 2–3 sentences each with figures and a source.
 - **Latest economic statistics:** a new section placed after the desk notes and before "Upcoming economic indicators", headed exactly
   `<h2>Latest economic statistics</h2>`. It lists the most recent release of the key macroeconomic indicators, grouped by country:

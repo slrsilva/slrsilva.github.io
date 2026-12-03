@@ -41,7 +41,45 @@ def with_sitebar(page: str) -> str:
     # Headline tabs: added here so every issue gets them without the issue file asking for it.
     if 'class="cats"' in page and "/daily/tabs.js" not in page:
         page = page.replace("</body>", TABS_JS + "</body>", 1)
-    return page
+    return with_headline_ids(page)
+
+
+def with_headline_ids(page: str) -> str:
+    """Give each Top headlines article an id like "markets-3" so takeaway points can link to it."""
+    if 'class="cats"' not in page:
+        return page
+
+    def group(m):
+        name = re.sub(r"[^a-z0-9]+", "-", m.group(2).strip().lower())
+        n = 0
+
+        def item(li):
+            nonlocal n
+            n += 1
+            return f'<li id="{name}-{n}">'
+
+        return m.group(1) + re.sub(r'<li(?: id="[^"]*")?>', item, m.group(3)) + m.group(4)
+
+    return re.sub(r'(<div class="cat"><h3>([^<]+)</h3>\s*<ol>)(.*?)(</ol>)', group, page, flags=re.S)
+
+
+def check_takeaway_links(name: str, page: str) -> None:
+    """Every takeaway point must link to at least one of that day's headlines, and every link must exist."""
+    if 'class="cats"' not in page or 'class="takeaway"' not in page:
+        return
+    ids = set(re.findall(r'<li id="([a-z0-9-]+-\d+)">', page))
+    ul = re.search(r'<ul class="takeaway">(.*?)</ul>', page, re.S).group(1)
+    problems = []
+    for i, li in enumerate(re.findall(r"<li>(.*?)</li>", ul, re.S), 1):
+        links = re.findall(r'<span class="refs">.*?</span>', li, re.S)
+        targets = re.findall(r'href="#([^"]+)"', links[0]) if links else []
+        if not targets:
+            problems.append(f"takeaway point {i} has no Related links to the day's headlines")
+        for t in targets:
+            if t not in ids:
+                problems.append(f"takeaway point {i} links to #{t}, which is not a headline in this issue")
+    if problems:
+        raise SystemExit(f"{name}: " + "; ".join(problems))
 
 
 MANILA = timezone(timedelta(hours=8))
@@ -97,6 +135,7 @@ def main() -> None:
     items = []
     for p in issues:
         page = with_published(with_sitebar(stamp_published(p)))
+        check_takeaway_links(p.name, page)
         (ARCHIVE / p.name).write_text(page, encoding="utf-8")
         d = date.fromisoformat(p.stem)
         label = f"{d:%a} {d.day} {d:%b %Y}"
