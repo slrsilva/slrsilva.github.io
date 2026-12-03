@@ -73,6 +73,9 @@ S&P 500, QQQ, PSEi, USD/PHP, US 2Y, US 10Y, PH 2Y, PH 10Y, Brent, WTI, Gold (11 
   - HTML: inside `<section class="band" style="padding-top:0"><div class="wrap">`, use one table in a `<div class="scroll">`
     with `class="econ"`, a `<tbody>` per country whose first row is `<tr class="grp"><th colspan="4">United States</th></tr>`,
     and rows `<tr><td>CPI, y/y (Oct)</td><td><a href="…">3.4%</a><small>13 Nov</small></td><td>3.2%</td><td>What it means…</td></tr>`.
+  - On the page this table gets **United States · Philippines · Others** tabs (added by daily/tabs.js). The tabs read the
+    country rows, so keep one `<tbody>` per country, and spell the first two exactly `United States` and `Philippines`;
+    every other country goes under Others automatically.
 - **No desk notes:** don't add the old FX / Rates / Equities / Commodities section (`<div class="desks">`); it was removed
   on 3 Dec 2026. Market detail belongs in the snapshot board and the Markets headlines.
 - **Upcoming economic indicators:** the last section, headed exactly `<h2>Upcoming economic indicators</h2>` (it replaces the
@@ -84,6 +87,8 @@ S&P 500, QQQ, PSEi, USD/PHP, US 2Y, US 10Y, PH 2Y, PH 10Y, Brent, WTI, Gold (11 
   - Release dates must come from official calendars or reputable economic calendars; never guess a date or a forecast.
   - HTML: inside `<section class="band" style="padding-top:0"><div class="wrap">`, a `<div class="scroll">` with
     `<table class="econ upcoming">`, and a short `<p class="flag">` note below it.
+  - On the page this table also gets **United States · Philippines · Others** tabs. They sort rows by the flag at the start of
+    the Indicator cell, so every row must start with its country's flag emoji (🇺🇸 for the US, 🇵🇭 for the Philippines).
 
 ## Sources
 Use web search for the latest session. Prefer primary or reputable sources: AP, Reuters, Bloomberg, CNBC, WSJ, FT,

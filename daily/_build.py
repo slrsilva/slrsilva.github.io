@@ -10,7 +10,7 @@ the website serves:
     daily/_issues/2026-12-03.html   (source, edited by hand or by the daily run)
             │
             ├─ stamp the publish time into the source the first time it's built
-            ├─ add the site bar, the sticky disclaimer and the headline-tabs script
+            ├─ add the site bar, the sticky disclaimer and the tabs script
             ├─ give every headline an id (markets-1 … business-8) for The takeaway's links
             ├─ add "Published 9:23 am PHT" to the header date line
             └─ check that every takeaway point links to that day's headlines
@@ -51,7 +51,7 @@ SITEBAR = """<nav class="sitebar"><div class="wrap">
 <aside class="disclaimer"><div class="wrap">Researched and written by Claude each weekday morning, as an experiment in what AI can do. Figures come from the linked sources and may contain errors. <b>This is not financial advice. It's for educational purposes only.</b></div></aside>
 """
 
-# Turns the four headline groups into tabs; only added to issues that have grouped headlines.
+# Tabs for the headline groups and the two economic tables; added to issues that have any of them.
 TABS_SCRIPT = '<script src="/daily/tabs.js"></script>\n'
 
 # ── Publish time ──────────────────────────────────────────────────────────────────────────────
@@ -115,9 +115,10 @@ def add_page_furniture(page: str) -> str:
     page = re.sub(r'<aside class="disclaimer">.*?</aside>\n?', "", page, flags=re.S)
     page = re.sub(r"<body[^>]*>\n?", lambda m: m.group(0) + SITEBAR, page, count=1)
 
+    has_tabs = has_grouped_headlines(page) or 'class="econ' in page
+    if has_tabs and "/daily/tabs.js" not in page:
+        page = page.replace("</body>", TABS_SCRIPT + "</body>", 1)
     if has_grouped_headlines(page):
-        if "/daily/tabs.js" not in page:
-            page = page.replace("</body>", TABS_SCRIPT + "</body>", 1)
         page = add_headline_ids(page)
     return page
 

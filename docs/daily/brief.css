@@ -141,6 +141,9 @@ h1 { font-weight: 300; font-size: clamp(32px, 5vw, 48px); line-height: 1.05; let
   100%    { background: transparent; }
 }
 
+/* Economic tables as tabs (United States · Philippines · Others), also built by tabs.js */
+.wrap > .tabbar + .scroll { margin-top: -6px; }
+
 /* ── 6. The takeaway ───────────────────────────────────────────────────────────────────────── */
 ul.takeaway { columns: 2 22em; column-gap: clamp(24px, 4vw, 56px); }
 ul.takeaway li { break-inside: avoid; }
@@ -181,6 +184,9 @@ table.upcoming td:nth-child(4) small { display: inline; color: var(--mute); font
   .track { grid-column: 1 / -1; grid-row: 3; }
 
   .disclaimer { font-size: 12.5px; line-height: 1.4; padding-block: 8px; }
+
+  /* Economic tables keep readable columns and scroll sideways inside .scroll instead of squeezing */
+  table.econ { min-width: 640px; }
 
   /* Four tabs share the width */
   .tabbar { gap: 0; }
