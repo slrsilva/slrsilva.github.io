@@ -39,6 +39,8 @@ S&P 500, QQQ, PSEi, USD/PHP, US 2Y, US 10Y, PH 2Y, PH 10Y, Brent, WTI, Gold (11 
     Markets, its political or corporate cause in Politics or Business.
   - HTML: `<h2>Top headlines</h2>` then `<div class="cats">` holding four `<div class="cat"><h3>Markets</h3><ol>…</ol></div>`
     blocks in the order Markets, Economics, Politics, Business.
+    On the page these become tabs (one group shown at a time) via daily/tabs.js, which the build adds; keep each
+    group's `<h3>` because it becomes the tab label.
 - **The takeaway:** its own full-width section directly below Top headlines (it replaces the old "Bottom line" column), headed
   exactly `<h2>The takeaway</h2>`, with about 10 short bold-titled points in `<ul class="takeaway">`: what the day's news means
   and what to watch, drawing across all four groups. Each point adds analysis beyond restating a headline.

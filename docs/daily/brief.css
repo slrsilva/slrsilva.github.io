@@ -67,3 +67,19 @@ table.upcoming td:nth-child(4) small{display:inline;color:var(--mute);font-size:
 ul.takeaway{columns:2 22em;column-gap:clamp(24px,4vw,56px)}
 ul.takeaway li{break-inside:avoid}
 @media(max-width:720px){.cats{grid-template-columns:minmax(0,1fr)}}
+/* Top headlines as tabs (built by tabs.js; without JS the groups stay in a grid) */
+.tabbar{display:flex;gap:4px;border-bottom:1px solid var(--rule);margin:0 0 18px;overflow-x:auto;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbar button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 14px 9px;font:600 15px/1.2 inherit;font-family:inherit;color:var(--mute);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.tabbar button small{font-size:11px;font-weight:600;color:var(--mute);background:light-dark(#eef2f6,#1a2840);border-radius:999px;padding:1px 7px}
+.tabbar button:hover{color:var(--ink)}
+.tabbar button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--link)}
+.tabbar button[aria-selected="true"] small{background:light-dark(#e6f0fb,#14304f);color:var(--link)}
+.tabbar button:focus-visible{outline:2px solid var(--link);outline-offset:-2px;border-radius:4px 4px 0 0}
+.cats.tabbed{display:block}
+.cats.tabbed .cat h3{display:none}
+.cats.tabbed .cat ol{columns:2 22em;column-gap:clamp(24px,4vw,56px)}
+.cats.tabbed .cat li{break-inside:avoid}
+.cats.tabbed .cat:focus-visible{outline:2px solid var(--link);outline-offset:6px;border-radius:4px}
+.tabbar button{flex-shrink:0}
+@media(max-width:560px){.tabbar{gap:0}.tabbar button{flex:1 0 auto;justify-content:center;padding:10px 8px 9px;font-size:14px}.tabbar button small{display:none}}

@@ -2,7 +2,7 @@
 """Build the My Morning Brief pages from daily/_issues/*.html.
 
 Each issue is a full HTML page named YYYY-MM-DD.html. This script:
-  * adds the site bar (back to sandrosilva.site, latest, past issues) to each issue,
+  * adds the site bar (back to sandrosilva.site, latest, past issues), the disclaimer and the headline tabs script,
   * writes daily/archive/YYYY-MM-DD.html for every issue,
   * records each issue's publish time (Manila) and shows it in the header date line,
   * writes daily/index.html as a copy of the newest issue,
@@ -31,10 +31,17 @@ SITEBAR = """<nav class="sitebar"><div class="wrap">
 """
 
 
+TABS_JS = '<script src="/daily/tabs.js"></script>\n'
+
+
 def with_sitebar(page: str) -> str:
     page = re.sub(r'<nav class="sitebar">.*?</nav>\n?', "", page, flags=re.S)
     page = re.sub(r'<aside class="disclaimer">.*?</aside>\n?', "", page, flags=re.S)
-    return re.sub(r"<body[^>]*>\n?", lambda m: m.group(0) + SITEBAR, page, count=1)
+    page = re.sub(r"<body[^>]*>\n?", lambda m: m.group(0) + SITEBAR, page, count=1)
+    # Headline tabs: added here so every issue gets them without the issue file asking for it.
+    if 'class="cats"' in page and "/daily/tabs.js" not in page:
+        page = page.replace("</body>", TABS_JS + "</body>", 1)
+    return page
 
 
 MANILA = timezone(timedelta(hours=8))
@@ -129,7 +136,7 @@ def main() -> None:
     if DOCS.exists():
         shutil.rmtree(DOCS)
     DOCS.mkdir(parents=True)
-    for name in ("index.html", "brief.css", "board.js"):
+    for name in ("index.html", "brief.css", "board.js", "tabs.js"):
         shutil.copy2(HERE / name, DOCS / name)
     shutil.copytree(ARCHIVE, DOCS / "archive")
     print(f"built {len(issues)} issue(s); latest {issues[-1].stem}")
