@@ -19,6 +19,18 @@ S&P 500, QQQ, PSEi, USD/PHP, US 2Y, US 10Y, PH 2Y, PH 10Y, Brent, WTI, Gold (11 
   If only a level is available, put its date as the label (e.g. `"24 Nov"`) and `barValue` 0.
 - A one-line "why" and a link to the source of that figure.
 - A figure from a single secondary source gets ` †` after its name. Never invent or estimate a number.
+- **S&P 500, QQQ and PSEi:** take these from Yahoo Finance, with Bloomberg as the cross-check and fallback.
+  Run `node daily/_tools/indices.js`; it prints JSON with each one's latest completed close, the previous close,
+  the % change, the session date, the Yahoo Finance quote URL and the Bloomberg quote URL.
+  - Primary source is Yahoo Finance: use `close` as the value (S&P 500 and PSEi to 2 decimals with thousands separators,
+    QQQ as `$666.26`) and `pct` as `pctChange`. Link to the `url` field (the Yahoo Finance quote page) with source label
+    "Yahoo Finance". These figures need no ` †`.
+  - Cross-check each close against Bloomberg's report of that session (search Bloomberg's markets coverage for the day).
+    If the two differ by more than rounding, say so in the "why".
+  - If the script returns an `error` for an index, use the close and % change reported by Bloomberg instead and link to the
+    Bloomberg story, or to the `bloomberg` quote URL, with source label "Bloomberg". Add ` †` if Bloomberg is the only source.
+  - Make sure `date` is the session the issue covers (the date line's "covers … close"). The PSEi `date` may be a
+    day different from the US indices' because Manila trades ahead of New York.
 - **PH 2Y and PH 10Y:** always take these from the PHP BVAL reference rates. Run `node daily/_tools/ph_bval.js`; it prints
   JSON with the fixing date, the source, and each tenor's BVAL rate and bp change.
   - Primary source is PDS, "PHP BVAL Benchmark Tenors" on https://www.pds.com.ph/government-securities/ (published 5 pm Manila;
