@@ -48,7 +48,7 @@ SITEBAR = """<nav class="sitebar"><div class="wrap">
 <a href="/">← Sandro Silva</a>
 <span><a href="/daily/">Latest</a> · <a href="/daily/archive/">Past issues</a></span>
 </div></nav>
-<aside class="disclaimer"><div class="wrap">Researched and written by Claude each weekday morning, as an experiment in what AI can do. Figures come from the linked sources and may contain errors. <b>This is not financial advice. It's for educational purposes only.</b></div></aside>
+<aside class="disclaimer"><div class="wrap"><b>This is my own personal project and does not reflect the views or position of my employer.</b> Researched and written by Claude each weekday morning, as an experiment in what AI can do. Figures come from the linked sources and may contain errors. <b>This is not financial advice. It's for educational purposes only.</b></div></aside>
 """
 
 # Tabs for the headline groups and the two economic tables; added to issues that have any of them.
