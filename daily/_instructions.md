@@ -6,6 +6,37 @@ The daily scheduled task follows this file. Edit it to change what the page cove
 A two-minute morning read for an investor based in the Philippines who follows US and PH markets.
 Plain, factual and short. No hype, no predictions stated as fact. Not investment advice.
 
+## Writing voice for the In brief boxes
+Write like a calm, sensible long-term investor explaining the day to a friend, in the spirit of Ben Carlson
+(A Wealth of Common Sense), with a light touch. Capture the traits, never copy his wording.
+- **Plain and conversational.** Short, everyday words; explain a term in a few words if a reader might not know it.
+  An occasional "I" or reality check is fine, but no catchphrases, jokes or one-line zingers.
+- **Concrete, never vague.** Every point names at least one real figure from that group's articles (a level, % change,
+  date or amount) and says plainly what happened and why: "X happened, so Y". Banned filler: "fragile", "headwinds",
+  "tailwinds", "in focus", "remains to be seen", "bunch(es) risk", "mixed picture", "all eyes on", "navigate".
+- **Long-term perspective in "For investors".** Step back from the day's move: say whether it is likely noise or a slower,
+  more lasting signal, and what matters for someone investing for years rather than days. Humble about the future:
+  no forecasts stated as fact, no buy/sell calls.
+- **Length:** each point at most 3 sentences.
+- **Facts from the headlines only.** No outside history, statistics or events, even well-known ones; general framing
+  ("one day's move rarely means much") is fine.
+
+Example of the voice (Markets, 10 Dec 2026):
+> **The news:** Stocks made a round trip on Fed day: the S&P 500 fell 1.4% after the hike and still closed up less than a
+> point at 7,258. In Manila, the PSEi rose 0.97% to its highest since 11 November as the 10-year T-bond sold at 7.642%,
+> down from 8.189% in October.
+>
+> **For investors:** A 1.4% swing that ends flat is a good reminder that one day's move rarely means much. The slower
+> signal matters more: the US yield curve is the flattest in two years, a sign traders expect higher rates to cool growth
+> over time. At home, falling yields are helping stocks, though foreigners were still net sellers of ₱109 million.
+
+Another (Business, 10 Dec 2026):
+> **For investors:** This week the market paid up for buybacks and punished soft guidance, even after earnings beats.
+> Vista Land, at its lowest since 2009, is a reminder that a cheap stock can always get cheaper. Over the long run, a
+> company's balance sheet matters as much as its share price.
+
+Not like this (vague): "Lower local rates are lifting Philippine stocks and bonds, but foreign selling makes the rally fragile."
+
 ## Do a fresh run every day
 Research from scratch. Don't reuse the previous issue's stories, wording or links: every headline
 and In brief point must come from that morning's research. Use the previous issue only for
@@ -60,9 +91,10 @@ S&P 500, QQQ, PSEi, USD/PHP, US 2Y, US 10Y, PH 2Y, PH 10Y, Brent, WTI, Gold (11 
     group's `<h3>` because it becomes the tab label.
 - **In brief (replaces "The takeaway" from 10 Dec 2026):** each headline group opens with its own two-point summary, so the
   summary changes with the Markets / Economics / Politics / Business tab the reader picks. There is no separate takeaway section.
-  - Exactly 2 points per group: **The news** (one or two sentences summarising that group's 8 articles, the most important
-    first) and **For investors** (what the news could mean for markets, rates, the peso or Philippine and US investors).
-    Each point adds analysis beyond restating a headline. Plain and short; no predictions stated as fact; not advice.
+  - Exactly 2 points per group, each at most 3 sentences and written in the voice above: **The news** (a summary of that
+    group's 8 articles, the most important first) and **For investors** (a long-term view of what the news means for
+    markets, rates, the peso or Philippine and US investors). Each point adds analysis beyond restating a headline;
+    no predictions stated as fact; not advice.
   - Use only facts, figures and quotes from that group's own 8 articles (and the snapshot board). Don't bring in a figure,
     event or source that isn't in them.
   - End each point with links to the articles it draws on, using only that group's headline ids
