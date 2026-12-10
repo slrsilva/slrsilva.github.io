@@ -17,6 +17,9 @@ Write like a calm, sensible long-term investor explaining the day to a friend, i
 - **Long-term perspective in "For investors".** Step back from the day's move: say whether it is likely noise or a slower,
   more lasting signal, and what matters for someone investing for years rather than days. Humble about the future:
   no forecasts stated as fact, no buy/sell calls.
+- **No company names in "For investors".** Talk about types of stocks and sectors instead: "quality stocks", "companies
+  with strong balance sheets", "cash-rich companies", "chipmakers", "Philippine property developers", "banks". Name
+  specific companies only in "The news". The point is the lesson for a long-term investor, not a stock tip.
 - **Length:** each point at most 3 sentences.
 - **Facts from the headlines only.** No outside history, statistics or events, even well-known ones; general framing
   ("one day's move rarely means much") is fine.
@@ -32,10 +35,15 @@ Example of the voice (Markets, 10 Dec 2026):
 
 Another (Business, 10 Dec 2026):
 > **For investors:** This week the market paid up for buybacks and punished soft guidance, even after earnings beats.
-> Vista Land, at its lowest since 2009, is a reminder that a cheap stock can always get cheaper. Over the long run, a
-> company's balance sheet matters as much as its share price.
+> A Philippine developer missing a ₱3.17 billion bond payment is a reminder that a cheap stock can always get cheaper.
+> Over the long run, quality stocks with strong balance sheets tend to hold up better than whatever looks cheapest.
 
-Not like this (vague): "Lower local rates are lifting Philippine stocks and bonds, but foreign selling makes the rally fragile."
+Not like this:
+- Vague: "Lower local rates are lifting Philippine stocks and bonds, but foreign selling makes the rally fragile."
+- Names companies in "For investors": "Markets are rewarding cash returns and steady demand and punishing weak guidance;
+  in Philippine property, Vista Land's credit stress is likely to push money toward the strongest groups such as Ayala."
+  Say instead: "…in Philippine property, one developer's credit stress is likely to push money toward quality names
+  with strong balance sheets."
 
 ## Do a fresh run every day
 Research from scratch. Don't reuse the previous issue's stories, wording or links: every headline
