@@ -8,7 +8,7 @@
 // The issue's HTML always contains everything; this script adds a row of tab buttons and hides
 // what isn't selected. Without JavaScript nothing is hidden, so the full sections still show.
 // Each tab row remembers its last choice in this browser, and links to a headline (#politics-3,
-// used by The takeaway) open the right headline tab.
+// used by the In brief boxes) open the right headline tab.
 (function () {
   // ── Reusable tab builder ────────────────────────────────────────────────────────────────────
   //   insertBefore  element the tab row goes in front of

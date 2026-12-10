@@ -7,8 +7,8 @@ A two-minute morning read for an investor based in the Philippines who follows U
 Plain, factual and short. No hype, no predictions stated as fact. Not investment advice.
 
 ## Do a fresh run every day
-Research from scratch. Don't reuse the previous issue's stories, wording or links: every headline,
-and takeaway point must come from that morning's research. Use the previous issue only for
+Research from scratch. Don't reuse the previous issue's stories, wording or links: every headline
+and In brief point must come from that morning's research. Use the previous issue only for
 its HTML structure.
 
 ## Snapshot board (the `rows` array), in this order
@@ -58,19 +58,22 @@ S&P 500, QQQ, PSEi, USD/PHP, US 2Y, US 10Y, PH 2Y, PH 10Y, Brent, WTI, Gold (11 
     blocks in the order Markets, Economics, Politics, Business.
     On the page these become tabs (one group shown at a time) via daily/tabs.js, which the build adds; keep each
     group's `<h3>` because it becomes the tab label.
-- **The takeaway:** its own full-width section directly below Top headlines, headed exactly `<h2>The takeaway</h2>`, with about 10
-  short bold-titled points in `<ul class="takeaway">`: what that day's news means and what to watch.
-  - **Every point must come from that day's Top headlines.** Use only facts, figures and quotes that appear in that issue's 32 articles
-    (and the snapshot board); don't bring in a figure, event or source that isn't in the headlines. If a point needs a fact that isn't
-    there, add the story to the right headline group first or drop the point.
-  - Each point connects or interprets 1–4 related articles (ideally across groups) and adds analysis beyond restating a headline.
-    Cover all four groups across the ~10 points, so Politics and Business are not left out.
-  - End each point with links to the articles it draws on, using the ids the build gives each headline (group name in lower case
-    plus its position: markets-1 … markets-8, economics-1 …, politics-1 …, business-1 …):
-    `<span class="refs">Related: <a href="#politics-1">Politics 1</a> · <a href="#markets-1">Markets 1</a></span>`.
-    No other source links in takeaway points: the related articles carry the sources.
-  - The build stops with an error if a point has no Related links or links to a headline that doesn't exist; fix the point and rebuild.
-- **Latest economic statistics:** a section placed after The takeaway and before "Upcoming economic indicators", headed exactly
+- **In brief (replaces "The takeaway" from 10 Dec 2026):** each headline group opens with its own two-point summary, so the
+  summary changes with the Markets / Economics / Politics / Business tab the reader picks. There is no separate takeaway section.
+  - Exactly 2 points per group: **The news** (one or two sentences summarising that group's 8 articles, the most important
+    first) and **For investors** (what the news could mean for markets, rates, the peso or Philippine and US investors).
+    Each point adds analysis beyond restating a headline. Plain and short; no predictions stated as fact; not advice.
+  - Use only facts, figures and quotes from that group's own 8 articles (and the snapshot board). Don't bring in a figure,
+    event or source that isn't in them.
+  - End each point with links to the articles it draws on, using only that group's headline ids
+    (markets-1 … markets-8 in Markets, economics-1 … in Economics, and so on):
+    `<span class="refs">Related: <a href="#markets-1">Markets 1</a> · <a href="#markets-6">Markets 6</a></span>`.
+  - HTML: right after each group's `<h3>` and before its `<ol>`:
+    `<div class="gist"><h4>In brief</h4>` `<ul><li><b>The news</b>… <span class="refs">…</span></li>`
+    `<li><b>For investors</b>… <span class="refs">…</span></li></ul></div>`.
+  - The build stops with an error if a group has no In brief box, a box doesn't have exactly 2 points, a point has no Related
+    links or links to a headline outside its group, or the old `<ul class="takeaway">` section is still on the page.
+- **Latest economic statistics:** a section placed after Top headlines and before "Upcoming economic indicators", headed exactly
   `<h2>Latest economic statistics</h2>`. It lists the most recent release of the key macroeconomic indicators, grouped by country:
   - **United States:** CPI and core CPI, PCE / core PCE, nonfarm payrolls, unemployment rate, GDP, ISM manufacturing and services,
     retail sales, JOLTS job openings, initial jobless claims, fed funds target rate.

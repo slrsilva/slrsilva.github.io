@@ -11,9 +11,9 @@ the website serves:
             │
             ├─ stamp the publish time into the source the first time it's built
             ├─ add the site bar, the sticky disclaimer and the tabs script
-            ├─ give every headline an id (markets-1 … business-8) for The takeaway's links
+            ├─ give every headline an id (markets-1 … business-8) for the In brief links
             ├─ add "Published 9:23 am PHT" to the header date line
-            └─ check that every takeaway point links to that day's headlines
+            └─ check that each In brief point links to that day's headlines in its group
             ▼
     daily/archive/2026-12-03.html   one page per issue
     daily/index.html                the newest issue (served at /daily/)
@@ -129,7 +129,8 @@ def has_grouped_headlines(page: str) -> bool:
 
 
 # One headline group: <div class="cat"><h3>Markets</h3> <ol> …articles… </ol>
-HEADLINE_GROUP = re.compile(r'(<div class="cat"><h3>([^<]+)</h3>\s*<ol>)(.*?)(</ol>)', re.S)
+# The group may start with its In brief box (<div class="gist">…</div>) before the <ol>.
+HEADLINE_GROUP = re.compile(r'(<div class="cat"><h3>([^<]+)</h3>.*?<ol>)(.*?)(</ol>)', re.S)
 
 
 def add_headline_ids(page: str) -> str:
@@ -147,27 +148,51 @@ def add_headline_ids(page: str) -> str:
 # ── Checks ────────────────────────────────────────────────────────────────────────────────────
 
 
-def check_takeaway_links(issue_name: str, page: str) -> None:
-    """Stop the build unless every takeaway point links to headlines that exist in the same issue.
+def _check_refs(where: str, point: str, allowed: set[str], problems: list[str]) -> None:
+    """One summary point must end with <span class="refs">Related: <a href="#markets-1">…</a></span>."""
+    related = re.search(r'<span class="refs">(.*?)</span>', point, re.S)
+    targets = re.findall(r'href="#([^"]+)"', related.group(1)) if related else []
+    if not targets:
+        problems.append(f"{where} has no Related links to the day's headlines")
+    for target in targets:
+        if target not in allowed:
+            problems.append(f"{where} links to #{target}, which is not a headline in that group")
 
-    Each point in The takeaway must end with <span class="refs">Related: <a href="#politics-1">…</a></span>
-    pointing at that day's articles. This keeps the takeaway grounded in the day's news.
+
+def check_summary_links(issue_name: str, page: str) -> None:
+    """Stop the build unless the day's summaries are grounded in that day's headlines.
+
+    From 10 Dec 2026 each headline group opens with an In brief box of exactly two points,
+    <div class="gist"><h4>In brief</h4><ul><li>…</li><li>…</li></ul></div>, and each point links only
+    to headlines in its own group. Older issues have one "The takeaway" list that may link to any group.
     """
-    takeaway = re.search(r'<ul class="takeaway">(.*?)</ul>', page, re.S)
-    if not has_grouped_headlines(page) or not takeaway:
-        return   # older issues don't have this layout
-
-    headline_ids = set(re.findall(r'<li id="([a-z0-9-]+-\d+)">', page))
+    if not has_grouped_headlines(page):
+        return
     problems = []
+    gists = 0
+    for group in re.finditer(r'<div class="cat"><h3>([^<]+)</h3>(.*?)</ol>', page, re.S):
+        title, content = group.groups()
+        gist = re.search(r'<div class="gist">(.*?)</div>', content, re.S)
+        if not gist:
+            continue
+        gists += 1
+        slug = re.sub(r"[^a-z0-9]+", "-", title.strip().lower())
+        allowed = set(re.findall(rf'<li id="({slug}-\d+)">', content))
+        points = re.findall(r"<li>(.*?)</li>", gist.group(1), re.S)
+        if len(points) != 2:
+            problems.append(f"{title} In brief has {len(points)} points, not 2")
+        for number, point in enumerate(points, start=1):
+            _check_refs(f"{title} In brief point {number}", point, allowed, problems)
 
-    for number, point in enumerate(re.findall(r"<li>(.*?)</li>", takeaway.group(1), re.S), start=1):
-        related = re.search(r'<span class="refs">(.*?)</span>', point, re.S)
-        targets = re.findall(r'href="#([^"]+)"', related.group(1)) if related else []
-        if not targets:
-            problems.append(f"takeaway point {number} has no Related links to the day's headlines")
-        for target in targets:
-            if target not in headline_ids:
-                problems.append(f"takeaway point {number} links to #{target}, which is not a headline in this issue")
+    takeaway = re.search(r'<ul class="takeaway">(.*?)</ul>', page, re.S)
+    if gists and takeaway:
+        problems.append("remove The takeaway section; each headline group has its own In brief box now")
+    elif gists and gists != len(re.findall(r'<div class="cat">', page)):
+        problems.append("every headline group needs an In brief box")
+    elif takeaway:   # older layout
+        headline_ids = set(re.findall(r'<li id="([a-z0-9-]+-\d+)">', page))
+        for number, point in enumerate(re.findall(r"<li>(.*?)</li>", takeaway.group(1), re.S), start=1):
+            _check_refs(f"takeaway point {number}", point, headline_ids, problems)
 
     if problems:
         raise SystemExit(f"{issue_name}: " + "; ".join(problems))
@@ -228,7 +253,7 @@ def check_no_desk_notes(issue_name: str, page: str) -> None:
 def build_issue(issue: Path) -> str:
     """Turn one source issue into the finished page, checking it on the way."""
     page = add_publish_time(add_page_furniture(stamp_published(issue)))
-    check_takeaway_links(issue.name, page)
+    check_summary_links(issue.name, page)
     check_no_desk_notes(issue.name, page)
     return page
 

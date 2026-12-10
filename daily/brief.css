@@ -1,6 +1,6 @@
 /* My Morning Brief: shared styles for every issue page and the past-issues list.
    Sections: 1 colours & base · 2 site bar & disclaimer · 3 header & snapshot board · 4 text sections
-             5 headline tabs · 6 the takeaway · 7 tables · 8 small screens */
+             5 headline tabs · 6 In brief · 7 tables · 8 small screens */
 
 /* ── 1. Colours & base ─────────────────────────────────────────────────────────────────────────
    light-dark(light, dark) picks the value for the reader's light or dark mode. */
@@ -133,7 +133,7 @@ h1 { font-weight: 300; font-size: clamp(32px, 5vw, 48px); line-height: 1.05; let
 .cats.tabbed .cat li { break-inside: avoid; }
 .cats.tabbed .cat:focus-visible { outline: 2px solid var(--link); outline-offset: 6px; border-radius: 4px; }
 
-/* A headline opened from a takeaway link: scroll clear of the pinned disclaimer, then flash */
+/* A headline opened from an In brief link: scroll clear of the pinned disclaimer, then flash */
 .cat li { scroll-margin-top: 110px; border-radius: 6px; transition: background-color .6s; }
 .cat li.flash { animation: flash 2.2s ease-out; }
 @keyframes flash {
@@ -144,10 +144,21 @@ h1 { font-weight: 300; font-size: clamp(32px, 5vw, 48px); line-height: 1.05; let
 /* Economic tables as tabs (United States · Philippines · Others), also built by tabs.js */
 .wrap > .tabbar + .scroll { margin-top: -6px; }
 
-/* ── 6. The takeaway ───────────────────────────────────────────────────────────────────────── */
+/* ── 6. In brief: a two-point summary at the top of each headline tab ──────────────────────── */
+.gist {
+  margin: 0 0 22px; padding: 14px 18px;
+  background: light-dark(#f2f6fb, #13203a); border-left: 4px solid var(--link); border-radius: 0 8px 8px 0;
+}
+.gist h4 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
+.gist ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(20em, 1fr)); gap: 10px clamp(20px, 3vw, 40px); }
+.gist li b { display: block; }
+.gist .refs { display: block; font-size: 13px; color: var(--mute); margin-top: 4px; }   /* "Related: …" */
+.gist .refs a { white-space: nowrap; }
+
+/* Older issues (before 10 Dec 2026) still have a separate "The takeaway" section */
 ul.takeaway { columns: 2 22em; column-gap: clamp(24px, 4vw, 56px); }
 ul.takeaway li { break-inside: avoid; }
-ul.takeaway .refs { display: block; font-size: 13px; color: var(--mute); margin-top: 2px; }   /* "Related: …" */
+ul.takeaway .refs { display: block; font-size: 13px; color: var(--mute); margin-top: 2px; }
 ul.takeaway .refs a { white-space: nowrap; }
 
 /* ── 7. Tables: Latest economic statistics & Upcoming economic indicators ─────────────────── */
