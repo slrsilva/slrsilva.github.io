@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.40">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="An interactive look at every daily Treasury yield curve since 2007, and the spreads worth monitoring as the curve flattens.">
+
+<title>Watching the Spreads: What the Yield Curve Is Telling Us – Sandro Silva</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../images/favicon-s.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-86daaaaad7353f9cc0c554efc1dd6d94.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-f8dc6eab18fde03278982b0b35885446.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-92a95a9bb5a4d920cd556c6fbd6d32a9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-9773139afc8a01e7be7283176e9e614b.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-9FYFKWYLVG"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-9FYFKWYLVG', { 'anonymize_ip': true});
+</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<meta name="robots" content="noindex">
+<meta name="quarto:status" content="draft">
+
+
+<meta property="og:title" content="Watching the Spreads: What the Yield Curve Is Telling Us – Sandro Silva">
+<meta property="og:description" content="An interactive look at every daily Treasury yield curve since 2007, and the spreads worth monitoring as the curve flattens.">
+<meta property="og:site_name" content="Sandro Silva">
+<meta name="twitter:title" content="Watching the Spreads: What the Yield Curve Is Telling Us – Sandro Silva">
+<meta name="twitter:description" content="An interactive look at every daily Treasury yield curve since 2007, and the spreads worth monitoring as the curve flattens.">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-fixed fullcontent">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><div id="quarto-draft-alert" class="alert alert-warning"><i class="bi bi-pencil-square"></i>Draft</div>
+    <nav class="navbar navbar-expand-md " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Sandro Silva</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../daily/index.html"> 
+<span class="menu-text">My Morning Brief</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects.html"> 
+<span class="menu-text">Grad School</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/silva-sandroluis/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/slrsilva"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../index.xml"> <i class="bi bi-rss" role="img" aria-label="RSS feed">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Watching the Spreads: What the Yield Curve Is Telling Us</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">markets</div>
+    <div class="quarto-category">rates</div>
+    <div class="quarto-category">macro</div>
+    <div class="quarto-category">interactive</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    An interactive look at every daily Treasury yield curve since 2007, and the spreads worth monitoring as the curve flattens.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">Dec 16, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The Treasury yield curve has been flattening. Over the past year the 2-year yield climbed from 3.52% to 4.67%, while the 10-year moved only from 4.14% to 4.84%. The 10-year minus 2-year spread fell from +0.62 to +0.17 points.</p>
+<p>One spread only tells part of the story, so I built a tool to scroll through every daily curve since 2007 and track the spreads that matter.</p>
+<style>
+.yc{--ink:#2a2a2a;--mute:#6b665d;--rule:#e5e0d5;--grid:#eeeae1;--bg:#fdfcf9;--card:#f6f3ec;
+--teal:#3d5a8c;--claret:#b5513f;--ghost:#9b958a;
+--s0:#257de0;--s1:#f47230;--s2:#00b894;--s3:#f2a600;--s4:#ee7fac;--s5:#008a17;--s6:#6a4ce2;color:var(--ink)}
+body.quarto-dark .yc{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--grid:#26282b;--bg:#18191b;--card:#222326;
+--teal:#8fa9d8;--claret:#d77a64;--ghost:#6f6b64;
+--s0:#338ced;--s1:#e76624;--s2:#00a888;--s3:#d28e05;--s4:#e24d8b;--s5:#0aac23;--s6:#9887ef}
+.yc *{box-sizing:border-box;min-width:0}
+.yc .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 14px}
+.yc .figs div{padding:10px 12px 12px 0}
+.yc .figs b{display:block;font-size:1.7rem;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.yc .figs span{font-size:.8rem;color:var(--mute)}.yc .figs i{font-style:normal;font-size:.8rem;font-weight:600}
+.yc .up{color:var(--claret)}.yc .dn{color:var(--teal)}
+.yc .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px}
+.yc #date{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+.yc .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--mute)}
+.yc .legend span{display:inline-flex;align-items:center;gap:6px}
+.yc .sw{display:inline-block;width:22px;height:0;border-top:3px solid var(--teal)}.yc .sw.g{border-top:2px dashed var(--ghost)}
+.yc svg{display:block;width:100%;overflow:visible;font:12px Inter,system-ui,sans-serif}
+.yc #curve{height:clamp(260px,42vh,400px)}
+.yc #spread{height:clamp(200px,30vh,280px);cursor:crosshair;touch-action:none}
+.yc .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:6px 0 4px}
+.yc button,.yc select,.yc input[type=date]{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:6px;padding:0 12px;cursor:pointer}
+.yc button.pri{background:var(--teal);color:var(--bg);border-color:var(--teal);font-weight:600;min-width:96px}
+.yc button:focus-visible,.yc select:focus-visible,.yc input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.yc label{font-size:.85rem;color:var(--mute);display:inline-flex;align-items:center;gap:6px;margin:0}
+.yc #slider{width:100%;accent-color:var(--teal);height:44px;margin:0}
+.yc .ticks{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mute);margin-top:-8px}
+.yc .scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
+.yc .scroll button{flex:none;font-size:14px}
+.yc .note{font-size:.8rem;color:var(--mute);margin:4px 0 0}
+#tip{position:fixed;pointer-events:none;background:var(--ink,#2a2a2a);color:var(--bg,#fff);font-size:13px;padding:6px 9px;border-radius:4px;opacity:0;font-variant-numeric:tabular-nums;z-index:2000}
+.yc details{margin-top:12px}.yc summary{cursor:pointer;font-weight:600;font-size:.9rem}
+.yc table{border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums;margin:6px 0}
+.yc th,.yc td{text-align:right;padding:4px 10px;border-bottom:1px solid var(--rule)}.yc th:first-child,.yc td:first-child{text-align:left}
+.yc #mon{width:100%}.yc #mon td,.yc #mon th{white-space:nowrap}.yc #mon td:last-child,.yc #mon th:last-child{text-align:left;color:var(--mute)}
+.yc #mon label{color:var(--ink);font-size:.95rem;min-height:36px;cursor:pointer}.yc #mon input{width:18px;height:18px;margin:0}
+.yc .inv{color:var(--claret);font-weight:600}
+.yc #yc-load{color:var(--mute);font-size:.9rem}
+</style>
+<section id="the-curve-day-by-day" class="level2">
+<h2 class="anchored" data-anchor-id="the-curve-day-by-day">The curve, day by day</h2>
+<p>Drag the slider, press play, or jump to a key moment. The dashed line is the comparison day.</p>
+<div class="yc">
+<p id="yc-load">Loading daily curves…</p>
+<div class="figs" id="figs"></div>
+<div class="head">
+  <div id="date">—</div>
+  <div class="legend"><span><i class="sw"></i><span id="lgA">Selected day</span></span><span><i class="sw g"></i><span id="lgB">Comparison</span></span></div>
+</div>
+<svg id="curve" role="img" aria-label="Yield curve for the selected date"></svg>
+<div class="ctrl">
+  <button class="pri" id="play" type="button">▶ Play</button>
+  <button id="prev" type="button" aria-label="Previous day">‹</button>
+  <button id="next" type="button" aria-label="Next day">›</button>
+  <label>Speed <select id="speed"><option value="1">1 day / frame</option><option value="5" selected="">1 week / frame</option><option value="21">1 month / frame</option></select></label>
+  <label>Compare <select id="cmp"><option value="0">none</option><option value="21">1 month ago</option><option value="252" selected="">1 year ago</option><option value="pin">a pinned day</option></select></label>
+  <button id="pin" type="button">Pin this day</button>
+  <label>Jump to <input type="date" id="jump" min="2007-01-02"></label>
+</div>
+<input type="range" id="slider" min="0" max="0" value="0" aria-label="Date">
+<div class="ticks" id="ticks"></div>
+<div class="scroll" id="moments"></div>
+<details><summary>Curve table</summary><div class="scroll"><table id="tbl"></table></div></details>
+</div>
+</section>
+<section id="spreads-to-watch" class="level2">
+<h2 class="anchored" data-anchor-id="spreads-to-watch">Spreads to watch</h2>
+<div class="yc">
+<div class="scroll"><table id="mon"></table></div>
+<p class="note">Tick a spread to chart it. Below zero = inverted. Click or drag the chart to jump to a date.</p>
+<svg id="spread" role="img" aria-label="Spread history; click to jump to a date"></svg>
+</div>
+<div id="tip"></div>
+</section>
+<section id="what-they-say-now" class="level2">
+<h2 class="anchored" data-anchor-id="what-they-say-now">What they say now</h2>
+<p>As of 15 Dec 2026:</p>
+<ul>
+<li><strong>It’s a bear flattener.</strong> All yields rose, but the 2-year rose most (+1.15 points) and the 30-year least (+0.45). That points to tighter Fed policy being priced in, not a growth scare.</li>
+<li><strong>3M–2Y flipped positive</strong> (−0.14 to +0.28): the market moved from expecting cuts to expecting hikes.</li>
+<li><strong>2s5s is at −0.01</strong>, just inverted. 2s10s is at +0.17.</li>
+<li><strong>3M–10Y has barely moved</strong> (+0.45), so the bill end isn’t driving this.</li>
+</ul>
+<p>What I’m watching next: 2s10s going below zero, then 3M–10Y. In 2022, 2s10s inverted about four months before 3M–10Y did. After an inversion, a sharp re-steepening led by falling short rates has historically come close to recessions. Scroll to 2007 and 2019–20 to see it.</p>
+<div class="aside-note">
+<p>Data: U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates, 2 Jan 2007 to 15 Dec 2026. Maturities are on a log scale.</p>
+<p><em>This is not financial advice. It’s for educational purposes only.</em></p>
+</div>
+<script>
+{
+const TEN=["1M","3M","6M","1Y","2Y","3Y","5Y","7Y","10Y","20Y","30Y"];
+const YRS=[1/12,.25,.5,1,2,3,5,7,10,20,30];
+const NS="http://www.w3.org/2000/svg";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtD=s=>{const [y,m,d]=s.split("-");return `${+d} ${MON[m-1]} ${y}`};
+const f2=v=>v==null?"–":v.toFixed(2)+"%";
+const sg=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2);
+const MOMENTS=[["2007-02-27","2007: the curve is flat"],["2008-09-15","Lehman collapse"],["2008-12-16","Fed cuts to zero"],["2010-02-08","Steepest: 2010"],["2013-09-05","Taper tantrum"],["2015-12-17","First hike since 2006"],["2019-08-28","2019 inversion"],["2020-03-23","Covid shock"],["2022-03-17","2022 hikes begin"],["2023-07-03","Deepest inversion"],["2024-09-18","First cut, 2024"]];
+
+let D=[],idx=0,pin=null,timer=null;
+// [label, short col, long col, what it reads]; cols index into a row (1=1M … 11=30Y)
+const SP=[["3M–10Y",2,9,"Recession signal"],["2s10s",5,9,"Classic curve slope"],["2s5s",5,7,"Near-term rate path"],["3M–2Y",2,5,"Hikes vs cuts priced"],["5s30s",7,11,"Long-end / term premium"],["2s30s",5,11,"Whole-curve slope"],["10s30s",9,11,"Ultra-long demand"]];
+const on=new Set([0,1,2]);
+let RANGE=[];
+const curve=$("curve"),spread=$("spread"),slider=$("slider"),tip=$("tip");
+
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+
+let YMAX=6;
+function cmpIndex(){const v=$("cmp").value;if(v==="0")return null;if(v==="pin")return pin;return Math.max(0,idx-+v)}
+
+function drawCurve(){
+  const W=curve.clientWidth,H=curve.clientHeight;if(!W||!D.length)return;
+  curve.textContent="";
+  const m={l:44,r:16,t:14,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const lx=Math.log(YRS[0]),ux=Math.log(30);
+  const X=y=>m.l+(Math.log(y)-lx)/(ux-lx)*iw, Y=v=>m.t+ih-(v/YMAX)*ih;
+  for(let v=0;v<=YMAX;v++){
+    el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:v?"var(--grid)":"var(--mute)","stroke-width":1},curve);
+    const t=el("text",{x:m.l-8,y:Y(v)+4,"text-anchor":"end",fill:"var(--mute)"},curve);t.textContent=v+"%";
+  }
+  const narrow=W<520;
+  YRS.forEach((y,i)=>{if(narrow&&(TEN[i]==="6M"||TEN[i]==="3Y"||TEN[i]==="7Y"||TEN[i]==="20Y"))return;const t=el("text",{x:X(y),y:H-8,"text-anchor":"middle",fill:"var(--mute)"},curve);t.textContent=TEN[i]});
+  const path=(row)=>{let d="",pen=false;row.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?"L":"M")+X(YRS[i]).toFixed(1)+","+Y(v).toFixed(1);pen=true});return d};
+  const ci=cmpIndex();
+  if(ci!=null&&ci!==idx){
+    const r=D[ci].slice(1);
+    el("path",{d:path(r),fill:"none",stroke:"var(--ghost)","stroke-width":2,"stroke-dasharray":"5 4"},curve);
+  }
+  const r=D[idx].slice(1);
+  el("path",{d:path(r),fill:"none",stroke:"var(--teal)","stroke-width":3,"stroke-linejoin":"round"},curve);
+  r.forEach((v,i)=>{if(v==null)return;el("circle",{cx:X(YRS[i]),cy:Y(v),r:4.5,fill:"var(--teal)",stroke:"var(--bg)","stroke-width":2},curve)});
+  // end label
+  const last=r[10]??r[9];if(last!=null){const t=el("text",{x:W-m.r,y:Y(last)-12,"text-anchor":"end",fill:"var(--ink)","font-weight":800},curve);t.textContent=last.toFixed(2)+"%"}
+  // hover targets
+  YRS.forEach((y,i)=>{
+    const x0=i?(X(YRS[i-1])+X(y))/2:m.l,x1=i<10?(X(YRS[i+1])+X(y))/2:W-m.r;
+    const h=el("rect",{x:x0,y:m.t,width:x1-x0,height:ih,fill:"transparent"},curve);
+    h.addEventListener("pointermove",e=>{const c=ci!=null&&ci!==idx?D[ci][i+1]:null;
+      tip.innerHTML=`<b>${TEN[i]}</b> ${esc(f2(r[i]))}`+(c!=null?`<br>${esc(fmtD(D[ci][0]))}: ${esc(f2(c))}`+(r[i]!=null?` (${esc(sg(r[i]-c))})`:""):"");
+      showTip(e)});
+    h.addEventListener("pointerleave",()=>tip.style.opacity=0);
+  });
+}
+function showTip(e){tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.min(innerWidth-w-8,e.clientX+12)+"px";tip.style.top=(e.clientY-44)+"px"}
+
+let spGeom=null;
+function sv(row,k){const x=row[SP[k][1]],y=row[SP[k][2]];return x==null||y==null?null:+(y-x).toFixed(2)}
+function drawSpread(){
+  const W=spread.clientWidth,H=spread.clientHeight;if(!W||!D.length)return;
+  spread.textContent="";
+  const m={l:44,r:16,t:10,b:24},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const ks=[...on];let lo=-1,hi=1;
+  ks.forEach(k=>D.forEach(r=>{const v=sv(r,k);if(v!=null){if(v<lo)lo=Math.floor(v);if(v>hi)hi=Math.ceil(v)}}));
+  const X=i=>m.l+i/(D.length-1)*iw,Y=v=>m.t+(hi-v)/(hi-lo)*ih;
+  spGeom={X,m,iw};
+  el("rect",{x:m.l,y:Y(0),width:iw,height:Y(lo)-Y(0),fill:"var(--claret)",opacity:.08},spread);
+  for(let v=lo;v<=hi;v++){
+    el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:v?"var(--grid)":"var(--mute)","stroke-width":1},spread);
+    const t=el("text",{x:m.l-8,y:Y(v)+4,"text-anchor":"end",fill:"var(--mute)"},spread);t.textContent=(v>0?"+":"")+v;
+  }
+  let yr=null;const step=W<520?4:2;
+  D.forEach((r,i)=>{const y=+r[0].slice(0,4);if(y!==yr){yr=y;if((y-2007)%step===0){const t=el("text",{x:X(i),y:H-6,"text-anchor":"start",fill:"var(--mute)"},spread);t.textContent=y}}});
+  ks.forEach(k=>{let d="",pen=false;D.forEach((r,i)=>{const v=sv(r,k);if(v==null){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1);pen=true});
+    el("path",{d,fill:"none",stroke:`var(--s${k})`,"stroke-width":1.5,"stroke-linejoin":"round"},spread)});
+  const cx=X(idx);
+  el("line",{x1:cx,x2:cx,y1:m.t,y2:m.t+ih,stroke:"var(--ink)","stroke-width":1.5},spread);
+  ks.forEach(k=>{const v=sv(D[idx],k);if(v!=null)el("circle",{cx,cy:Y(v),r:5,fill:`var(--s${k})`,stroke:"var(--bg)","stroke-width":2},spread)});
+}
+function monitor(){
+  const r=D[idx],ci=cmpIndex(),c=ci!=null&&ci!==idx?D[ci]:null;
+  $("mon").innerHTML=`<thead><tr><th>Spread</th><th>${esc(fmtD(r[0]))}</th>${c?`<th>vs ${esc(fmtD(c[0]))}</th>`:""}<th>2007–26 range</th><th>Reads</th></tr></thead><tbody>`+
+  SP.map(([n,,,w],k)=>{const v=sv(r,k),p=c?sv(c,k):null,[mn,mx]=RANGE[k];
+    return `<tr><td><label><input type="checkbox" data-k="${k}" ${on.has(k)?"checked":""}><i class="sw" style="border-color:var(--s${k})"></i>${n}</label></td><td class="${v!=null&&v<0?"inv":""}">${v==null?"–":esc(sg(v))}</td>${c?`<td>${v!=null&&p!=null?esc(sg(v-p)):"–"}</td>`:""}<td>${esc(sg(mn))} to ${esc(sg(mx))}</td><td>${w}</td></tr>`}).join("")+"</tbody>";
+}
+$("mon").addEventListener("change",e=>{const k=+e.target.dataset.k;if(e.target.checked)on.add(k);else on.delete(k);drawSpread()});
+function idxFromX(clientX){const b=spread.getBoundingClientRect();const {m,iw}=spGeom;return Math.round(Math.max(0,Math.min(1,(clientX-b.left-m.l)/iw))*(D.length-1))}
+let dragging=false;
+spread.addEventListener("pointerdown",e=>{if(!spGeom)return;dragging=true;spread.setPointerCapture(e.pointerId);stop();go(idxFromX(e.clientX))});
+spread.addEventListener("pointermove",e=>{if(!spGeom)return;const i=idxFromX(e.clientX);if(dragging)go(i);tip.innerHTML=esc(fmtD(D[i][0]))+[...on].map(k=>{const v=sv(D[i],k);return `<br>${SP[k][0]}: <b>${v==null?"–":esc(sg(v))}</b>`}).join("");showTip(e)});
+spread.addEventListener("pointerup",()=>dragging=false);
+spread.addEventListener("pointerleave",()=>{tip.style.opacity=0});
+
+function figs(){
+  const r=D[idx],ci=cmpIndex(),c=ci!=null&&ci!==idx?D[ci]:null;
+  const items=[["2-year",r[5],c&&c[5]],["10-year",r[9],c&&c[9]],["30-year",r[11],c&&c[11]],["10Y − 2Y",r[9]!=null&&r[5]!=null?r[9]-r[5]:null,c&&c[9]!=null&&c[5]!=null?c[9]-c[5]:null,true]];
+  $("figs").innerHTML=items.map(([n,v,p,isS])=>{
+    const val=v==null?"–":isS?sg(v)+" pts":v.toFixed(2)+"%";
+    let ch="";if(v!=null&&p!=null){const d=v-p;ch=`<i class="${d>0?"up":d<0?"dn":""}">${d>0?"▲":d<0?"▼":"■"} ${esc(Math.abs(d).toFixed(2))}</i> `}
+    return `<div><span>${esc(n)}</span><b>${esc(val)}</b>${ch}<span>${c?"vs "+esc(fmtD(c[0])):""}</span></div>`}).join("");
+}
+function table(){
+  const r=D[idx],ci=cmpIndex(),c=ci!=null&&ci!==idx?D[ci]:null;
+  $("tbl").innerHTML=`<thead><tr><th>Maturity</th><th>${esc(fmtD(r[0]))}</th>${c?`<th>${esc(fmtD(c[0]))}</th><th>Change</th>`:""}</tr></thead><tbody>`+
+   TEN.map((t,i)=>`<tr><td>${t}</td><td>${esc(f2(r[i+1]))}</td>${c?`<td>${esc(f2(c[i+1]))}</td><td>${r[i+1]!=null&&c[i+1]!=null?esc(sg(r[i+1]-c[i+1])):"–"}</td>`:""}</tr>`).join("")+"</tbody>";
+}
+function render(){
+  if(!D.length)return;
+  $("date").textContent=fmtD(D[idx][0]);
+  const ci=cmpIndex();$("lgA").textContent=fmtD(D[idx][0]);$("lgB").textContent=ci!=null&&ci!==idx?fmtD(D[ci][0]):"No comparison";
+  slider.value=idx;$("jump").value=D[idx][0];
+  drawCurve();drawSpread();figs();table();monitor();
+}
+let raf=0;function go(i){idx=Math.max(0,Math.min(D.length-1,i));cancelAnimationFrame(raf);raf=requestAnimationFrame(render)}
+function stop(){if(timer){clearInterval(timer);timer=null;$("play").textContent="▶ Play"}}
+$("play").addEventListener("click",()=>{if(timer)return stop();if(idx>=D.length-1)idx=0;$("play").textContent="❚❚ Pause";
+  timer=setInterval(()=>{if(idx>=D.length-1)return stop();go(idx+ +$("speed").value)},matchMedia("(prefers-reduced-motion: reduce)").matches?400:60)});
+$("prev").addEventListener("click",()=>{stop();go(idx-1)});
+$("next").addEventListener("click",()=>{stop();go(idx+1)});
+slider.addEventListener("input",()=>{stop();go(+slider.value)});
+$("cmp").addEventListener("change",()=>{if($("cmp").value==="pin"&&pin==null)pin=idx;render()});
+$("pin").addEventListener("click",()=>{pin=idx;$("cmp").value="pin";render()});
+
+function nearest(s){let lo=0,hi=D.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(D[mid][0]<s)lo=mid+1;else hi=mid}return lo}
+$("jump").addEventListener("change",e=>{if(e.target.value){stop();go(nearest(e.target.value))}});
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;
+  if(e.key==="ArrowLeft"){stop();go(idx-(e.shiftKey?21:1))}else if(e.key==="ArrowRight"){stop();go(idx+(e.shiftKey?21:1))}else if(e.key===" "&&e.target===document.body){e.preventDefault();$("play").click()}});
+const ro=new ResizeObserver(()=>{drawCurve();drawSpread()});ro.observe(curve);ro.observe(spread);
+
+fetch("curves.json").then(r=>r.json()).then(rows=>{
+  D=rows;idx=D.length-1;$("yc-load").remove();
+  slider.max=D.length-1;$("jump").max=D[D.length-1][0];
+  RANGE=SP.map((_,k)=>{let a=1e9,b=-1e9;D.forEach(r=>{const v=sv(r,k);if(v!=null){a=Math.min(a,v);b=Math.max(b,v)}});return[a,b]});
+  YMAX=Math.ceil(Math.max(...D.flatMap(r=>r.slice(1).filter(v=>v!=null))));
+  $("ticks").innerHTML=[0,.25,.5,.75,1].map(f=>`<span>${esc(D[Math.round(f*(D.length-1))][0].slice(0,4))}</span>`).join("");
+  $("moments").innerHTML=MOMENTS.map(([d,n])=>`<button type="button" data-d="${d}">${esc(n)}</button>`).join("")+`<button type="button" data-d="${esc(D[D.length-1][0])}">Latest</button>`;
+  $("moments").addEventListener("click",e=>{const b=e.target.closest("button");if(b){stop();go(nearest(b.dataset.d))}});
+  render();
+}).catch(()=>{$("yc-load").textContent="Could not load the yield data."});
+}
+
+</script>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/sandrosilva\.site");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+          // target, if specified
+          link.setAttribute("target", "_blank");
+          if (link.getAttribute("rel") === null) {
+            link.setAttribute("rel", "noopener");
+          }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Sandro Luis R. Silva</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

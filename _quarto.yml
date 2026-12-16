@@ -20,6 +20,8 @@ website:
   twitter-card: true
   open-graph: true
   page-navigation: false
+  # Drafts render at their URL but stay out of listings, search and the sitemap
+  draft-mode: unlinked
   back-to-top-navigation: false
 
   navbar:
