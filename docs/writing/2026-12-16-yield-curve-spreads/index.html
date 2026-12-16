@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="An interactive look at every daily Treasury yield curve since 2007, and the spreads worth monitoring as the curve flattens.">
+<meta name="description" content="An interactive look at every daily Treasury yield curve since 1962, and the spreads worth monitoring as the curve flattens.">
 
 <title>Watching the Spreads: What the Yield Curve Is Telling Us – Sandro Silva</title>
 <style>
@@ -83,10 +83,10 @@ gtag('config', 'G-9FYFKWYLVG', { 'anonymize_ip': true});
 
 
 <meta property="og:title" content="Watching the Spreads: What the Yield Curve Is Telling Us – Sandro Silva">
-<meta property="og:description" content="An interactive look at every daily Treasury yield curve since 2007, and the spreads worth monitoring as the curve flattens.">
+<meta property="og:description" content="An interactive look at every daily Treasury yield curve since 1962, and the spreads worth monitoring as the curve flattens.">
 <meta property="og:site_name" content="Sandro Silva">
 <meta name="twitter:title" content="Watching the Spreads: What the Yield Curve Is Telling Us – Sandro Silva">
-<meta name="twitter:description" content="An interactive look at every daily Treasury yield curve since 2007, and the spreads worth monitoring as the curve flattens.">
+<meta name="twitter:description" content="An interactive look at every daily Treasury yield curve since 1962, and the spreads worth monitoring as the curve flattens.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -169,7 +169,7 @@ gtag('config', 'G-9FYFKWYLVG', { 'anonymize_ip': true});
 
 <div>
   <div class="description">
-    An interactive look at every daily Treasury yield curve since 2007, and the spreads worth monitoring as the curve flattens.
+    An interactive look at every daily Treasury yield curve since 1962, and the spreads worth monitoring as the curve flattens.
   </div>
 </div>
 
@@ -192,7 +192,7 @@ gtag('config', 'G-9FYFKWYLVG', { 'anonymize_ip': true});
 </header>
 
 
-<p>The Treasury yield curve is flattening. Over the past year the 2-year yield rose 1.15 points to 4.67%, while the 10-year rose only 0.70 to 4.84%, so the gap between them shrank from +0.62 to +0.17 points. I built a tool to scroll through every daily curve since 2007 and track the spreads that matter.</p>
+<p>The Treasury yield curve is flattening. Over the past year the 2-year yield rose 1.15 points to 4.67%, while the 10-year rose only 0.70 to 4.84%, so the gap between them shrank from +0.62 to +0.17 points. I built a tool to scroll through every daily curve since 1962 and track the spreads that matter.</p>
 <style>
 .yc{--ink:#2a2a2a;--mute:#6b665d;--rule:#e5e0d5;--grid:#eeeae1;--bg:#fdfcf9;--card:#f6f3ec;
 --teal:#3d5a8c;--claret:#b5513f;--ghost:#9b958a;
@@ -264,7 +264,7 @@ body.quarto-dark .yc{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--grid:#26282b;
   <label>Speed <select id="speed"><option value="1">1 day / frame</option><option value="5" selected="">1 week / frame</option><option value="21">1 month / frame</option></select></label>
   <label>Compare <select id="cmp"><option value="0">none</option><option value="21">1 month ago</option><option value="252" selected="">1 year ago</option><option value="pin">a pinned day</option></select></label>
   <button id="pin" type="button">Pin this day</button>
-  <label>Jump to <input type="date" id="jump" min="2007-01-02"></label>
+  <label>Jump to <input type="date" id="jump" min="1962-01-02"></label>
 </div>
 <input type="range" id="slider" min="0" max="0" value="0" aria-label="Date">
 <div class="ticks" id="ticks"></div>
@@ -276,7 +276,9 @@ body.quarto-dark .yc{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--grid:#26282b;
 <h2 class="anchored" data-anchor-id="spreads-to-watch">Spreads to watch</h2>
 <div class="yc">
 <div class="scroll"><table id="mon"></table></div>
-<p class="note">Tick a spread to chart it. Below zero = inverted. Click or drag the chart to jump to a date.</p>
+<div class="ctrl"><label>Show from <select id="from"><option value="1962" selected="">1962 (all)</option><option value="1976">1976 (2-year begins)</option><option value="1990">1990</option><option value="2007">2007</option><option value="2020">2020</option></select></label>
+<button type="button" id="dlc">⤓ Daily curves (CSV)</button><button type="button" id="dls">⤓ Daily spreads (CSV)</button></div>
+<p class="note">Tick a spread to chart it. Below zero = inverted; grey bands = recessions. Click or drag the chart to jump to a date. Downloads cover the period shown.</p>
 <svg id="spread" role="img" aria-label="Spread history; click to jump to a date"></svg>
 </div>
 <div id="tip"></div>
@@ -380,7 +382,7 @@ body.quarto-dark .yc{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--grid:#26282b;
 <p>The early-warning spread has just turned: <strong>2s5s is at −0.01</strong>. Past inversions came 13–30 months before recessions, but 2022–24 was a false alarm. The more reliable 3M–10Y is still positive at +0.45.</p>
 <p><strong>What I’m watching:</strong> 2s10s (+0.17) and then 3M–10Y going below zero, and any later re-steepening led by falling short rates (see 2007 and 2019–20 in the tool above).</p>
 <div class="aside-note">
-<p>Data: U.S. Treasury daily par yield curve rates (2007–2026), FRED, the Federal Reserve’s H.4.1 and Treasury Fiscal Data. Maturities are on a log scale.</p>
+<p>Data: U.S. Treasury daily par yield curve rates (2007–2026) and FRED daily constant-maturity yields before 2007 (back to 1962; the 2-year starts in 1976, the 30-year in 1977, the 1-month in 2001). Before September 1981 the 3-month is the T-bill rate converted to a bond-equivalent yield. Recessions from NBER via FRED. Other sources: FRED, the Federal Reserve’s H.4.1 and Treasury Fiscal Data. Maturities are on a log scale.</p>
 <p><em>This is not financial advice. It’s for educational purposes only.</em></p>
 </div>
 <script>
@@ -394,9 +396,10 @@ const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","De
 const fmtD=s=>{const [y,m,d]=s.split("-");return `${+d} ${MON[m-1]} ${y}`};
 const f2=v=>v==null?"–":v.toFixed(2)+"%";
 const sg=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2);
-const MOMENTS=[["2007-02-27","2007: the curve is flat"],["2008-09-15","Lehman collapse"],["2008-12-16","Fed cuts to zero"],["2010-02-08","Steepest: 2010"],["2013-09-05","Taper tantrum"],["2015-12-17","First hike since 2006"],["2019-08-28","2019 inversion"],["2020-03-23","Covid shock"],["2022-03-17","2022 hikes begin"],["2023-07-03","Deepest inversion"],["2024-09-18","First cut, 2024"]];
+const MOMENTS=[["1973-08-01","1973 inversion"],["1979-10-08","Volcker shock"],["1981-09-30","Peak 10-year: 15.8%"],["1989-03-31","1989 inversion"],["2000-04-03","2000 inversion"],["2007-02-27","2007: the curve is flat"],["2008-09-15","Lehman collapse"],["2008-12-16","Fed cuts to zero"],["2010-02-08","Steepest: 2010"],["2013-09-05","Taper tantrum"],["2015-12-17","First hike since 2006"],["2019-08-28","2019 inversion"],["2020-03-23","Covid shock"],["2022-03-17","2022 hikes begin"],["2023-07-03","Deepest inversion"],["2024-09-18","First cut, 2024"]];
 
-let D=[],idx=0,pin=null,timer=null;
+let ALL=[],D=[],idx=0,pin=null,timer=null;
+const REC=[["1969-12","1970-11"],["1973-11","1975-03"],["1980-01","1980-07"],["1981-07","1982-11"],["1990-07","1991-03"],["2001-03","2001-11"],["2007-12","2009-06"],["2020-02","2020-04"]];
 // [label, short col, long col, what it reads]; cols index into a row (1=1M … 11=30Y)
 const SP=[["3M–10Y",2,9,"Recession signal"],["2s10s",5,9,"Classic curve slope"],["2s5s",5,7,"Near-term rate path"],["3M–2Y",2,5,"Hikes vs cuts priced"],["5s30s",7,11,"Long-end / term premium"],["2s30s",5,11,"Whole-curve slope"],["10s30s",9,11,"Ultra-long demand"]];
 const on=new Set([0,1,2]);
@@ -413,15 +416,17 @@ function drawCurve(){
   const W=curve.clientWidth,H=curve.clientHeight;if(!W||!D.length)return;
   curve.textContent="";
   const m={l:44,r:16,t:14,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  let mx=0;for(let j=Math.max(0,idx-500);j<=Math.min(D.length-1,idx+500);j++)for(let i=1;i<D[j].length;i++){const v=D[j][i];if(v!=null&&v>mx)mx=v}
+  YMAX=Math.max(6,2*Math.ceil(mx/2));const gs=YMAX>10?2:1;
   const lx=Math.log(YRS[0]),ux=Math.log(30);
   const X=y=>m.l+(Math.log(y)-lx)/(ux-lx)*iw, Y=v=>m.t+ih-(v/YMAX)*ih;
-  for(let v=0;v<=YMAX;v++){
+  for(let v=0;v<=YMAX;v+=gs){
     el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:v?"var(--grid)":"var(--mute)","stroke-width":1},curve);
     const t=el("text",{x:m.l-8,y:Y(v)+4,"text-anchor":"end",fill:"var(--mute)"},curve);t.textContent=v+"%";
   }
   const narrow=W<520;
   YRS.forEach((y,i)=>{if(narrow&&(TEN[i]==="6M"||TEN[i]==="3Y"||TEN[i]==="7Y"||TEN[i]==="20Y"))return;const t=el("text",{x:X(y),y:H-8,"text-anchor":"middle",fill:"var(--mute)"},curve);t.textContent=TEN[i]});
-  const path=(row)=>{let d="",pen=false;row.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?"L":"M")+X(YRS[i]).toFixed(1)+","+Y(v).toFixed(1);pen=true});return d};
+  const path=(row)=>{let d="",pen=false;row.forEach((v,i)=>{if(v==null)return;d+=(pen?"L":"M")+X(YRS[i]).toFixed(1)+","+Y(v).toFixed(1);pen=true});return d};
   const ci=cmpIndex();
   if(ci!=null&&ci!==idx){
     const r=D[ci].slice(1);
@@ -455,12 +460,13 @@ function drawSpread(){
   const X=i=>m.l+i/(D.length-1)*iw,Y=v=>m.t+(hi-v)/(hi-lo)*ih;
   spGeom={X,m,iw};
   el("rect",{x:m.l,y:Y(0),width:iw,height:Y(lo)-Y(0),fill:"var(--claret)",opacity:.08},spread);
+  REC.forEach(([a,b])=>{if(b<D[0][0].slice(0,7))return;const i0=nearest(a+"-01"),i1=nearest(b+"-31");if(i1<=i0&&i0>=D.length-1)return;el("rect",{x:X(i0),y:m.t,width:Math.max(2,X(i1)-X(i0)),height:ih,fill:"var(--mute)",opacity:.16},spread)});
   for(let v=lo;v<=hi;v++){
     el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:v?"var(--grid)":"var(--mute)","stroke-width":1},spread);
     const t=el("text",{x:m.l-8,y:Y(v)+4,"text-anchor":"end",fill:"var(--mute)"},spread);t.textContent=(v>0?"+":"")+v;
   }
-  let yr=null;const step=W<520?4:2;
-  D.forEach((r,i)=>{const y=+r[0].slice(0,4);if(y!==yr){yr=y;if((y-2007)%step===0){const t=el("text",{x:X(i),y:H-6,"text-anchor":"start",fill:"var(--mute)"},spread);t.textContent=y}}});
+  let yr=null;const span=+D[D.length-1][0].slice(0,4)-+D[0][0].slice(0,4)+1,step=[1,2,5,10].find(s=>span/s<=iw/52)||10;
+  D.forEach((r,i)=>{const y=+r[0].slice(0,4);if(y!==yr){yr=y;if(y%step===0){const t=el("text",{x:X(i),y:H-6,"text-anchor":"start",fill:"var(--mute)"},spread);t.textContent=y}}});
   ks.forEach(k=>{let d="",pen=false;D.forEach((r,i)=>{const v=sv(r,k);if(v==null){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1);pen=true});
     el("path",{d,fill:"none",stroke:`var(--s${k})`,"stroke-width":1.5,"stroke-linejoin":"round"},spread)});
   const cx=X(idx);
@@ -469,7 +475,7 @@ function drawSpread(){
 }
 function monitor(){
   const r=D[idx],ci=cmpIndex(),c=ci!=null&&ci!==idx?D[ci]:null;
-  $("mon").innerHTML=`<thead><tr><th>Spread</th><th>${esc(fmtD(r[0]))}</th>${c?`<th>vs ${esc(fmtD(c[0]))}</th>`:""}<th>2007–26 range</th><th>Reads</th></tr></thead><tbody>`+
+  $("mon").innerHTML=`<thead><tr><th>Spread</th><th>${esc(fmtD(r[0]))}</th>${c?`<th>vs ${esc(fmtD(c[0]))}</th>`:""}<th>${esc(D[0][0].slice(0,4))}–${esc(D[D.length-1][0].slice(2,4))} range</th><th>Reads</th></tr></thead><tbody>`+
   SP.map(([n,,,w],k)=>{const v=sv(r,k),p=c?sv(c,k):null,[mn,mx]=RANGE[k];
     return `<tr><td><label><input type="checkbox" data-k="${k}" ${on.has(k)?"checked":""}><i class="sw" style="border-color:var(--s${k})"></i>${n}</label></td><td class="${v!=null&&v<0?"inv":""}">${v==null?"–":esc(sg(v))}</td>${c?`<td>${v!=null&&p!=null?esc(sg(v-p)):"–"}</td>`:""}<td>${esc(sg(mn))} to ${esc(sg(mx))}</td><td>${w}</td></tr>`}).join("")+"</tbody>";
 }
@@ -517,15 +523,28 @@ document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.target
   if(e.key==="ArrowLeft"){stop();go(idx-(e.shiftKey?21:1))}else if(e.key==="ArrowRight"){stop();go(idx+(e.shiftKey?21:1))}else if(e.key===" "&&e.target===document.body){e.preventDefault();$("play").click()}});
 const ro=new ResizeObserver(()=>{drawCurve();drawSpread()});ro.observe(curve);ro.observe(spread);
 
-fetch("curves.json").then(r=>r.json()).then(rows=>{
-  D=rows;idx=D.length-1;$("yc-load").remove();
-  slider.max=D.length-1;$("jump").max=D[D.length-1][0];
-  RANGE=SP.map((_,k)=>{let a=1e9,b=-1e9;D.forEach(r=>{const v=sv(r,k);if(v!=null){a=Math.min(a,v);b=Math.max(b,v)}});return[a,b]});
-  YMAX=Math.ceil(Math.max(...D.flatMap(r=>r.slice(1).filter(v=>v!=null))));
+function setPeriod(){
+  const cur=D.length?D[idx][0]:null,pd=pin!=null&&D[pin]?D[pin][0]:null,f=$("from").value+"-01-01";
+  D=ALL.filter(r=>r[0]>=f);idx=cur?nearest(cur):D.length-1;pin=pd&&pd>=f?nearest(pd):null;if(pin==null&&$("cmp").value==="pin")$("cmp").value="252";
+  slider.max=D.length-1;$("jump").min=D[0][0];
+  RANGE=SP.map((_,k)=>{let a=1e9,b=-1e9;D.forEach(r=>{const v=sv(r,k);if(v!=null){a=Math.min(a,v);b=Math.max(b,v)}});return a>b?[0,0]:[a,b]});
   $("ticks").innerHTML=[0,.25,.5,.75,1].map(f=>`<span>${esc(D[Math.round(f*(D.length-1))][0].slice(0,4))}</span>`).join("");
-  $("moments").innerHTML=MOMENTS.map(([d,n])=>`<button type="button" data-d="${d}">${esc(n)}</button>`).join("")+`<button type="button" data-d="${esc(D[D.length-1][0])}">Latest</button>`;
-  $("moments").addEventListener("click",e=>{const b=e.target.closest("button");if(b){stop();go(nearest(b.dataset.d))}});
+  $("moments").innerHTML=MOMENTS.filter(([d])=>d>=D[0][0]).map(([d,n])=>`<button type="button" data-d="${d}">${esc(n)}</button>`).join("")+`<button type="button" data-d="${esc(D[D.length-1][0])}">Latest</button>`;
   render();
+}
+function dl(name,head,rows){
+  const s=head.join(",")+"\n"+rows.map(r=>r.map(v=>v==null?"":v).join(",")).join("\n")+"\n";
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([s],{type:"text/csv"}));a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+const tag=()=>D[0][0].slice(0,4)+"-"+D[D.length-1][0].slice(0,4);
+$("dlc").addEventListener("click",()=>dl(`treasury-curves-${tag()}.csv`,["date",...TEN.map(x=>x.toLowerCase())],D));
+$("dls").addEventListener("click",()=>dl(`treasury-spreads-${tag()}.csv`,["date",...SP.map(s=>s[0].replace("–","-").toLowerCase())],D.map(r=>[r[0],...SP.map((_,k)=>sv(r,k))])));
+$("from").addEventListener("change",()=>{stop();setPeriod()});
+$("moments").addEventListener("click",e=>{const b=e.target.closest("button");if(b){stop();go(nearest(b.dataset.d))}});
+fetch("curves.json").then(r=>r.json()).then(rows=>{
+  ALL=rows;$("yc-load").remove();$("jump").max=ALL[ALL.length-1][0];
+  setPeriod();
 }).catch(()=>{$("yc-load").textContent="Could not load the yield data."});
 }
 
