@@ -15,7 +15,577 @@
 <link>https://sandrosilva.site/</link>
 </image>
 <generator>quarto-1.6.40</generator>
-<lastBuildDate>Sat, 28 Nov 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Watching the Spreads: What the Yield Curve Is Telling Us</title>
+  <link>https://sandrosilva.site/writing/2026-12-16-yield-curve-spreads/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>The Treasury yield curve has been flattening. Over the past year the 2-year yield climbed from 3.52% to 4.67%, while the 10-year moved only from 4.14% to 4.84%. The 10-year minus 2-year spread fell from +0.62 to +0.17 points.</p>
+<p>One spread only tells part of the story, so I built a tool to scroll through every daily curve since 2007 and track the spreads that matter.</p>
+<style>
+.yc{--ink:#2a2a2a;--mute:#6b665d;--rule:#e5e0d5;--grid:#eeeae1;--bg:#fdfcf9;--card:#f6f3ec;
+--teal:#3d5a8c;--claret:#b5513f;--ghost:#9b958a;
+--s0:#257de0;--s1:#f47230;--s2:#00b894;--s3:#f2a600;--s4:#ee7fac;--s5:#008a17;--s6:#6a4ce2;color:var(--ink)}
+body.quarto-dark .yc{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--grid:#26282b;--bg:#18191b;--card:#222326;
+--teal:#8fa9d8;--claret:#d77a64;--ghost:#6f6b64;
+--s0:#338ced;--s1:#e76624;--s2:#00a888;--s3:#d28e05;--s4:#e24d8b;--s5:#0aac23;--s6:#9887ef}
+.yc *{box-sizing:border-box;min-width:0}
+.yc .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 14px}
+.yc .figs div{padding:10px 12px 12px 0}
+.yc .figs b{display:block;font-size:1.7rem;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.yc .figs span{font-size:.8rem;color:var(--mute)}.yc .figs i{font-style:normal;font-size:.8rem;font-weight:600}
+.yc .up{color:var(--claret)}.yc .dn{color:var(--teal)}
+.yc .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px}
+.yc #date{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+.yc .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--mute)}
+.yc .legend span{display:inline-flex;align-items:center;gap:6px}
+.yc .sw{display:inline-block;width:22px;height:0;border-top:3px solid var(--teal)}.yc .sw.g{border-top:2px dashed var(--ghost)}
+.yc svg{display:block;width:100%;overflow:visible;font:12px Inter,system-ui,sans-serif}
+.yc #curve{height:clamp(260px,42vh,400px)}
+.yc #spread{height:clamp(200px,30vh,280px);cursor:crosshair;touch-action:none}
+.yc .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:6px 0 4px}
+.yc button,.yc select,.yc input[type=date]{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:6px;padding:0 12px;cursor:pointer}
+.yc button.pri{background:var(--teal);color:var(--bg);border-color:var(--teal);font-weight:600;min-width:96px}
+.yc button:focus-visible,.yc select:focus-visible,.yc input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.yc label{font-size:.85rem;color:var(--mute);display:inline-flex;align-items:center;gap:6px;margin:0}
+.yc #slider{width:100%;accent-color:var(--teal);height:44px;margin:0}
+.yc .ticks{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mute);margin-top:-8px}
+.yc .scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
+.yc .scroll button{flex:none;font-size:14px}
+.yc .note{font-size:.8rem;color:var(--mute);margin:4px 0 0}
+#tip{position:fixed;pointer-events:none;background:var(--ink,#2a2a2a);color:var(--bg,#fff);font-size:13px;padding:6px 9px;border-radius:4px;opacity:0;font-variant-numeric:tabular-nums;z-index:2000}
+.yc details{margin-top:12px}.yc summary{cursor:pointer;font-weight:600;font-size:.9rem}
+.yc table{border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums;margin:6px 0}
+.yc th,.yc td{text-align:right;padding:4px 10px;border-bottom:1px solid var(--rule)}.yc th:first-child,.yc td:first-child{text-align:left}
+.yc #mon{width:100%}.yc #mon td,.yc #mon th{white-space:nowrap}.yc #mon td:last-child,.yc #mon th:last-child{text-align:left;color:var(--mute)}
+.yc #mon label{color:var(--ink);font-size:.95rem;min-height:36px;cursor:pointer}.yc #mon input{width:18px;height:18px;margin:0}
+.yc .inv{color:var(--claret);font-weight:600}
+.yc #yc-load{color:var(--mute);font-size:.9rem}
+
+.yc .chips{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;margin:6px 0}
+.yc .chips label{color:var(--ink);cursor:pointer;min-height:32px}
+.yc #lead{height:clamp(240px,34vh,320px)}
+.yc .heat td.b{position:relative;min-width:84px}
+.yc .heat td.b span{position:absolute;left:6px;top:50%;height:60%;transform:translateY(-50%);background:var(--teal);opacity:.22;border-radius:3px}
+.yc .heat td.b b{position:relative;font-weight:600}
+.yc .top{color:var(--teal);font-weight:700}
+.yc #pol{height:200px}.yc #bs{height:200px}.yc #bill{height:150px}
+.yc .ev{list-style:none;padding:0;margin:8px 0 0;font-size:.9rem;columns:2 320px;column-gap:28px}
+.yc .ev li{break-inside:avoid;padding:3px 0;display:flex;gap:8px}
+.yc .ev i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.72rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
+.yc .ev small{color:var(--mute)}
+.yc #cmpc{height:clamp(220px,32vh,300px)}
+.yc #sz{height:220px}.yc #nt{height:240px}.yc #fm{height:220px}
+.yc ol.ev{padding:0}
+.yc .ev li i{min-width:22px;width:auto;padding:0 5px;border-radius:11px}
+.yc .panel-t{font-size:.85rem;font-weight:600;margin:14px 0 0}
+</style>
+<section id="the-curve-day-by-day" class="level2">
+<h2 class="anchored" data-anchor-id="the-curve-day-by-day">The curve, day by day</h2>
+<p>Drag the slider, press play, or jump to a key moment. The dashed line is the comparison day.</p>
+<div class="yc">
+<p id="yc-load">Loading daily curves…</p>
+<div class="figs" id="figs"></div>
+<div class="head">
+  <div id="date">—</div>
+  <div class="legend"><span><i class="sw"></i><span id="lgA">Selected day</span></span><span><i class="sw g"></i><span id="lgB">Comparison</span></span></div>
+</div>
+<svg id="curve" aria-label="Yield curve for the selected date"></svg>
+<div class="ctrl">
+  <button class="pri" id="play" type="button">▶ Play</button>
+  <button id="prev" type="button" aria-label="Previous day">‹</button>
+  <button id="next" type="button" aria-label="Next day">›</button>
+  <label>Speed <select id="speed"><option value="1">1 day / frame</option><option value="5" selected="">1 week / frame</option><option value="21">1 month / frame</option></select></label>
+  <label>Compare <select id="cmp"><option value="0">none</option><option value="21">1 month ago</option><option value="252" selected="">1 year ago</option><option value="pin">a pinned day</option></select></label>
+  <button id="pin" type="button">Pin this day</button>
+  <label>Jump to <input type="date" id="jump" min="2007-01-02"></label>
+</div>
+<input type="range" id="slider" min="0" max="0" value="0" aria-label="Date">
+<div class="ticks" id="ticks"></div>
+<div class="scroll" id="moments"></div>
+<details><summary>Curve table</summary><div class="scroll"><table id="tbl"></table></div></details>
+</div>
+</section>
+<section id="spreads-to-watch" class="level2">
+<h2 class="anchored" data-anchor-id="spreads-to-watch">Spreads to watch</h2>
+<div class="yc">
+<div class="scroll"><table id="mon"></table></div>
+<p class="note">Tick a spread to chart it. Below zero = inverted. Click or drag the chart to jump to a date.</p>
+<svg id="spread" aria-label="Spread history; click to jump to a date"></svg>
+</div>
+<div id="tip"></div>
+</section>
+<section id="which-spread-leads" class="level2">
+<h2 class="anchored" data-anchor-id="which-spread-leads">Which spread leads?</h2>
+<p>I asked the data which spread gives the earliest, most reliable warning of a US recession.</p>
+<p><strong>Setup.</strong> Monthly averages of the seven spreads, 1990–2026, standardised. The target is whether the economy is in an NBER recession 6, 12, 18 or 24 months later. I fit an <strong>L1 (lasso) logistic regression</strong>, which drops spreads that add nothing, and an <strong>L2 (ridge)</strong> version, which shares credit among correlated spreads. To test stability, I refit the lasso on 200 block-bootstrap resamples and count how often each spread survives. The 20-year stands in for the 30-year while it was suspended (2002–06).</p>
+<div class="yc">
+<p class="panel-t">How often the lasso keeps each spread (share of 200 resamples)</p>
+<div class="scroll"><table class="heat" id="heat"></table></div>
+<p class="panel-t">How well each spread alone sorts recession from non-recession months, by lead time</p>
+<div class="chips" id="leadchips"></div>
+<svg id="lead" aria-label="Recession-signal accuracy by months ahead for each spread"></svg>
+<p class="note">Accuracy is AUC: 0.5 is a coin flip, 1.0 is perfect. Hover to read values.</p>
+<p class="panel-t">Months before each recession that the spread first inverted (monthly average)</p>
+<div class="scroll"><table id="invt"></table></div>
+</div>
+<p><strong>What it finds:</strong></p>
+<ul>
+<li><strong>10s30s is the lasso’s first pick</strong> at 12, 18 and 24 months ahead and survives 84–99% of resamples. It inverted 14 and 22 months before 2001 and 2008, and is steepest just after recessions.</li>
+<li><strong>3M–2Y is the strongest partner</strong> (survives 83–93% at 6–18 months). It’s the market’s read on the Fed: when it turns negative, cuts are being priced.</li>
+<li><strong>2s5s inverts earliest</strong>: 30, 24 and 13 months before the 2001, 2008 and 2020 recessions. 2s10s did not invert on a monthly basis before 2020.</li>
+<li><strong>3M–10Y has the shortest lead</strong> (8–16 months) but inverted before all three, which is why the Fed watches it.</li>
+</ul>
+<p><strong>Caveats.</strong> The sample has only three recessions, and one was a pandemic. The 2022–24 inversion, the deepest since the 1980s, has had no recession so far. The spreads overlap (2s30s = 2s10s + 10s30s), so the lasso picks one of a correlated group; read this as a ranking, not a forecast. The next section tests that.</p>
+</section>
+<section id="does-it-forecast-testing-out-of-sample" class="level2">
+<h2 class="anchored" data-anchor-id="does-it-forecast-testing-out-of-sample">Does it forecast? Testing out of sample</h2>
+<p>The results above are in-sample: the models saw every recession they were scored on. To test real forecasting skill, I extended the data back to 1977 with FRED. That covers six recessions, with the back-to-back 1980 and 1981–82 recessions treated as one episode. I then ran two tests:</p>
+<ul>
+<li><strong>Expanding window:</strong> each month from 1990, fit only on what was known then, including the roughly 12-month lag before the NBER dates a recession. The models are refit once a year.</li>
+<li><strong>Leave one recession out:</strong> hold out each recession episode in turn and train on the rest.</li>
+</ul>
+<p>Each test gives two scores. <strong>AUC</strong> measures how well a model ranks recession months above calm ones (0.5 is a coin flip). <strong>Brier skill</strong> measures whether its probabilities beat simply using the historical recession rate; above 0 means they do.</p>
+<div class="yc">
+<div class="ctrl"><label>Forecast horizon <select id="cmph"><option value="12" selected="">12 months</option><option value="18">18 months</option></select></label></div>
+<div class="scroll"><table id="cmpt"></table></div>
+<p class="panel-t">Out-of-sample recession probability, 12 months ahead, plotted at the month forecast</p>
+<div class="legend" id="cmplg"></div>
+<svg id="cmpc" aria-label="Out-of-sample recession probabilities with recessions shaded"></svg>
+<p class="note">Shaded = NBER recession. The near-term forward spread is approximated from 1- and 2-year yields.</p>
+</div>
+<p><strong>What the tests show:</strong></p>
+<ul>
+<li><strong>The simple 3M–10Y probit is as good as anything.</strong> Its AUC is 0.74–0.80 out of sample at 12–18 months, which is why it’s the Fed’s benchmark.</li>
+<li><strong>The lasso on seven spreads matches it only at 18 months</strong> (0.75 expanding, 0.81 leave-one-out) and trails at 12 months (0.65). Most of the in-sample edge of 10s30s doesn’t survive.</li>
+<li><strong>Extra inputs didn’t help.</strong> Adding credit spreads and the real fed funds rate added nothing, and gradient boosting did worst: there are too few recessions to learn nonlinear patterns.</li>
+<li><strong>No model reliably beats the base rate on probabilities.</strong> Brier skill is near or below 0 for all of them. The 2022–25 false alarm (the benchmark peaked at 67%) and the Covid recession, which no yield curve could see, account for most of the misses.</li>
+<li><strong>Today the three main models put the chance of recession 12 months out at 7–12%.</strong></li>
+</ul>
+</section>
+<section id="what-the-fed-and-treasury-did" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-fed-and-treasury-did">What the Fed and Treasury did</h2>
+<p>The Fed doesn’t issue debt. <strong>Treasury issues</strong> bills (up to 1 year), notes (2–10 years) and bonds (20–30 years). <strong>The Fed</strong> sets the short rate and buys or lets run off those securities (QE and QT), which moves different parts of the curve.</p>
+<div class="yc">
+<p class="panel-t">Fed policy rate (upper bound, %)</p>
+<svg id="pol" aria-label="Fed policy rate with numbered decisions"></svg>
+<ul class="ev" id="evl"></ul>
+<p class="panel-t">What the Fed holds ($ trillion)</p>
+<div class="legend" id="bslg"></div>
+<svg id="bs" aria-label="Fed holdings of bills, notes and bonds, and MBS"></svg>
+<p class="panel-t">Bills as a share of Treasury's marketable debt (%)</p>
+<svg id="bill" aria-label="Bill share of marketable Treasury debt"></svg>
+<p class="note">Hover any chart to read the month. Sources: FRED (Fed target rate, H.4.1 holdings), Treasury Monthly Statement of the Public Debt.</p>
+</div>
+<p><strong>What stands out:</strong></p>
+<ul>
+<li><strong>Cuts steepen, hikes flatten.</strong> Every hiking run (2015–18, 2022–23) ended with the curve flat or inverted.</li>
+<li><strong>Operation Twist (2011–12)</strong> was built to flatten: the Fed sold short Treasuries and bought long ones.</li>
+<li><strong>The Fed buys bills to manage reserves</strong>, not to steer the curve: in late 2019 after repo stress, and again since QT ended in December 2025. Its bills went from $0.23 trillion to $0.59 trillion in 2026 while MBS ran off.</li>
+<li><strong>Treasury is leaning on bills.</strong> Bills are 23.4% of marketable debt, the highest since early 2021 and above the 15–20% range Treasury’s advisers have long recommended. Fewer long bonds relative to demand can keep long yields lower, adding to the flattening.</li>
+</ul>
+<section id="treasury-which-tenors-it-issued" class="level3">
+<h3 class="anchored" data-anchor-id="treasury-which-tenors-it-issued">Treasury: which tenors it issued</h3>
+<p>Treasury decides how to fund the deficit: short bills that roll over every few weeks, or notes and bonds that lock in a rate for years. It sets coupon auction sizes at its quarterly refunding (February, May, August, November) and uses bills to absorb everything else.</p>
+<div class="yc">
+<p class="panel-t">New-issue auction size by tenor ($ billion per auction)</p>
+<div class="legend" id="szlg"></div>
+<svg id="sz" aria-label="Treasury new-issue auction sizes by tenor"></svg>
+<p class="panel-t">Net new debt by type each year ($ trillion, change in amount outstanding)</p>
+<div class="legend" id="ntlg"></div>
+<svg id="nt" aria-label="Net Treasury issuance by security type per year"></svg>
+<ol class="ev" id="tev"></ol>
+<p class="note">Sources: Treasury Fiscal Data auction results (through Oct 2026) and Monthly Statement of the Public Debt (through Nov 2026).</p>
+</div>
+</section>
+<section id="where-the-fed-sits-on-the-curve" class="level3">
+<h3 class="anchored" data-anchor-id="where-the-fed-sits-on-the-curve">Where the Fed sits on the curve</h3>
+<div class="yc">
+<p class="panel-t">Fed Treasury holdings by remaining maturity ($ trillion)</p>
+<div class="legend" id="fmlg"></div>
+<svg id="fm" aria-label="Fed Treasury holdings by remaining maturity"></svg>
+<p class="note">Source: Federal Reserve H.4.1 via FRED.</p>
+</div>
+<ul>
+<li><strong>Operation Twist emptied the Fed’s short end.</strong> It held almost no bills or notes under a year from 2012 to 2014, and its 10-year-plus holdings grew from $0.09 trillion in 2007 to $1.63 trillion today.</li>
+<li><strong>It is getting shorter again.</strong> Since QT ended, holdings under a year have risen from $0.73 trillion to $1.08 trillion, while 5–10 year holdings have slipped.</li>
+</ul>
+</section>
+<section id="what-it-can-mean" class="level3">
+<h3 class="anchored" data-anchor-id="what-it-can-mean">What it can mean</h3>
+<ul>
+<li><strong>Less long debt for the market to absorb.</strong> In 2026 bills made up $1.06 trillion of the $2.2 trillion of net new debt, and bonds only $0.34 trillion. With coupon sizes frozen since April 2024 and the Fed buying bills, long-dated supply is light. That holds down the term premium (the extra yield investors want for locking up money longer) and helps explain why 5s30s and 10s30s fell this year.</li>
+<li><strong>Short rates bite faster.</strong> With almost a quarter of marketable debt in bills, the Fed’s 2026 hikes feed into Treasury’s interest bill within months.</li>
+<li><strong>The refunding is the risk to watch.</strong> When Treasury raised coupon sizes in August 2023, the 10-year climbed to 4.98% by October. If it raises sizes again or cuts bills back toward the 15–20% range, more duration hits the market. Long yields could rise and the curve steepen from the long end (a bear steepener).</li>
+<li><strong>Two forces point the same way right now.</strong> The Fed hiking lifts the front end, and light long-end supply anchors the back end. Together they flatten the curve, which is what it has done this year.</li>
+</ul>
+</section>
+</section>
+<section id="what-they-say-now" class="level2">
+<h2 class="anchored" data-anchor-id="what-they-say-now">What they say now</h2>
+<p>As of 15 Dec 2026:</p>
+<ul>
+<li><strong>It’s a bear flattener.</strong> All yields rose, but the 2-year rose most (+1.15 points) and the 30-year least (+0.45). That points to tighter Fed policy being priced in, not a growth scare.</li>
+<li><strong>3M–2Y flipped positive</strong> (−0.14 to +0.28): the market moved from expecting cuts to expecting hikes.</li>
+<li><strong>2s5s is at −0.01</strong>, just inverted. 2s10s is at +0.17.</li>
+<li><strong>3M–10Y has barely moved</strong> (+0.45), so the bill end isn’t driving this.</li>
+<li><strong>The Fed is hiking again</strong> (Sep and Dec 2026, now 4.00–4.25%), which explains the front end.</li>
+<li><strong>The models put the chance of recession 12 months out at 7–12%</strong>, close to the historical base rate. 10s30s is still positive (+0.37), so its main signal isn’t flashing.</li>
+</ul>
+<p>What I’m watching next: 2s10s going below zero, then 3M–10Y. In 2022, 2s10s inverted about four months before 3M–10Y did. After an inversion, a sharp re-steepening led by falling short rates has historically come close to recessions. Scroll to 2007 and 2019–20 to see it.</p>
+<div class="aside-note">
+<p>Data: U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates, 2 Jan 2007 to 15 Dec 2026. Maturities are on a log scale.</p>
+<p><em>This is not financial advice. It’s for educational purposes only.</em></p>
+</div>
+<script>
+{
+const TEN=["1M","3M","6M","1Y","2Y","3Y","5Y","7Y","10Y","20Y","30Y"];
+const YRS=[1/12,.25,.5,1,2,3,5,7,10,20,30];
+const NS="http://www.w3.org/2000/svg";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtD=s=>{const [y,m,d]=s.split("-");return `${+d} ${MON[m-1]} ${y}`};
+const f2=v=>v==null?"–":v.toFixed(2)+"%";
+const sg=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2);
+const MOMENTS=[["2007-02-27","2007: the curve is flat"],["2008-09-15","Lehman collapse"],["2008-12-16","Fed cuts to zero"],["2010-02-08","Steepest: 2010"],["2013-09-05","Taper tantrum"],["2015-12-17","First hike since 2006"],["2019-08-28","2019 inversion"],["2020-03-23","Covid shock"],["2022-03-17","2022 hikes begin"],["2023-07-03","Deepest inversion"],["2024-09-18","First cut, 2024"]];
+
+let D=[],idx=0,pin=null,timer=null;
+// [label, short col, long col, what it reads]; cols index into a row (1=1M … 11=30Y)
+const SP=[["3M–10Y",2,9,"Recession signal"],["2s10s",5,9,"Classic curve slope"],["2s5s",5,7,"Near-term rate path"],["3M–2Y",2,5,"Hikes vs cuts priced"],["5s30s",7,11,"Long-end / term premium"],["2s30s",5,11,"Whole-curve slope"],["10s30s",9,11,"Ultra-long demand"]];
+const on=new Set([0,1,2]);
+let RANGE=[];
+const curve=$("curve"),spread=$("spread"),slider=$("slider"),tip=$("tip");
+
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+
+let YMAX=6;
+function cmpIndex(){const v=$("cmp").value;if(v==="0")return null;if(v==="pin")return pin;return Math.max(0,idx-+v)}
+
+function drawCurve(){
+  const W=curve.clientWidth,H=curve.clientHeight;if(!W||!D.length)return;
+  curve.textContent="";
+  const m={l:44,r:16,t:14,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const lx=Math.log(YRS[0]),ux=Math.log(30);
+  const X=y=>m.l+(Math.log(y)-lx)/(ux-lx)*iw, Y=v=>m.t+ih-(v/YMAX)*ih;
+  for(let v=0;v<=YMAX;v++){
+    el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:v?"var(--grid)":"var(--mute)","stroke-width":1},curve);
+    const t=el("text",{x:m.l-8,y:Y(v)+4,"text-anchor":"end",fill:"var(--mute)"},curve);t.textContent=v+"%";
+  }
+  const narrow=W<520;
+  YRS.forEach((y,i)=>{if(narrow&&(TEN[i]==="6M"||TEN[i]==="3Y"||TEN[i]==="7Y"||TEN[i]==="20Y"))return;const t=el("text",{x:X(y),y:H-8,"text-anchor":"middle",fill:"var(--mute)"},curve);t.textContent=TEN[i]});
+  const path=(row)=>{let d="",pen=false;row.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?"L":"M")+X(YRS[i]).toFixed(1)+","+Y(v).toFixed(1);pen=true});return d};
+  const ci=cmpIndex();
+  if(ci!=null&&ci!==idx){
+    const r=D[ci].slice(1);
+    el("path",{d:path(r),fill:"none",stroke:"var(--ghost)","stroke-width":2,"stroke-dasharray":"5 4"},curve);
+  }
+  const r=D[idx].slice(1);
+  el("path",{d:path(r),fill:"none",stroke:"var(--teal)","stroke-width":3,"stroke-linejoin":"round"},curve);
+  r.forEach((v,i)=>{if(v==null)return;el("circle",{cx:X(YRS[i]),cy:Y(v),r:4.5,fill:"var(--teal)",stroke:"var(--bg)","stroke-width":2},curve)});
+  // end label
+  const last=r[10]??r[9];if(last!=null){const t=el("text",{x:W-m.r,y:Y(last)-12,"text-anchor":"end",fill:"var(--ink)","font-weight":800},curve);t.textContent=last.toFixed(2)+"%"}
+  // hover targets
+  YRS.forEach((y,i)=>{
+    const x0=i?(X(YRS[i-1])+X(y))/2:m.l,x1=i<10?(X(YRS[i+1])+X(y))/2:W-m.r;
+    const h=el("rect",{x:x0,y:m.t,width:x1-x0,height:ih,fill:"transparent"},curve);
+    h.addEventListener("pointermove",e=>{const c=ci!=null&&ci!==idx?D[ci][i+1]:null;
+      tip.innerHTML=`<b>${TEN[i]}</b> ${esc(f2(r[i]))}`+(c!=null?`<br>${esc(fmtD(D[ci][0]))}: ${esc(f2(c))}`+(r[i]!=null?` (${esc(sg(r[i]-c))})`:""):"");
+      showTip(e)});
+    h.addEventListener("pointerleave",()=>tip.style.opacity=0);
+  });
+}
+function showTip(e){tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.min(innerWidth-w-8,e.clientX+12)+"px";tip.style.top=(e.clientY-44)+"px"}
+
+let spGeom=null;
+function sv(row,k){const x=row[SP[k][1]],y=row[SP[k][2]];return x==null||y==null?null:+(y-x).toFixed(2)}
+function drawSpread(){
+  const W=spread.clientWidth,H=spread.clientHeight;if(!W||!D.length)return;
+  spread.textContent="";
+  const m={l:44,r:16,t:10,b:24},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const ks=[...on];let lo=-1,hi=1;
+  ks.forEach(k=>D.forEach(r=>{const v=sv(r,k);if(v!=null){if(v<lo)lo=Math.floor(v);if(v>hi)hi=Math.ceil(v)}}));
+  const X=i=>m.l+i/(D.length-1)*iw,Y=v=>m.t+(hi-v)/(hi-lo)*ih;
+  spGeom={X,m,iw};
+  el("rect",{x:m.l,y:Y(0),width:iw,height:Y(lo)-Y(0),fill:"var(--claret)",opacity:.08},spread);
+  for(let v=lo;v<=hi;v++){
+    el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:v?"var(--grid)":"var(--mute)","stroke-width":1},spread);
+    const t=el("text",{x:m.l-8,y:Y(v)+4,"text-anchor":"end",fill:"var(--mute)"},spread);t.textContent=(v>0?"+":"")+v;
+  }
+  let yr=null;const step=W<520?4:2;
+  D.forEach((r,i)=>{const y=+r[0].slice(0,4);if(y!==yr){yr=y;if((y-2007)%step===0){const t=el("text",{x:X(i),y:H-6,"text-anchor":"start",fill:"var(--mute)"},spread);t.textContent=y}}});
+  ks.forEach(k=>{let d="",pen=false;D.forEach((r,i)=>{const v=sv(r,k);if(v==null){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1);pen=true});
+    el("path",{d,fill:"none",stroke:`var(--s${k})`,"stroke-width":1.5,"stroke-linejoin":"round"},spread)});
+  const cx=X(idx);
+  el("line",{x1:cx,x2:cx,y1:m.t,y2:m.t+ih,stroke:"var(--ink)","stroke-width":1.5},spread);
+  ks.forEach(k=>{const v=sv(D[idx],k);if(v!=null)el("circle",{cx,cy:Y(v),r:5,fill:`var(--s${k})`,stroke:"var(--bg)","stroke-width":2},spread)});
+}
+function monitor(){
+  const r=D[idx],ci=cmpIndex(),c=ci!=null&&ci!==idx?D[ci]:null;
+  $("mon").innerHTML=`<thead><tr><th>Spread</th><th>${esc(fmtD(r[0]))}</th>${c?`<th>vs ${esc(fmtD(c[0]))}</th>`:""}<th>2007–26 range</th><th>Reads</th></tr></thead><tbody>`+
+  SP.map(([n,,,w],k)=>{const v=sv(r,k),p=c?sv(c,k):null,[mn,mx]=RANGE[k];
+    return `<tr><td><label><input type="checkbox" data-k="${k}" ${on.has(k)?"checked":""}><i class="sw" style="border-color:var(--s${k})"></i>${n}</label></td><td class="${v!=null&&v<0?"inv":""}">${v==null?"–":esc(sg(v))}</td>${c?`<td>${v!=null&&p!=null?esc(sg(v-p)):"–"}</td>`:""}<td>${esc(sg(mn))} to ${esc(sg(mx))}</td><td>${w}</td></tr>`}).join("")+"</tbody>";
+}
+$("mon").addEventListener("change",e=>{const k=+e.target.dataset.k;if(e.target.checked)on.add(k);else on.delete(k);drawSpread()});
+function idxFromX(clientX){const b=spread.getBoundingClientRect();const {m,iw}=spGeom;return Math.round(Math.max(0,Math.min(1,(clientX-b.left-m.l)/iw))*(D.length-1))}
+let dragging=false;
+spread.addEventListener("pointerdown",e=>{if(!spGeom)return;dragging=true;spread.setPointerCapture(e.pointerId);stop();go(idxFromX(e.clientX))});
+spread.addEventListener("pointermove",e=>{if(!spGeom)return;const i=idxFromX(e.clientX);if(dragging)go(i);tip.innerHTML=esc(fmtD(D[i][0]))+[...on].map(k=>{const v=sv(D[i],k);return `<br>${SP[k][0]}: <b>${v==null?"–":esc(sg(v))}</b>`}).join("");showTip(e)});
+spread.addEventListener("pointerup",()=>dragging=false);
+spread.addEventListener("pointerleave",()=>{tip.style.opacity=0});
+
+function figs(){
+  const r=D[idx],ci=cmpIndex(),c=ci!=null&&ci!==idx?D[ci]:null;
+  const items=[["2-year",r[5],c&&c[5]],["10-year",r[9],c&&c[9]],["30-year",r[11],c&&c[11]],["10Y − 2Y",r[9]!=null&&r[5]!=null?r[9]-r[5]:null,c&&c[9]!=null&&c[5]!=null?c[9]-c[5]:null,true]];
+  $("figs").innerHTML=items.map(([n,v,p,isS])=>{
+    const val=v==null?"–":isS?sg(v)+" pts":v.toFixed(2)+"%";
+    let ch="";if(v!=null&&p!=null){const d=v-p;ch=`<i class="${d>0?"up":d<0?"dn":""}">${d>0?"▲":d<0?"▼":"■"} ${esc(Math.abs(d).toFixed(2))}</i> `}
+    return `<div><span>${esc(n)}</span><b>${esc(val)}</b>${ch}<span>${c?"vs "+esc(fmtD(c[0])):""}</span></div>`}).join("");
+}
+function table(){
+  const r=D[idx],ci=cmpIndex(),c=ci!=null&&ci!==idx?D[ci]:null;
+  $("tbl").innerHTML=`<thead><tr><th>Maturity</th><th>${esc(fmtD(r[0]))}</th>${c?`<th>${esc(fmtD(c[0]))}</th><th>Change</th>`:""}</tr></thead><tbody>`+
+   TEN.map((t,i)=>`<tr><td>${t}</td><td>${esc(f2(r[i+1]))}</td>${c?`<td>${esc(f2(c[i+1]))}</td><td>${r[i+1]!=null&&c[i+1]!=null?esc(sg(r[i+1]-c[i+1])):"–"}</td>`:""}</tr>`).join("")+"</tbody>";
+}
+function render(){
+  if(!D.length)return;
+  $("date").textContent=fmtD(D[idx][0]);
+  const ci=cmpIndex();$("lgA").textContent=fmtD(D[idx][0]);$("lgB").textContent=ci!=null&&ci!==idx?fmtD(D[ci][0]):"No comparison";
+  slider.value=idx;$("jump").value=D[idx][0];
+  drawCurve();drawSpread();figs();table();monitor();
+}
+let raf=0;function go(i){idx=Math.max(0,Math.min(D.length-1,i));cancelAnimationFrame(raf);raf=requestAnimationFrame(render)}
+function stop(){if(timer){clearInterval(timer);timer=null;$("play").textContent="▶ Play"}}
+$("play").addEventListener("click",()=>{if(timer)return stop();if(idx>=D.length-1)idx=0;$("play").textContent="❚❚ Pause";
+  timer=setInterval(()=>{if(idx>=D.length-1)return stop();go(idx+ +$("speed").value)},matchMedia("(prefers-reduced-motion: reduce)").matches?400:60)});
+$("prev").addEventListener("click",()=>{stop();go(idx-1)});
+$("next").addEventListener("click",()=>{stop();go(idx+1)});
+slider.addEventListener("input",()=>{stop();go(+slider.value)});
+$("cmp").addEventListener("change",()=>{if($("cmp").value==="pin"&&pin==null)pin=idx;render()});
+$("pin").addEventListener("click",()=>{pin=idx;$("cmp").value="pin";render()});
+
+function nearest(s){let lo=0,hi=D.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(D[mid][0]<s)lo=mid+1;else hi=mid}return lo}
+$("jump").addEventListener("change",e=>{if(e.target.value){stop();go(nearest(e.target.value))}});
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;
+  if(e.key==="ArrowLeft"){stop();go(idx-(e.shiftKey?21:1))}else if(e.key==="ArrowRight"){stop();go(idx+(e.shiftKey?21:1))}else if(e.key===" "&&e.target===document.body){e.preventDefault();$("play").click()}});
+const ro=new ResizeObserver(()=>{drawCurve();drawSpread()});ro.observe(curve);ro.observe(spread);
+
+fetch("curves.json").then(r=>r.json()).then(rows=>{
+  D=rows;idx=D.length-1;$("yc-load").remove();
+  slider.max=D.length-1;$("jump").max=D[D.length-1][0];
+  RANGE=SP.map((_,k)=>{let a=1e9,b=-1e9;D.forEach(r=>{const v=sv(r,k);if(v!=null){a=Math.min(a,v);b=Math.max(b,v)}});return[a,b]});
+  YMAX=Math.ceil(Math.max(...D.flatMap(r=>r.slice(1).filter(v=>v!=null))));
+  $("ticks").innerHTML=[0,.25,.5,.75,1].map(f=>`<span>${esc(D[Math.round(f*(D.length-1))][0].slice(0,4))}</span>`).join("");
+  $("moments").innerHTML=MOMENTS.map(([d,n])=>`<button type="button" data-d="${d}">${esc(n)}</button>`).join("")+`<button type="button" data-d="${esc(D[D.length-1][0])}">Latest</button>`;
+  $("moments").addEventListener("click",e=>{const b=e.target.closest("button");if(b){stop();go(nearest(b.dataset.d))}});
+  render();
+}).catch(()=>{$("yc-load").textContent="Could not load the yield data."});
+}
+
+</script>
+<script>
+{
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg",tip=$("tip");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const txt=(p,x,y,s,a={})=>{const t=el("text",Object.assign({x,y,fill:"var(--mute)"},a),p);t.textContent=s;return t};
+const show=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.min(innerWidth-w-8,e.clientX+12)+"px";tip.style.top=(e.clientY-48)+"px"};
+const hide=()=>{tip.style.opacity=0};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],fm=s=>MON[+s.slice(5,7)-1]+" "+s.slice(0,4);
+const EV=[["2007-09","Cuts begin from 5.25%","steepens"],["2008-12","Rate to 0–0.25%","steepens"],["2009-03","QE1 adds $300B of Treasuries","lowers long yields"],["2010-11","QE2: $600B of notes and bonds","lowers long yields"],["2011-09","Operation Twist: sell short, buy long","flattens"],["2013-05","Taper talk (taper tantrum)","steepens"],["2015-12","First hike since 2006","flattens"],["2017-10","QT1 begins",""],["2018-12","Last hike, 2.25–2.50%","curve near flat"],["2019-07","Three cuts; bill buying after repo stress (Oct)","re-steepens"],["2020-03","Rate to 0; unlimited QE","steepens"],["2022-03","Hikes begin; QT2 from June","flattens, then inverts"],["2023-07","Last hike, 5.25–5.50%","deepest inversion"],["2024-09","Cuts begin; QT slows","re-steepens"],["2025-12","QT ends; Fed buys bills",""],["2026-09","Hikes resume (Sep, Dec)","bear flattening"]];
+fetch("analysis.json").then(r=>r.json()).then(A=>{
+  const C=A.cols,H=["6","12","18","24"];
+  $("heat").innerHTML=`<thead><tr><th>Spread</th>${H.map(h=>`<th>${h} months ahead</th>`).join("")}</tr></thead><tbody>`+C.map(c=>`<tr><td>${esc(c)}</td>${H.map(h=>{const v=A.sel[h][c],top=A.entry[h][0]===c;return `<td class="b"><span style="width:calc(${v*100}% - 12px)"></span><b class="${top?"top":""}">${Math.round(v*100)}%</b></td>`}).join("")}</tr>`).join("")+"</tbody>";
+  const R=Object.keys(A.inv);
+  $("invt").innerHTML=`<thead><tr><th>Spread</th>${R.map(r=>`<th>${fm(r)} recession</th>`).join("")}</tr></thead><tbody>`+C.map(c=>`<tr><td>${esc(c)}</td>${R.map(r=>{const v=A.inv[r][c];return `<td>${v==null?"didn't invert":v+" mo"}</td>`}).join("")}</tr>`).join("")+"</tbody>";
+  const on=new Set(C.map((_,i)=>i));
+  $("leadchips").innerHTML=C.map((c,i)=>`<label><input type="checkbox" checked data-i="${i}"><i class="sw" style="border-color:var(--s${i})"></i>${esc(c)}</label>`).join("");
+  $("leadchips").addEventListener("change",e=>{const i=+e.target.dataset.i;if(e.target.checked)on.add(i);else on.delete(i);lead()});
+  const lsvg=$("lead");
+  function lead(){
+    const W=lsvg.clientWidth,Ht=lsvg.clientHeight;if(!W)return;lsvg.textContent="";
+    const m={l:40,r:12,t:8,b:30},iw=W-m.l-m.r,ih=Ht-m.t-m.b,X=k=>m.l+k/36*iw,Y=v=>m.t+(1-v)/(1-.4)*ih;
+    for(let j=0;j<=6;j++){const v=.4+j/10,half=j===1;el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:half?"var(--mute)":"var(--grid)","stroke-dasharray":half?"4 3":"none"},lsvg);txt(lsvg,m.l-6,Y(v)+4,v.toFixed(1),{"text-anchor":"end"})}
+    for(let k=0;k<=36;k+=6)txt(lsvg,X(k),Ht-12,k,{"text-anchor":"middle"});
+    txt(lsvg,W-m.r,Ht-1,"months ahead",{"text-anchor":"end"});
+    on.forEach(i=>el("path",{d:A.auc[C[i]].map((v,k)=>(k?"L":"M")+X(k).toFixed(1)+","+Y(v).toFixed(1)).join(""),fill:"none",stroke:`var(--s${i})`,"stroke-width":2},lsvg));
+    const cur=el("line",{y1:m.t,y2:m.t+ih,stroke:"var(--ink)",opacity:0},lsvg);
+    const hit=el("rect",{x:m.l,y:m.t,width:iw,height:ih,fill:"transparent"},lsvg);
+    hit.addEventListener("pointermove",e=>{const b=lsvg.getBoundingClientRect(),k=Math.max(0,Math.min(36,Math.round((e.clientX-b.left-m.l)/iw*36)));cur.setAttribute("x1",X(k));cur.setAttribute("x2",X(k));cur.setAttribute("opacity",.5);
+      show(e,`<b>${k} months ahead</b>`+[...on].sort((a,b)=>A.auc[C[b]][k]-A.auc[C[a]][k]).map(i=>`<br>${esc(C[i])}: ${A.auc[C[i]][k].toFixed(2)}`).join(""))});
+    hit.addEventListener("pointerleave",()=>{hide();cur.setAttribute("opacity",0)});
+  }
+  const F=A.fed,n=F.length;
+  $("evl").innerHTML=EV.map((e,i)=>`<li><i>${i+1}</i><span>${fm(e[0]+"-01")}: ${esc(e[1])}${e[2]?` <small>· ${esc(e[2])}</small>`:""}</span></li>`).join("");
+  $("bslg").innerHTML=[["Bills","s3"],["Notes & bonds","s0"],["MBS","s2"]].map(([a,c])=>`<span><i class="sw" style="border-color:var(--${c})"></i>${a}</span>`).join("");
+  function axes(svg,lo,hi,step,fmt){
+    const W=svg.clientWidth,Ht=svg.clientHeight,m={l:44,r:12,t:10,b:22},iw=W-m.l-m.r,ih=Ht-m.t-m.b;
+    const X=i=>m.l+i/(n-1)*iw,Y=v=>m.t+(hi-v)/(hi-lo)*ih;svg.textContent="";
+    for(let v=lo;v<=hi+1e-9;v+=step){el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:v===lo?"var(--mute)":"var(--grid)"},svg);txt(svg,m.l-6,Y(v)+4,fmt(v),{"text-anchor":"end"})}
+    const st=W<520?4:2;F.forEach((r,i)=>{if(r[0].endsWith("-01")&&(+r[0].slice(0,4)-2007)%st===0)txt(svg,X(i),Ht-6,r[0].slice(0,4),{"text-anchor":"start"})});
+    return {X,Y,m,iw,ih,W};
+  }
+  function line(svg,X,Y,j,col,w,step){let d="",pen=false,py=0;F.forEach((r,i)=>{const v=r[j];if(v==null){pen=false;return}const x=X(i).toFixed(1),y=Y(v).toFixed(1);d+=pen?(step?`L${x},${py}L${x},${y}`:`L${x},${y}`):`M${x},${y}`;py=y;pen=true});el("path",{d,fill:"none",stroke:col,"stroke-width":w},svg)}
+  const curs=[];
+  function hover(svg,g,fmt){
+    const c=el("line",{y1:g.m.t,y2:g.m.t+g.ih,stroke:"var(--ink)",opacity:0},svg);curs.push([c,g]);
+    const h=el("rect",{x:g.m.l,y:g.m.t,width:g.iw,height:g.ih,fill:"transparent"},svg);
+    h.addEventListener("pointermove",e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((e.clientX-b.left-g.m.l)/g.iw*(n-1))));curs.forEach(([l,gg])=>{l.setAttribute("x1",gg.X(i));l.setAttribute("x2",gg.X(i));l.setAttribute("opacity",.45)});show(e,fmt(F[i]))});
+    h.addEventListener("pointerleave",()=>{hide();curs.forEach(([l])=>l.setAttribute("opacity",0))});
+  }
+  const pol=$("pol"),bs=$("bs"),bill=$("bill");
+  function fed(){
+    if(!pol.clientWidth)return;curs.length=0;
+    const f2=v=>v==null?"–":v.toFixed(2);
+    let g=axes(pol,0,6,1,v=>v+"%");line(pol,g.X,g.Y,1,"var(--teal)",2.5,true);
+    EV.forEach((e,k)=>{const i=F.findIndex(r=>r[0]===e[0]);if(i<0)return;const v=F[i][1]==null?0:F[i][1],x=g.X(i),y=Math.max(g.m.t+9,g.Y(v)-14);
+      el("circle",{cx:x,cy:y,r:9,fill:"var(--ink)"},pol);txt(pol,x,y+3.5,k+1,{"text-anchor":"middle",fill:"var(--bg)","font-size":"10","font-weight":"700"})});
+    hover(pol,g,r=>`<b>${fm(r[0]+"-01")}</b><br>Policy rate: ${f2(r[1])}%`);
+    g=axes(bs,0,9,3,v=>"$"+v+"T");
+    const base=F.map(()=>0);
+    [[2,"s3"],[3,"s0"],[4,"s2"]].forEach(([j,c])=>{const top=F.map((r,i)=>base[i]+(r[j]||0));
+      const d=F.map((r,i)=>(i?"L":"M")+g.X(i).toFixed(1)+","+g.Y(top[i]).toFixed(1)).join("")+F.map((r,i)=>"L"+g.X(n-1-i).toFixed(1)+","+g.Y(base[n-1-i]).toFixed(1)).join("")+"Z";
+      el("path",{d,fill:`var(--${c})`,opacity:.85,stroke:"var(--bg)","stroke-width":1},bs);top.forEach((v,i)=>{base[i]=v})});
+    hover(bs,g,r=>`<b>${fm(r[0]+"-01")}</b><br>Bills: $${f2(r[2])}T<br>Notes & bonds: $${f2(r[3])}T<br>MBS: $${f2(r[4])}T`);
+    g=axes(bill,0,35,10,v=>v+"%");
+    el("rect",{x:g.m.l,y:g.Y(20),width:g.iw,height:g.Y(15)-g.Y(20),fill:"var(--teal)",opacity:.1},bill);
+    txt(bill,g.m.l+g.iw-6,g.Y(15)+13,"15–20% guideline",{"font-size":"11","text-anchor":"end"});
+    line(bill,g.X,g.Y,5,"var(--claret)",2,false);
+    hover(bill,g,r=>`<b>${fm(r[0]+"-01")}</b><br>Bill share: ${r[5]==null?"–":r[5].toFixed(1)+"%"}`);
+  }
+  const ro2=new ResizeObserver(()=>{lead();fed()});[lsvg,pol,bs,bill].forEach(x=>ro2.observe(x));
+  lead();fed();
+}).catch(err=>console.error(err));
+}
+
+</script>
+<script>
+{
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg",tip=$("tip");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const txt=(p,x,y,s,a={})=>{const t=el("text",Object.assign({x,y,fill:"var(--mute)"},a),p);t.textContent=s;return t};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const addM=(ym,k)=>{let y=+ym.slice(0,4),m=+ym.slice(5,7)-1+k;y+=Math.floor(m/12);m=((m%12)+12)%12;return y+"-"+String(m+1).padStart(2,"0")};
+const fm=ym=>MON[+ym.slice(5,7)-1]+" "+ym.slice(0,4);
+fetch("analysis.json").then(r=>r.json()).then(A=>{
+  const short={"Probit: 3M–10Y (NY Fed benchmark)":"3M–10Y probit (benchmark)","Lasso logit: 7 spreads":"Lasso, 7 spreads","Elastic net: level, slope, curvature + credit + real FF":"Elastic net, curve factors + credit"};
+  const pct=v=>Math.round(v*100)+"%";
+  function table(){
+    const h=$("cmph").value,M=A.cmp[h],names=Object.keys(M);
+    const r2=v=>Math.round(v*100),bestA=Math.max(...names.map(n=>r2(M[n].expanding.auc))),bestL=Math.max(...names.map(n=>r2(M[n].loro.auc)));
+    $("cmpt").innerHTML=`<thead><tr><th>Model</th><th>AUC, expanding</th><th>AUC, leave-one-out</th><th>Brier skill</th><th>Peak 2023–25</th><th>Now</th></tr></thead><tbody>`+
+      names.map(n=>{const e=M[n].expanding,l=M[n].loro;return `<tr><td>${esc(n)}</td><td class="${r2(e.auc)===bestA?"top":""}">${e.auc.toFixed(2)}</td><td class="${r2(l.auc)===bestL?"top":""}">${l.auc.toFixed(2)}</td><td>${(e.bss>0?"+":"")+e.bss.toFixed(2)}</td><td>${pct(e.peak_2023_25)}</td><td>${pct(e.now)}</td></tr>`}).join("")+"</tbody>";
+  }
+  $("cmph").addEventListener("change",table);table();
+  const S=A.cmp_series,names=Object.keys(S.models),cols=["s0","s6","s2"];
+  const T=S.origins.map(o=>addM(o,S.h)),n=T.length;
+  const rec=new Map(A.rec);
+  $("cmplg").innerHTML=names.map((nm,i)=>`<span><i class="sw" style="border-color:var(--${cols[i]})"></i>${esc(short[nm]||nm)}</span>`).join("");
+  const svg=$("cmpc");
+  function draw(){
+    const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;svg.textContent="";
+    const m={l:44,r:12,t:10,b:22},iw=W-m.l-m.r,ih=H-m.t-m.b,X=i=>m.l+i/(n-1)*iw,Y=v=>m.t+(1-v)*ih;
+    T.forEach((t,i)=>{if(rec.get(t)===1)el("rect",{x:X(i)-iw/(n-1)/2,y:m.t,width:iw/(n-1)+.5,height:ih,fill:"var(--claret)",opacity:.18},svg)});
+    for(let v=0;v<=1.001;v+=.25){el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:v?"var(--grid)":"var(--mute)"},svg);txt(svg,m.l-6,Y(v)+4,Math.round(v*100)+"%",{"text-anchor":"end"})}
+    const st=W<520?8:4;T.forEach((t,i)=>{if(t.endsWith("-01")&&(+t.slice(0,4)-1991)%st===0)txt(svg,X(i),H-6,t.slice(0,4),{"text-anchor":"start"})});
+    names.forEach((nm,k)=>el("path",{d:S.models[nm].map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join(""),fill:"none",stroke:`var(--${cols[k]})`,"stroke-width":1.8},svg));
+    const cur=el("line",{y1:m.t,y2:m.t+ih,stroke:"var(--ink)",opacity:0},svg);
+    const hit=el("rect",{x:m.l,y:m.t,width:iw,height:ih,fill:"transparent"},svg);
+    hit.addEventListener("pointermove",e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((e.clientX-b.left-m.l)/iw*(n-1))));
+      cur.setAttribute("x1",X(i));cur.setAttribute("x2",X(i));cur.setAttribute("opacity",.45);
+      tip.innerHTML=`<b>${fm(T[i])}</b>${rec.get(T[i])===1?" (recession)":""}<br><small>forecast made ${fm(S.origins[i])}</small>`+names.map(nm=>`<br>${esc(short[nm]||nm)}: ${pct(S.models[nm][i])}`).join("");
+      tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.min(innerWidth-w-8,e.clientX+12)+"px";tip.style.top=(e.clientY-60)+"px"});
+    hit.addEventListener("pointerleave",()=>{tip.style.opacity=0;cur.setAttribute("opacity",0)});
+  }
+  const ro3=new ResizeObserver(draw);ro3.observe(svg);draw();
+}).catch(err=>console.error(err));
+}
+
+</script>
+<script>
+{
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg",tip=$("tip");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const txt=(p,x,y,s,a={})=>{const t=el("text",Object.assign({x,y,fill:"var(--mute)"},a),p);t.textContent=s;return t};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],fm=ym=>MON[+ym.slice(5,7)-1]+" "+ym.slice(0,4);
+const show=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.min(innerWidth-w-8,e.clientX+12)+"px";tip.style.top=(e.clientY-56)+"px"};
+const hide=()=>{tip.style.opacity=0};
+const lg=(id,items)=>{$(id).innerHTML=items.map(([n,c])=>`<span><i class="sw" style="border-color:var(--${c})"></i>${esc(n)}</span>`).join("")};
+const TEV=[["2008–10","Raises coupon sizes to fund the crisis (2-year from $26B to $44B) and adds a 7-year note (2009)"],["2014","Launches the 2-year floating-rate note (Jan)"],["2014–15","Trims 2-year and 3-year auction sizes as deficits shrink"],["2018–19","Raises coupon sizes again (2-year back to $40B)"],["2020","Funds the pandemic with $2.6T of net bills; relaunches the 20-year bond (May)"],["2021–22","Cuts coupon sizes as deficits narrow (10-year from $41B to $35B)"],["2023","Debt-ceiling deal (June) is followed by a bill flood: $2.0T of net bills, almost no net notes"],["Aug 2023–Apr 2024","Raises coupon sizes: 2-year $42B to $69B, 10-year $35B to $42B, 30-year $21B to $25B"],["2024–26","Holds coupon sizes steady; starts regular buybacks (2024); funds growth with bills"],["2026","Bills reach 23.4% of marketable debt, the highest since early 2021"]];
+function axesX(svg,months,m,lo,hi,step,fmt,stYr){
+  const W=svg.clientWidth,H=svg.clientHeight,iw=W-m.l-m.r,ih=H-m.t-m.b,n=months.length;
+  const X=i=>m.l+i/(n-1)*iw,Y=v=>m.t+(hi-v)/(hi-lo)*ih;svg.textContent="";
+  for(let v=lo;v<=hi+1e-9;v+=step){el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:Math.abs(v)<1e-9?"var(--mute)":"var(--grid)"},svg);txt(svg,m.l-6,Y(v)+4,fmt(v),{"text-anchor":"end"})}
+  const st=W<520?4:2;months.forEach((t,i)=>{if(t.endsWith("-01")&&(+t.slice(0,4)-stYr)%st===0)txt(svg,X(i),H-6,t.slice(0,4),{"text-anchor":"start"})});
+  return {X,Y,iw,ih,n,W,H};
+}
+function hover(svg,m,g,fmtI){
+  const c=el("line",{y1:m.t,y2:m.t+g.ih,stroke:"var(--ink)",opacity:0},svg);
+  const h=el("rect",{x:m.l,y:m.t,width:g.iw,height:g.ih,fill:"transparent"},svg);
+  h.addEventListener("pointermove",e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(g.n-1,Math.round((e.clientX-b.left-m.l)/g.iw*(g.n-1))));c.setAttribute("x1",g.X(i));c.setAttribute("x2",g.X(i));c.setAttribute("opacity",.45);show(e,fmtI(i))});
+  h.addEventListener("pointerleave",()=>{hide();c.setAttribute("opacity",0)});
+}
+fetch("analysis.json").then(r=>r.json()).then(A=>{
+  $("tev").innerHTML=TEV.map((e,i)=>`<li><i>T${i+1}</i><span>${esc(e[0])}: ${esc(e[1])}</span></li>`).join("");
+  const SC={"2Y":"s0","5Y":"s2","10Y":"s1","20Y":"s3","30Y":"s6"};
+  lg("szlg",A.sizes.tenors.map(t=>[t.replace("Y","-year"),SC[t]]));
+  const NC=["s3","s0","s6","s2","s4"];lg("ntlg",A.net.types.map((t,i)=>[t,NC[i]]));
+  const FC=["s3","s0","s2","s6"];lg("fmlg",A.fedmat.b.map((t,i)=>[t,FC[i]]));
+  const sz=$("sz"),nt=$("nt"),fmv=$("fm");
+  function drawSz(){
+    if(!sz.clientWidth)return;const S=A.sizes,m={l:44,r:12,t:10,b:22};
+    const g=axesX(sz,S.months,m,0,80,20,v=>"$"+v+"B",2007);
+    S.tenors.forEach(t=>{let d="",pen=false,py=0;S.v[t].forEach((v,i)=>{if(v==null){pen=false;return}const x=g.X(i).toFixed(1),y=g.Y(v).toFixed(1);d+=pen?`L${x},${py}L${x},${y}`:`M${x},${y}`;py=y;pen=true});el("path",{d,fill:"none",stroke:`var(--${SC[t]})`,"stroke-width":2},sz)});
+    hover(sz,m,g,i=>`<b>${fm(S.months[i])}</b>`+S.tenors.map(t=>S.v[t][i]==null?"":`<br>${t}: $${S.v[t][i]}B`).join(""));
+  }
+  function drawNt(){
+    const W=nt.clientWidth,H=nt.clientHeight;if(!W)return;nt.textContent="";
+    const N=A.net,m={l:44,r:12,t:10,b:34},iw=W-m.l-m.r,ih=H-m.t-m.b,lo=-1.5,hi=4.5;
+    const Y=v=>m.t+(hi-v)/(hi-lo)*ih,bw=iw/N.years.length;
+    for(let v=lo;v<=hi+1e-9;v+=.5){if(Math.abs(v%1)>1e-9&&Math.abs(v)>1e-9)continue;el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:Math.abs(v)<1e-9?"var(--mute)":"var(--grid)"},nt);txt(nt,m.l-6,Y(v)+4,(v<0?"−$"+(-v):"$"+v)+"T",{"text-anchor":"end"})}
+    N.years.forEach((yr,i)=>{
+      const x=m.l+i*bw+2,w=Math.max(2,bw-4);let up=0,dn=0;
+      N.v[i].forEach((v,k)=>{if(!v)return;const a=v>0?up:dn,b=a+v;el("rect",{x,y:Y(Math.max(a,b)),width:w,height:Math.max(.5,Math.abs(Y(a)-Y(b))-1),fill:`var(--${NC[k]})`,rx:1},nt);if(v>0)up=b;else dn=b});
+      const lab=yr.startsWith("2026")?"2026*":yr;if(W>=560||i%2===0||yr.startsWith("2026"))txt(nt,x+w/2,H-18,W<560?"'"+lab.slice(2):lab,{"text-anchor":"middle","font-size":"11"});
+      const hit=el("rect",{x:m.l+i*bw,y:m.t,width:bw,height:ih,fill:"transparent"},nt);
+      hit.addEventListener("pointermove",e=>show(e,`<b>${esc(yr)}</b>`+N.types.map((t,k)=>`<br>${t}: ${N.v[i][k]>=0?"+":"−"}$${Math.abs(N.v[i][k]).toFixed(2)}T`).join("")));
+      hit.addEventListener("pointerleave",hide);
+    });
+    txt(nt,W-m.r,H-2,"* through November",{"text-anchor":"end","font-size":"11"});
+  }
+  function drawFm(){
+    if(!fmv.clientWidth)return;const F=A.fedmat,m={l:44,r:12,t:10,b:22};
+    const g=axesX(fmv,F.months,m,0,6,2,v=>"$"+v+"T",2007),base=F.v.map(()=>0);
+    F.b.forEach((b,k)=>{const top=F.v.map((r,i)=>base[i]+r[k]);
+      const d=top.map((v,i)=>(i?"L":"M")+g.X(i).toFixed(1)+","+g.Y(v).toFixed(1)).join("")+base.map((v,i)=>"L"+g.X(g.n-1-i).toFixed(1)+","+g.Y(base[g.n-1-i]).toFixed(1)).join("")+"Z";
+      el("path",{d,fill:`var(--${FC[k]})`,opacity:.85,stroke:"var(--bg)","stroke-width":1},fmv);top.forEach((v,i)=>{base[i]=v})});
+    hover(fmv,m,g,i=>`<b>${fm(F.months[i])}</b>`+F.b.map((b,k)=>`<br>${esc(b)}: $${F.v[i][k].toFixed(2)}T`).join(""));
+  }
+  const ro4=new ResizeObserver(()=>{drawSz();drawNt();drawFm()});[sz,nt,fmv].forEach(x=>ro4.observe(x));
+  drawSz();drawNt();drawFm();
+}).catch(err=>console.error(err));
+}
+
+</script>
+
+
+</section>
+
+ ]]></description>
+  <category>markets</category>
+  <category>rates</category>
+  <category>macro</category>
+  <category>interactive</category>
+  <guid>https://sandrosilva.site/writing/2026-12-16-yield-curve-spreads/</guid>
+  <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+</item>
 <item>
   <title>Do You Have Enough for Retirement?</title>
   <link>https://sandrosilva.site/writing/2026-11-28-investment-planner/</link>

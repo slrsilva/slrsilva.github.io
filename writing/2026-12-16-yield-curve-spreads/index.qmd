@@ -4,9 +4,6 @@ description: "An interactive look at every daily Treasury yield curve since 2007
 date: 2026-12-16
 categories: [markets, rates, macro, interactive]
 toc: false
-draft: true   # test post: reachable by direct link only; remove this line to publish officially
-include-in-header:
-  text: '<meta name="robots" content="noindex">'
 resources:
   - curves.json
   - analysis.json
