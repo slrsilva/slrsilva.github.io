@@ -136,6 +136,18 @@ S&P 500, QQQ, PSEi, USD/PHP, US 2Y, US 10Y, PH 2Y, PH 10Y, Brent, WTI, Gold (11 
   - On the page this table gets **United States · Philippines · Others** tabs (added by daily/tabs.js). The tabs read the
     country rows, so keep one `<tbody>` per country, and spell the first two exactly `United States` and `Philippines`;
     every other country goes under Others automatically.
+- **US yield curve spreads:** a section placed after Latest economic statistics and before Upcoming economic indicators,
+  headed exactly `<h2>US yield curve spreads</h2>`. It tracks seven Treasury spreads (3M–10Y, 2s10s, 2s5s, 3M–2Y, 5s30s,
+  2s30s, 10s30s) against the full monitor in the post "Watching the Spreads" (/writing/2026-12-16-yield-curve-spreads/).
+  - Run `node daily/_tools/spreads.js --html` and paste its output as the whole section, unchanged. It prints a
+    `<section class="band" style="padding-top:0">` with a `<table class="spreads">` (level, change over 1 day, 1 month and
+    1 year in bp, and a past-year sparkline per spread) and a `<p class="flag">` source note with the as-of date.
+    Without `--html` it prints the same figures as JSON.
+  - Source is the US Treasury daily par yield curve; if Treasury can't be reached, the script falls back to the same rates
+    on FRED, which can run a day behind. The note names the source and date it used; don't change them or the numbers.
+  - If the script prints an `error`, leave the section out of that issue rather than filling it from news.
+  - Don't add commentary to the table. A spread that crosses zero (inverts or un-inverts) or moves 10 bp or more in a day
+    may be mentioned in the Markets In brief box only if one of that group's articles reports it.
 - **No desk notes:** don't add the old FX / Rates / Equities / Commodities section (`<div class="desks">`); it was removed
   on 3 Dec 2026. Market detail belongs in the snapshot board and the Markets headlines.
 - **Upcoming economic indicators:** the last section, headed exactly `<h2>Upcoming economic indicators</h2>` (it replaces the

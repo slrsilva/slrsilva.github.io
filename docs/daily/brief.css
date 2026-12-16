@@ -186,6 +186,20 @@ table.upcoming td:nth-child(2) { font-weight: 600; }
 table.upcoming td:nth-child(3), table.upcoming td:nth-child(4) { font-variant-numeric: tabular-nums; white-space: nowrap; }
 table.upcoming td:nth-child(4) small { display: inline; color: var(--mute); font-size: 12px; }
 
+/* US yield curve spreads: Spread (+ what it reads) | Level | 1 day | 1 month | 1 year | Past-year sparkline */
+table.spreads td:first-child small { display: block; color: var(--mute); font-size: 12px; font-weight: 400; }
+table.spreads td:not(:first-child), table.spreads th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.spreads td.lvl { font-weight: 600; }
+table.spreads td.inv { color: light-dark(#b3261e, #ff8a80); }
+table.spreads .tag {
+  display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; vertical-align: middle;
+  background: light-dark(#fbe9e7, #4a1c1a); color: light-dark(#b3261e, #ff8a80); font-size: 11px; font-weight: 600;
+}
+table.spreads .spark { display: block; margin-left: auto; overflow: visible; }
+table.spreads .spark path { fill: none; stroke: var(--link); stroke-width: 1.5; }
+table.spreads .spark circle { fill: var(--link); }
+table.spreads .spark .zero { stroke: var(--mute); stroke-width: 1; stroke-dasharray: 2 2; }
+
 /* ── 8. Small screens ──────────────────────────────────────────────────────────────────────── */
 @media (max-width: 720px) {
   .cols, .cats { grid-template-columns: minmax(0, 1fr); }
@@ -198,6 +212,7 @@ table.upcoming td:nth-child(4) small { display: inline; color: var(--mute); font
 
   /* Economic tables keep readable columns and scroll sideways inside .scroll instead of squeezing */
   table.econ { min-width: 640px; }
+  table.spreads { min-width: 560px; }
 
   /* Four tabs share the width */
   .tabbar { gap: 0; }
