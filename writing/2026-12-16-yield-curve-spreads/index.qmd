@@ -11,7 +11,11 @@ resources:
   - treasury-spreads-daily-1962-2026.csv
   - treasury-spreads-monthly-1962-2026.csv
 ---
-The Treasury yield curve is flattening. Over the past year the 2-year yield rose 1.15 points to 4.67%, while the 10-year rose only 0.70 to 4.84%, so the gap between them shrank from +0.62 to +0.17 points. I built a tool to scroll through every daily curve since 1962 and track the spreads that matter.
+**In short.** The Treasury yield curve is flattening fast. Over the past year the 2-year yield rose 1.15 points to 4.67% while the 10-year rose only 0.70 to 4.84%, so the 2s10s spread shrank from +0.62 to +0.17. This is a bear flattener driven by policy: the Fed has hiked twice since September, to 4.00–4.25%, and officials pencil in two more hikes in 2027. The earliest warning spread, 2s5s, has just inverted (−0.01); the more reliable 3M–10Y is still positive at +0.45.
+
+Sixty-four years of daily data say three things. First, 3M–10Y inverted before all eight recessions since 1962, 5 to 16 months ahead, with only two false alarms (1966 and 2022–24). Second, hikes flatten the curve: eight of the ten hiking runs since 1972 ended with 3M–10Y near zero or inverted, and the two that didn't were soft landings. Third, debt management matters at the margin: Treasury has frozen note and bond auction sizes since April 2024 and funds new borrowing with bills, now 23.4% of the debt, while the Fed is buying bills again. Both keep the long end anchored.
+
+What to watch: 2s10s and then 3M–10Y crossing zero, the Fed's January and March meetings, Treasury's February refunding, and whether Chair Warsh shrinks the Fed's balance sheet. The tools below let you scroll every daily curve since 1962 and download the data.
 
 ```{=html}
 <style>
@@ -44,6 +48,8 @@ body.quarto-dark .yc{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--grid:#26282b;
 .yc .ticks{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mute);margin-top:-8px}
 .yc .scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
 .yc .scroll button{flex:none;font-size:14px}
+.yc #moments{flex-wrap:wrap;overflow:visible;gap:5px}.yc #moments button{font-size:12.5px;padding:0 9px;min-height:28px;line-height:1.2}
+.yc details.evd{margin:4px 0 8px}.yc details.evd summary{cursor:pointer;font-size:.85rem;color:var(--mute)}
 .yc .note{font-size:.8rem;color:var(--mute);margin:4px 0 0}
 #tip{position:fixed;pointer-events:none;background:var(--ink,#2a2a2a);color:var(--bg,#fff);font-size:13px;padding:6px 9px;border-radius:4px;opacity:0;font-variant-numeric:tabular-nums;z-index:2000}
 .yc details{margin-top:12px}.yc summary{cursor:pointer;font-weight:600;font-size:.9rem}
@@ -58,7 +64,7 @@ body.quarto-dark .yc{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--grid:#26282b;
 .yc .chips{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;margin:6px 0}
 .yc .chips label{color:var(--ink);cursor:pointer;min-height:32px}
 .yc .top{color:var(--teal);font-weight:700}
-.yc #pol{height:200px}.yc #bs{height:200px}.yc #bill{height:150px}
+.yc #pol{height:260px}.yc #fbs{height:150px}.yc #bs{height:200px}.yc #bill{height:150px}
 .yc .ev{list-style:none;padding:0;margin:8px 0 0;font-size:.9rem;columns:2 320px;column-gap:28px}
 .yc .ev li{break-inside:avoid;padding:3px 0;display:flex;gap:8px}
 .yc .ev i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.72rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
@@ -125,7 +131,7 @@ Drag the slider, press play, or jump to a key moment. The dashed line is the com
 
 ## Which spread warns first?
 
-Before every one of the eight recessions since 1962, part of the curve inverted: a shorter-term yield rose above a longer-term one. The spreads didn't all flip at once, and some flipped with no recession after.
+Part of the curve inverted (a shorter yield rose above a longer one) before every recession since 1962, though not all at once, and not always with a recession after.
 
 ```{=html}
 <div class="yc">
@@ -135,15 +141,17 @@ Before every one of the eight recessions since 1962, part of the curve inverted:
 ```
 
 - **3M–10Y never missed:** it inverted 5 to 16 months before all eight recessions. It's the spread the New York Fed's recession model uses.[^probit]
-- **2s5s and 2s10s usually turn earlier,** up to 33 months ahead, but only since 1976, when the 2-year starts. 2s5s caught all six recessions since then; 2s10s missed 2020.
-- **False alarms are rare but real.** 3M–10Y inverted in 1966 with no recession after, and 2022–24's inversion, the deepest since the early 1980s, has had none so far. A recession has always followed a 3M–10Y inversion except those two.[^inv]
-- **It isn't a countdown clock.** Lead times ran from 5 months to almost 3 years, and 2020's recession came from a pandemic. Read inversions as a warning, not a timer.[^models]
+- **2s5s and 2s10s turn earlier,** up to 33 months ahead (data from 1976). 2s5s caught all six recessions since then; 2s10s missed 2020.
+- **False alarms are rare but real:** 3M–10Y inverted in 1966 and in 2022–24 with no recession after, at least so far.[^inv]
+- **It's a warning, not a timer.** Leads ranged from 5 months to almost 3 years.[^models]
 
-[^inv]: Inverted = monthly average below zero, from daily yields since 1962 (FRED before 2007, Treasury after). Lead = months from the start of the first fresh inversion (after at least three months above zero) to the recession's start, within three years before it and after the previous recession ended. "Already" = inverted since before the previous recession ended. "–" = the spread didn't exist yet (the 2-year starts in 1976, the 30-year in 1977). The 20-year stands in for the 30-year in 2002–06, when it wasn't issued; 5s30s and 10s30s came within 0.01 of zero in February 2006. False alarm = an inversion with no recession starting within three years. Recession dates from the NBER.
+[^inv]: Inverted = monthly average below zero (FRED daily yields before 2007, Treasury after). Lead = months from the first fresh inversion (after three or more months above zero) to the recession's start as dated by the NBER, looking back up to three years. "Already" = still inverted from before the previous recession ended; "–" = no data yet (2-year from 1976, 30-year from 1977; the 20-year stands in during 2002–06). 5s30s and 10s30s came within 0.01 of zero in February 2006. False alarm = no recession within three years.
 
-[^probit]: A *probit* model turns the spread into a recession probability. Fitted only on data available at the time (with a year's lag for the NBER's dating) and tested *out of sample* on 1975–2026, 3M–10Y alone ranked recession months above calm ones 82–83% of the time (*AUC*) at 12–18 months ahead, and its probabilities beat the historical recession rate (*Brier skill* +0.09 to +0.11). Six months ahead it did much worse (AUC 67%): the spread is a long-range signal.
+[^probit]: A *probit* model turns 3M–10Y into a recession probability. Tested *out of sample* on 1975–2026 (fitted only on data available at the time), it ranked recession months above calm ones 82–83% of the time (*AUC*) 12–18 months ahead and beat the historical recession rate (*Brier skill* +0.09 to +0.11). Six months ahead it was weak (AUC 67%).
 
-[^models]: On 1977–2026 data (all seven spreads need the 30-year), I also tried *lasso* and *ridge* regressions on all seven spreads, an *elastic net* adding credit spreads and the real fed funds rate, and *gradient boosting*. The lasso favoured 10s30s in-sample, but none clearly beat 3M–10Y out of sample, and none gave probabilities better than the historical recession rate (*Brier skill* near or below zero).
+[^rmp]: Federal Reserve H.4.1 (Treasury bills held outright, via FRED). The holdings charts use the Fed's quarterly Financial Accounts, which run through September 2026.
+
+[^models]: On 1977–2026 data I also tried *lasso*, *ridge*, an *elastic net* adding credit spreads and the real fed funds rate, and *gradient boosting* on all seven spreads. None clearly beat 3M–10Y out of sample.
 
 ## What the Fed and Treasury did
 
@@ -151,22 +159,32 @@ The Fed doesn't issue debt. **Treasury issues** bills (up to 1 year), notes (2�
 
 ```{=html}
 <div class="yc">
-<p class="panel-t">Fed policy rate (upper bound, %)</p>
+<p class="panel-t">Fed policy rate (%), with numbered decisions; grey bands = recessions</p>
 <svg id="pol" role="img" aria-label="Fed policy rate with numbered decisions"></svg>
-<ul class="ev" id="evl"></ul>
-<p class="panel-t">Fed Treasury holdings by remaining maturity ($ trillion)</p>
+<details class="evd"><summary>Show the 31 numbered Fed decisions</summary><ul class="ev" id="evl"></ul></details>
+<p class="panel-t">Fed's Treasury holdings ($ trillion)</p>
 <div class="legend" id="fmlg"></div>
-<svg id="fm" role="img" aria-label="Fed Treasury holdings by remaining maturity"></svg>
-<p class="note">Source: Federal Reserve H.4.1 via FRED.</p>
+<svg id="fm" role="img" aria-label="Fed Treasury holdings, bills versus notes and bonds, since 1962"></svg>
+<p class="panel-t">Bills as a share of the Fed's Treasury holdings (%)</p>
+<svg id="fbs" role="img" aria-label="Share of the Fed's Treasury holdings in bills since 1962"></svg>
 <p class="panel-t">Bills as a share of Treasury's marketable debt (%)</p>
 <svg id="bill" role="img" aria-label="Bill share of marketable Treasury debt"></svg>
-<p class="note">Hover any chart to read the month. Sources: FRED (Fed target rate, H.4.1 holdings), Treasury Monthly Statement of the Public Debt.</p>
+<p class="note">Hover any chart to read the month. Policy rate: effective fed funds rate to 2006, top of the target range after. Holdings and pre-2007 debt mix: Federal Reserve Financial Accounts (Z.1, quarterly, through Sep 2026) via FRED; bill share from 2007: Treasury Monthly Statement of the Public Debt.</p>
 </div>
 ```
 
-- **Hikes flatten, cuts steepen.** Nine of the ten hiking runs since 1972 flattened 3M–10Y, most to near zero or below; in 1983–84 it barely moved (table below).
-- **The Fed has shaped the curve on purpose before.** Operation Twist (2011–12) sold short Treasuries and bought long ones; by 2012 the Fed held almost nothing maturing within a year.
-- **Today it is getting shorter.** Since QT ended in December 2025 it has been buying bills to keep bank reserves ample: holdings maturing within a year rose from $0.73 trillion to $1.08 trillion in 2026.
+**Before 2007**
+
+- **1960s–70s: short debt by necessity.** A 4¼% legal cap on bond coupons kept Treasury out of long bonds once rates rose above it, so bills averaged 31–38% of marketable debt, peaking at 46% in 1975. The Fed's first "Operation Twist" (1961) cut long yields by only about 0.15 points.
+- **1971–75: rules.** Congress eased the cap in 1971, and by 1975 Treasury had moved to regular, predictable auctions, the system it still uses.
+- **1979–82: Volcker** let the funds rate hit 19%, producing the deepest inversions on record (3M–10Y near −3.5). The curve re-steepened only when he eased in mid-1982.
+- **1983–2006:** Treasury trimmed its menu, added TIPS (1997) and, in the surplus years, bought back debt and suspended the 30-year (2001). The Fed's 2004–06 hikes failed to lift long yields: Greenspan's "conundrum".
+
+**Since 2007**
+
+- **Hikes flatten, cuts steepen.** Nine of ten hiking runs since 1972 flattened 3M–10Y, most to near zero or below. The two that left it clearly positive, 1983–84 and 1994–95, were the soft landings (table).
+- **QE swapped the Fed's bills for bonds.** Bills were a third to half of its Treasuries until 2007. Its holdings then grew from $0.7 trillion to $6.1 trillion (2021), almost all notes and bonds, and Operation Twist (2011–12) took bills to zero.
+- **Now it is buying bills again:** $0.23 trillion at the end of 2025, $0.59 trillion on 9 December 2026.[^rmp]
 
 | Hiking run | Fed funds (%) | 3M–10Y at start → last hike | Recession after? |
 |---|---|---|---|
@@ -184,8 +202,6 @@ The Fed doesn't issue debt. **Treasury issues** bills (up to 1 year), notes (2�
 
 : Monthly averages; effective fed funds rate. Runs dated from first to last hike. {.striped}
 
-The two runs that left the curve clearly upward-sloping, 1983–84 and 1994–95, are the two soft landings. The Fed holdings and debt-mix data below are only published from the early 2000s, so the charts start in 2007.
-
 ### Which tenors Treasury issued
 
 Treasury sets note and bond auction sizes at its quarterly refunding (February, May, August, November) and fills the rest of its borrowing with bills.
@@ -198,38 +214,47 @@ Treasury sets note and bond auction sizes at its quarterly refunding (February, 
 <p class="panel-t">Net new debt by type each year ($ trillion, change in amount outstanding)</p>
 <div class="legend" id="ntlg"></div>
 <svg id="nt" role="img" aria-label="Net Treasury issuance by security type per year"></svg>
-<ol class="ev" id="tev"></ol>
-<p class="note">Sources: Treasury Fiscal Data auction results (through Oct 2026) and Monthly Statement of the Public Debt (through Nov 2026).</p>
+<details class="evd"><summary>Show the 17 Treasury milestones</summary><ol class="ev" id="tev"></ol></details>
+<p class="note">Sizes: Treasury auction results since 1980 (new issues; the 5-year was a 5-year 2-month note before 1991). Net new debt: Federal Reserve Z.1 to 2007 (bills vs all notes and bonds), Treasury Monthly Statement of the Public Debt by type from 2008, 2026 through November.</p>
 </div>
 ```
 
-- **Auction sizes have been frozen since April 2024,** after a step-up from August 2023 (the 2-year went from $42B to $69B, the 10-year from $35B to $42B).
-- **So new borrowing goes into bills.** Of the $2.2 trillion of net new debt in 2026 (through November), $1.06 trillion was bills and only $0.34 trillion bonds. Bills are now 23.4% of marketable debt, above the 15–20% range Treasury's advisers recommend.
+- **Auction sizes have been frozen since April 2024,** after a step-up from August 2023 (2-year $42B → $69B, 10-year $35B → $42B).
+- **So new borrowing goes into bills:** $1.06 trillion of 2026's $2.2 trillion (through November), against $0.34 trillion of bonds. Bills are 23.4% of the debt, above the 15–20% Treasury's advisers recommend but below the 1960s–70s.
 
-**What it means:** fewer long bonds to absorb can hold long yields down while Fed hikes push short yields up, and both flatten the curve. With almost a quarter of the debt in bills, higher short rates also raise Treasury's interest costs within months.
+**What it means:** fewer long bonds can hold long yields down while hikes push short ones up, and both flatten the curve. With almost a quarter of the debt in bills, higher rates also raise Treasury's interest bill within months.
 
 ## What the Fed and Treasury may do next
 
-These are possible paths, not predictions.
+**Already decided**
 
-| If… | Signs to watch | Likely effect on the curve |
-|---|---|---|
-| **Fed keeps hiking** | Officials such as the New York Fed's John Williams expect more hikes in 2027 ([CNBC](https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html)) | Short yields rise; 2s10s could invert |
-| **Fed pauses** | Inflation cools for a few months | Flattening stalls |
-| **Fed cuts** | Jobs or growth weaken sharply | Curve re-steepens from the front, a pattern seen near past recessions |
-| **Treasury keeps leaning on bills** | Auction sizes unchanged at the February 2027 refunding | Long end stays anchored; flatter |
-| **Treasury raises note and bond sizes** | Wider deficits; bill share keeps rising | Long yields rise; steeper, as in 2023 |
+- **Fed:** hiked to 4.00–4.25% on 9 December; the median official sees about 4.6% by the end of 2027, two more hikes ([Chase](https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points), [Yahoo Finance](https://finance.yahoo.com/economy/live/fed-meeting-live-updates-federal-reserve-meets-for-final-interest-rate-decision-of-2026-with-dot-plot-in-focus-153511028.html)). The New York Fed restarted bill purchases on 11 December at about $10 billion a month ([Bloomberg](https://www.bloomberg.com/news/articles/2026-12-11/fed-starts-reserve-management-buying-for-first-time-since-august)).
+- **Treasury:** kept note and bond sizes unchanged and expects to "for the next several quarters", while watching the Fed's bill buying and private demand for bills. Bills stay the shock absorber ([Treasury](https://home.treasury.gov/news/press-releases/sb0678)).
+- **Deficit:** $588 billion in the first two months of fiscal 2027, with interest costs up 17% ([CRFB](https://www.crfb.org/press-releases/cbo-estimates-588-billion-deficit-first-two-months-fy-2027)).
+
+**Still open:** Chair Kevin Warsh wants a smaller Fed balance sheet and a new Fed–Treasury accord; his task force hasn't reported ([CNBC](https://www.cnbc.com/2026/09/25/kevin-warsh-fed-interest-rates-balance-sheet.html)). Treasury hasn't said when coupon sizes will rise.
+
+**Dates:** FOMC meetings on 26–27 January and 16–17 March 2027 ([Federal Reserve](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm)); Treasury's refunding in early February.
+
+| If… | Watch for | Curve | History |
+|---|---|---|---|
+| **Fed delivers the 2027 hikes** | Sticky inflation; a hiking bias in January and March | 2s10s, then 3M–10Y could invert | 8 of 10 hiking runs ended near zero or inverted |
+| **Fed stops soon** | Inflation cools | Flattening stalls | Soft landings (1984, 1995) ended at +1.5 or more |
+| **Fed has to cut** | Weak jobs or growth | Re-steepens from the front | Happened around every recession since 1969 |
+| **Fed shrinks or reshapes its balance sheet** | Task-force report; an accord | Long yields up; steeper | No close precedent |
+| **Treasury keeps leaning on bills** | Sizes unchanged in February | Long end anchored; flatter | Bills were 31–38% of the debt in the 1960s–70s |
+| **Treasury raises coupon sizes** | Wider deficits; new refunding language | Long yields up; steeper | The 2023–24 increases came as the 10-year hit 4.98% |
+
+: Possible paths, not predictions.
 
 ## Where things stand
 
-As of 15 Dec 2026 this is a **bear flattener**: all yields rose, short ones most. The Fed hiked in September and December (now 4.00–4.25%), and 3M–2Y turned from −0.14 to +0.28 as markets moved from pricing cuts to pricing hikes: tighter policy, not a growth scare.
+As of 15 Dec 2026 this is a **bear flattener** driven by tighter policy, not a growth scare: 3M–2Y turned from −0.14 to +0.28 as markets moved from pricing cuts to pricing hikes. **2s5s is at −0.01**, lower than on 82% of days since 1976; 3M–10Y is +0.45, below its level on 72% of days since 1962.
 
-The early-warning spread has just turned: **2s5s is at −0.01**, lower than on 82% of days since 1976. Past 2s5s inversions came 9–30 months before recessions, but 2022–24 was a false alarm. The more reliable 3M–10Y is still positive at +0.45, though below its level on 72% of days since 1962.
-
-**What I'm watching:** 2s10s (+0.17) and then 3M–10Y going below zero, and any later re-steepening led by falling short rates (see 1989–90, 2000–01, 2007 and 2019–20 in the tool above).
+**What I'm watching:** 2s10s (+0.17) and then 3M–10Y going below zero, and a later re-steepening led by falling short rates (see 1989–90, 2000–01, 2007 and 2019–20 in the tool).
 
 ::: {.aside-note}
-Data: U.S. Treasury daily par yield curve rates (2007–2026) and FRED daily constant-maturity yields before 2007 (back to 1962; the 2-year starts in 1976, the 30-year in 1977, the 1-month in 2001). Before September 1981 the 3-month is the T-bill rate converted to a bond-equivalent yield. Recessions from NBER via FRED. Other sources: FRED, the Federal Reserve's H.4.1 and Treasury Fiscal Data. Maturities are on a log scale.
+Data: Treasury daily par yields (2007–2026) and FRED constant-maturity yields before that (2-year from 1976, 30-year from 1977, 1-month from 2001; before September 1981 the 3-month is the T-bill rate on a bond-equivalent basis). Also FRED, the Fed's H.4.1 and Financial Accounts (Z.1) and Treasury Fiscal Data; recessions from the NBER. Maturities are on a log scale.
 
 *This is not financial advice. It's for educational purposes only.*
 :::
@@ -411,43 +436,55 @@ const txt=(p,x,y,s,a={})=>{const t=el("text",Object.assign({x,y,fill:"var(--mute
 const show=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.min(innerWidth-w-8,e.clientX+12)+"px";tip.style.top=(e.clientY-48)+"px"};
 const hide=()=>{tip.style.opacity=0};
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],fm=s=>MON[+s.slice(5,7)-1]+" "+s.slice(0,4);
-const EV=[["2007-09","Cuts begin from 5.25%","steepens"],["2008-12","Rate to 0–0.25%","steepens"],["2009-03","QE1 adds $300B of Treasuries","lowers long yields"],["2010-11","QE2: $600B of notes and bonds","lowers long yields"],["2011-09","Operation Twist: sell short, buy long","flattens"],["2013-05","Taper talk (taper tantrum)","steepens"],["2015-12","First hike since 2006","flattens"],["2017-10","QT1 begins",""],["2018-12","Last hike, 2.25–2.50%","curve near flat"],["2019-07","Three cuts; bill buying after repo stress (Oct)","re-steepens"],["2020-03","Rate to 0; unlimited QE","steepens"],["2022-03","Hikes begin; QT2 from June","flattens, then inverts"],["2023-07","Last hike, 5.25–5.50%","deepest inversion"],["2024-09","Cuts begin; QT slows","re-steepens"],["2025-12","QT ends; Fed buys bills",""],["2026-09","Hikes resume (Sep, Dec)","bear flattening"]];
+const EV=[["1966-09","Credit crunch: Fed tightens, then eases","curve briefly inverts"],["1969-07","Funds rate near 9% to fight inflation","inverts"],["1974-07","Funds rate near 13% after the oil shock","deep inversion"],["1979-10","Volcker targets the money supply","rates soar"],["1980-03","Credit controls; recession follows",""],["1981-06","Funds rate near 19%","deepest inversion"],["1982-07","Volcker eases as recession deepens","steepens"],["1987-10","Stock crash: Fed adds liquidity",""],["1989-06","Cuts begin after 1988–89 hikes","re-steepens"],["1994-02","Surprise hike starts a bond rout","flattens"],["1998-09","Three cuts after LTCM fails","steepens"],["2001-01","Surprise cut; 11 cuts in 2001","steepens"],["2003-06","Rate cut to 1%",""],["2004-06","17 hikes at a measured pace begin","flattens"],["2005-02","Greenspan's conundrum: long yields fall as the Fed hikes","flattens"],["2007-09","Cuts begin from 5.25%","steepens"],["2008-12","Rate to 0–0.25%","steepens"],["2009-03","QE1 adds $300B of Treasuries","lowers long yields"],["2010-11","QE2: $600B of notes and bonds","lowers long yields"],["2011-09","Operation Twist: sell short, buy long","flattens"],["2013-05","Taper talk (taper tantrum)","steepens"],["2015-12","First hike since 2006","flattens"],["2017-10","QT1 begins",""],["2018-12","Last hike, 2.25–2.50%","curve near flat"],["2019-07","Three cuts; bill buying after repo stress (Oct)","re-steepens"],["2020-03","Rate to 0; unlimited QE","steepens"],["2022-03","Hikes begin; QT2 from June","flattens, then inverts"],["2023-07","Last hike, 5.25–5.50%","deepest inversion"],["2024-09","Cuts begin; QT slows","re-steepens"],["2025-12","QT ends; Fed buys bills",""],["2026-09","Hikes resume (Sep, Dec)","bear flattening"]];
 fetch("analysis.json").then(r=>r.json()).then(A=>{
   const C=A.cols;
   const R=Object.keys(A.inv);
   $("invt").innerHTML=`<thead><tr><th>Spread <small>(data from)</small></th>${R.map(r=>`<th>${fm(r)}</th>`).join("")}<th>False alarms</th></tr></thead><tbody>`+C.map(c=>`<tr><td>${esc(c)} <small>(${A.since[c]})</small></td>${R.map(r=>{const v=A.inv[r][c];return v==="–"?`<td class="na">–</td>`:v==="cont"?`<td>already</td>`:v==null?`<td class="miss">missed</td>`:`<td>${v} mo</td>`}).join("")}<td>${A.fa[c].length?A.fa[c].join(", "):"none"}</td></tr>`).join("")+"</tbody>";
-  const F=A.fed,n=F.length;
+  const L=A.long,n=L.months.length;
+  const REC=[["1969-12","1970-11"],["1973-11","1975-03"],["1980-01","1980-07"],["1981-07","1982-11"],["1990-07","1991-03"],["2001-03","2001-11"],["2007-12","2009-06"],["2020-02","2020-04"]];
   $("evl").innerHTML=EV.map((e,i)=>`<li><i>${i+1}</i><span>${fm(e[0]+"-01")}: ${esc(e[1])}${e[2]?` <small>· ${esc(e[2])}</small>`:""}</span></li>`).join("");
+  $("fmlg").innerHTML=[["Bills","s3"],["Notes & bonds","s0"]].map(([a,c])=>`<span><i class="sw" style="border-color:var(--${c})"></i>${a}</span>`).join("");
   function axes(svg,lo,hi,step,fmt){
     const W=svg.clientWidth,Ht=svg.clientHeight,m={l:44,r:12,t:10,b:22},iw=W-m.l-m.r,ih=Ht-m.t-m.b;
     const X=i=>m.l+i/(n-1)*iw,Y=v=>m.t+(hi-v)/(hi-lo)*ih;svg.textContent="";
+    REC.forEach(([a,b])=>{const i0=L.months.indexOf(a),i1=L.months.indexOf(b);if(i0<0)return;el("rect",{x:X(i0),y:m.t,width:Math.max(2,X(i1)-X(i0)),height:ih,fill:"var(--mute)",opacity:.14},svg)});
     for(let v=lo;v<=hi+1e-9;v+=step){el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:v===lo?"var(--mute)":"var(--grid)"},svg);txt(svg,m.l-6,Y(v)+4,fmt(v),{"text-anchor":"end"})}
-    const st=W<520?4:2;F.forEach((r,i)=>{if(r[0].endsWith("-01")&&(+r[0].slice(0,4)-2007)%st===0)txt(svg,X(i),Ht-6,r[0].slice(0,4),{"text-anchor":"start"})});
+    const st=W<520?20:10;L.months.forEach((t,i)=>{if(t.endsWith("-01")&&+t.slice(0,4)%st===0)txt(svg,X(i),Ht-6,t.slice(0,4),{"text-anchor":"middle"})});
     return {X,Y,m,iw,ih,W};
   }
-  function line(svg,X,Y,j,col,w,step){let d="",pen=false,py=0;F.forEach((r,i)=>{const v=r[j];if(v==null){pen=false;return}const x=X(i).toFixed(1),y=Y(v).toFixed(1);d+=pen?(step?`L${x},${py}L${x},${y}`:`L${x},${y}`):`M${x},${y}`;py=y;pen=true});el("path",{d,fill:"none",stroke:col,"stroke-width":w},svg)}
+  function line(svg,X,Y,arr,col,w,step){let d="",pen=false,py=0;arr.forEach((v,i)=>{if(v==null){pen=false;return}const x=X(i).toFixed(1),y=Y(v).toFixed(1);d+=pen?(step?`L${x},${py}L${x},${y}`:`L${x},${y}`):`M${x},${y}`;py=y;pen=true});el("path",{d,fill:"none",stroke:col,"stroke-width":w,"stroke-linejoin":"round"},svg)}
   const curs=[];
   function hover(svg,g,fmt){
     const c=el("line",{y1:g.m.t,y2:g.m.t+g.ih,stroke:"var(--ink)",opacity:0},svg);curs.push([c,g]);
     const h=el("rect",{x:g.m.l,y:g.m.t,width:g.iw,height:g.ih,fill:"transparent"},svg);
-    h.addEventListener("pointermove",e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((e.clientX-b.left-g.m.l)/g.iw*(n-1))));curs.forEach(([l,gg])=>{l.setAttribute("x1",gg.X(i));l.setAttribute("x2",gg.X(i));l.setAttribute("opacity",.45)});show(e,fmt(F[i]))});
+    h.addEventListener("pointermove",e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((e.clientX-b.left-g.m.l)/g.iw*(n-1))));curs.forEach(([l,gg])=>{l.setAttribute("x1",gg.X(i));l.setAttribute("x2",gg.X(i));l.setAttribute("opacity",.45)});show(e,fmt(i))});
     h.addEventListener("pointerleave",()=>{hide();curs.forEach(([l])=>l.setAttribute("opacity",0))});
   }
-  const pol=$("pol"),bill=$("bill");
+  const pol=$("pol"),bill=$("bill"),fmv=$("fm"),fbs=$("fbs");
+  const f2=v=>v==null?"–":v.toFixed(2),f1=v=>v==null?"–":v.toFixed(1)+"%";
   function fed(){
     if(!pol.clientWidth)return;curs.length=0;
-    const f2=v=>v==null?"–":v.toFixed(2);
-    let g=axes(pol,0,6,1,v=>v+"%");line(pol,g.X,g.Y,1,"var(--teal)",2.5,true);
-    EV.forEach((e,k)=>{const i=F.findIndex(r=>r[0]===e[0]);if(i<0)return;const v=F[i][1]==null?0:F[i][1],x=g.X(i),y=Math.max(g.m.t+9,g.Y(v)-14);
-      el("circle",{cx:x,cy:y,r:9,fill:"var(--ink)"},pol);txt(pol,x,y+3.5,k+1,{"text-anchor":"middle",fill:"var(--bg)","font-size":"10","font-weight":"700"})});
-    hover(pol,g,r=>`<b>${fm(r[0]+"-01")}</b><br>Policy rate: ${f2(r[1])}%`);
-    g=axes(bill,0,35,10,v=>v+"%");
-    el("rect",{x:g.m.l,y:g.Y(20),width:g.iw,height:g.Y(15)-g.Y(20),fill:"var(--teal)",opacity:.1},bill);
+    let g=axes(pol,0,20,5,v=>v+"%");line(pol,g.X,g.Y,L.pol,"var(--teal)",2,true);
+    const placed=[],R=8,gap=2*R+1;
+    EV.forEach((e,k)=>{const i=L.months.indexOf(e[0]);if(i<0)return;const v=L.pol[i]??0,x=g.X(i);
+      const cand=[];for(let j=0;j<14;j++){const ya=g.Y(v)-13-j*gap;if(ya>=g.m.t+R)cand.push(ya)}for(let j=0;j<14;j++){const yb=g.Y(v)+13+j*gap;if(yb<=g.m.t+g.ih-R)cand.push(yb)}
+      const y=cand.find(y=>!placed.some(p=>Math.abs(p[0]-x)<gap&&Math.abs(p[1]-y)<gap))??cand[0];placed.push([x,y]);
+      el("circle",{cx:x,cy:y,r:R,fill:"var(--ink)"},pol);txt(pol,x,y+3.5,k+1,{"text-anchor":"middle",fill:"var(--bg)","font-size":"9","font-weight":"700"})});
+    hover(pol,g,i=>`<b>${fm(L.months[i]+"-01")}</b><br>Policy rate: ${f2(L.pol[i])}%`);
+    g=axes(fmv,0,6,2,v=>"$"+v+"T");const top=L.fb.map((b,i)=>b==null?null:b+L.fo[i]),last=L.fb.findLastIndex(v=>v!=null);
+    const area=(lo,hi,col)=>{let d="";for(let i=0;i<=last;i++)d+=(i?"L":"M")+g.X(i).toFixed(1)+","+g.Y(hi(i)).toFixed(1);for(let i=last;i>=0;i--)d+="L"+g.X(i).toFixed(1)+","+g.Y(lo(i)).toFixed(1);el("path",{d:d+"Z",fill:col,opacity:.85,stroke:"var(--bg)","stroke-width":.5},fmv)};
+    area(()=>0,i=>L.fb[i],"var(--s3)");area(i=>L.fb[i],i=>top[i],"var(--s0)");
+    hover(fmv,g,i=>`<b>${fm(L.months[i]+"-01")}</b>`+(L.fb[i]==null?"<br>No data yet":`<br>Bills: $${f2(L.fb[i])}T<br>Notes & bonds: $${f2(L.fo[i])}T`));
+    g=axes(fbs,0,60,20,v=>v+"%");line(fbs,g.X,g.Y,L.fbs,"var(--s3)",2,false);
+    hover(fbs,g,i=>`<b>${fm(L.months[i]+"-01")}</b><br>Bills, share of Fed's Treasuries: ${f1(L.fbs[i])}`);
+    g=axes(bill,0,50,10,v=>v+"%");
+    el("rect",{x:g.m.l,y:g.Y(20),width:g.iw,height:g.Y(15)-g.Y(20),fill:"var(--teal)",opacity:.12},bill);
     txt(bill,g.m.l+g.iw-6,g.Y(15)+13,"15–20% guideline",{"font-size":"11","text-anchor":"end"});
-    line(bill,g.X,g.Y,5,"var(--claret)",2,false);
-    hover(bill,g,r=>`<b>${fm(r[0]+"-01")}</b><br>Bill share: ${r[5]==null?"–":r[5].toFixed(1)+"%"}`);
+    line(bill,g.X,g.Y,L.bs,"var(--claret)",2,false);
+    hover(bill,g,i=>`<b>${fm(L.months[i]+"-01")}</b><br>Bill share of marketable debt: ${f1(L.bs[i])}`);
   }
-  const ro2=new ResizeObserver(()=>fed());[pol,bill].forEach(x=>ro2.observe(x));
+  const ro2=new ResizeObserver(()=>fed());[pol,fmv,fbs,bill].forEach(x=>ro2.observe(x));
   fed();
 }).catch(err=>console.error(err));
 }
@@ -466,12 +503,12 @@ const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","De
 const show=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.min(innerWidth-w-8,e.clientX+12)+"px";tip.style.top=(e.clientY-56)+"px"};
 const hide=()=>{tip.style.opacity=0};
 const lg=(id,items)=>{$(id).innerHTML=items.map(([n,c])=>`<span><i class="sw" style="border-color:var(--${c})"></i>${esc(n)}</span>`).join("")};
-const TEV=[["2008–10","Raises coupon sizes to fund the crisis (2-year from $26B to $44B) and adds a 7-year note (2009)"],["2014","Launches the 2-year floating-rate note (Jan)"],["2014–15","Trims 2-year and 3-year auction sizes as deficits shrink"],["2018–19","Raises coupon sizes again (2-year back to $40B)"],["2020","Funds the pandemic with $2.6T of net bills; relaunches the 20-year bond (May)"],["2021–22","Cuts coupon sizes as deficits narrow (10-year from $41B to $35B)"],["2023","Debt-ceiling deal (June) is followed by a bill flood: $2.0T of net bills, almost no net notes"],["Aug 2023–Apr 2024","Raises coupon sizes: 2-year $42B to $69B, 10-year $35B to $42B, 30-year $21B to $25B"],["2024–26","Holds coupon sizes steady; starts regular buybacks (2024); funds growth with bills"],["2026","Bills reach 23.4% of marketable debt, the highest since early 2021"]];
+const TEV=[["1971","Congress lets Treasury sell up to $10B of bonds above the 4¼% coupon cap, which had blocked new long bonds once rates rose above it"],["1972–75","Moves to regular, predictable auctions, starting with quarterly 2-year notes"],["1986","Last 20-year bond until 2020 (Jan)"],["1990–93","Drops the 4-year (1990) and 7-year (1993) notes"],["1997","Launches inflation-protected TIPS (Jan)"],["1998–2001","Budget surpluses: drops the 3-year (1998), starts buybacks (2000), suspends the 30-year (Oct 2001)"],["2003–06","Deficits return: the 3-year comes back (2003), then the 30-year (Feb 2006)"],["2008–10","Raises coupon sizes to fund the crisis (2-year from $26B to $44B) and brings back the 7-year (2009)"],["2014","Launches the 2-year floating-rate note (Jan)"],["2014–15","Trims 2-year and 3-year auction sizes as deficits shrink"],["2018–19","Raises coupon sizes again (2-year back to $40B)"],["2020","Funds the pandemic with $2.6T of net bills; relaunches the 20-year bond (May)"],["2021–22","Cuts coupon sizes as deficits narrow (10-year from $41B to $35B)"],["2023","Debt-ceiling deal (June) is followed by a bill flood: $2.0T of net bills, almost no net notes"],["Aug 2023–Apr 2024","Raises coupon sizes: 2-year $42B to $69B, 10-year $35B to $42B, 30-year $21B to $25B"],["2024–26","Holds coupon sizes steady; starts regular buybacks (2024); funds growth with bills"],["2026","Bills reach 23.4% of marketable debt, the highest since early 2021"]];
 function axesX(svg,months,m,lo,hi,step,fmt,stYr){
   const W=svg.clientWidth,H=svg.clientHeight,iw=W-m.l-m.r,ih=H-m.t-m.b,n=months.length;
   const X=i=>m.l+i/(n-1)*iw,Y=v=>m.t+(hi-v)/(hi-lo)*ih;svg.textContent="";
   for(let v=lo;v<=hi+1e-9;v+=step){el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:Math.abs(v)<1e-9?"var(--mute)":"var(--grid)"},svg);txt(svg,m.l-6,Y(v)+4,fmt(v),{"text-anchor":"end"})}
-  const st=W<520?4:2;months.forEach((t,i)=>{if(t.endsWith("-01")&&(+t.slice(0,4)-stYr)%st===0)txt(svg,X(i),H-6,t.slice(0,4),{"text-anchor":"start"})});
+  const st=n>300?(W<520?10:5):(W<520?4:2);months.forEach((t,i)=>{if(t.endsWith("-01")&&(+t.slice(0,4)-stYr)%st===0)txt(svg,X(i),H-6,t.slice(0,4),{"text-anchor":"start"})});
   return {X,Y,iw,ih,n,W,H};
 }
 function hover(svg,m,g,fmtI){
@@ -484,12 +521,11 @@ fetch("analysis.json").then(r=>r.json()).then(A=>{
   $("tev").innerHTML=TEV.map((e,i)=>`<li><i>T${i+1}</i><span>${esc(e[0])}: ${esc(e[1])}</span></li>`).join("");
   const SC={"2Y":"s0","5Y":"s2","10Y":"s1","20Y":"s3","30Y":"s6"};
   lg("szlg",A.sizes.tenors.map(t=>[t.replace("Y","-year"),SC[t]]));
-  const NC=["s3","s0","s6","s2","s4"];lg("ntlg",A.net.types.map((t,i)=>[t,NC[i]]));
-  const FC=["s3","s0","s2","s6"];lg("fmlg",A.fedmat.b.map((t,i)=>[t,FC[i]]));
-  const sz=$("sz"),nt=$("nt"),fmv=$("fm");
+  const NC=["s3","s0","s6","s2","s4","s1"];lg("ntlg",A.net.types.map((t,i)=>[t,NC[i]]));
+  const sz=$("sz"),nt=$("nt");
   function drawSz(){
     if(!sz.clientWidth)return;const S=A.sizes,m={l:44,r:12,t:10,b:22};
-    const g=axesX(sz,S.months,m,0,80,20,v=>"$"+v+"B",2007);
+    const g=axesX(sz,S.months,m,0,80,20,v=>"$"+v+"B",1980);
     S.tenors.forEach(t=>{let d="",pen=false,py=0;S.v[t].forEach((v,i)=>{if(v==null){pen=false;return}const x=g.X(i).toFixed(1),y=g.Y(v).toFixed(1);d+=pen?`L${x},${py}L${x},${y}`:`M${x},${y}`;py=y;pen=true});el("path",{d,fill:"none",stroke:`var(--${SC[t]})`,"stroke-width":2},sz)});
     hover(sz,m,g,i=>`<b>${fm(S.months[i])}</b>`+S.tenors.map(t=>S.v[t][i]==null?"":`<br>${t}: $${S.v[t][i]}B`).join(""));
   }
@@ -501,23 +537,15 @@ fetch("analysis.json").then(r=>r.json()).then(A=>{
     N.years.forEach((yr,i)=>{
       const x=m.l+i*bw+2,w=Math.max(2,bw-4);let up=0,dn=0;
       N.v[i].forEach((v,k)=>{if(!v)return;const a=v>0?up:dn,b=a+v;el("rect",{x,y:Y(Math.max(a,b)),width:w,height:Math.max(.5,Math.abs(Y(a)-Y(b))-1),fill:`var(--${NC[k]})`,rx:1},nt);if(v>0)up=b;else dn=b});
-      const lab=yr.startsWith("2026")?"2026*":yr;if(W>=560||i%2===0||yr.startsWith("2026"))txt(nt,x+w/2,H-18,W<560?"'"+lab.slice(2):lab,{"text-anchor":"middle","font-size":"11"});
+      const y4=+yr.slice(0,4);if(y4%(W<560?20:10)===0)txt(nt,x+w/2,H-18,String(y4),{"text-anchor":"middle","font-size":"11"});
       const hit=el("rect",{x:m.l+i*bw,y:m.t,width:bw,height:ih,fill:"transparent"},nt);
-      hit.addEventListener("pointermove",e=>show(e,`<b>${esc(yr)}</b>`+N.types.map((t,k)=>`<br>${t}: ${N.v[i][k]>=0?"+":"−"}$${Math.abs(N.v[i][k]).toFixed(2)}T`).join("")));
+      hit.addEventListener("pointermove",e=>show(e,`<b>${esc(yr)}</b>`+N.types.map((t,k)=>N.v[i][k]?`<br>${t}: ${N.v[i][k]>=0?"+":"−"}$${Math.abs(N.v[i][k]).toFixed(2)}T`:"").join("")));
       hit.addEventListener("pointerleave",hide);
     });
-    txt(nt,W-m.r,H-2,"* through November",{"text-anchor":"end","font-size":"11"});
+    txt(nt,W-m.r,H-2,"2026 through November",{"text-anchor":"end","font-size":"11"});
   }
-  function drawFm(){
-    if(!fmv.clientWidth)return;const F=A.fedmat,m={l:44,r:12,t:10,b:22};
-    const g=axesX(fmv,F.months,m,0,6,2,v=>"$"+v+"T",2007),base=F.v.map(()=>0);
-    F.b.forEach((b,k)=>{const top=F.v.map((r,i)=>base[i]+r[k]);
-      const d=top.map((v,i)=>(i?"L":"M")+g.X(i).toFixed(1)+","+g.Y(v).toFixed(1)).join("")+base.map((v,i)=>"L"+g.X(g.n-1-i).toFixed(1)+","+g.Y(base[g.n-1-i]).toFixed(1)).join("")+"Z";
-      el("path",{d,fill:`var(--${FC[k]})`,opacity:.85,stroke:"var(--bg)","stroke-width":1},fmv);top.forEach((v,i)=>{base[i]=v})});
-    hover(fmv,m,g,i=>`<b>${fm(F.months[i])}</b>`+F.b.map((b,k)=>`<br>${esc(b)}: $${F.v[i][k].toFixed(2)}T`).join(""));
-  }
-  const ro4=new ResizeObserver(()=>{drawSz();drawNt();drawFm()});[sz,nt,fmv].forEach(x=>ro4.observe(x));
-  drawSz();drawNt();drawFm();
+  const ro4=new ResizeObserver(()=>{drawSz();drawNt()});[sz,nt].forEach(x=>ro4.observe(x));
+  drawSz();drawNt();
 }).catch(err=>console.error(err));
 }
 
