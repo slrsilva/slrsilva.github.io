@@ -68,17 +68,12 @@ body.quarto-dark .yc{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--grid:#26282b;
 
 .yc .chips{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;margin:6px 0}
 .yc .chips label{color:var(--ink);cursor:pointer;min-height:32px}
-.yc #lead{height:clamp(240px,34vh,320px)}
-.yc .heat td.b{position:relative;min-width:84px}
-.yc .heat td.b span{position:absolute;left:6px;top:50%;height:60%;transform:translateY(-50%);background:var(--teal);opacity:.22;border-radius:3px}
-.yc .heat td.b b{position:relative;font-weight:600}
 .yc .top{color:var(--teal);font-weight:700}
 .yc #pol{height:200px}.yc #bs{height:200px}.yc #bill{height:150px}
 .yc .ev{list-style:none;padding:0;margin:8px 0 0;font-size:.9rem;columns:2 320px;column-gap:28px}
 .yc .ev li{break-inside:avoid;padding:3px 0;display:flex;gap:8px}
 .yc .ev i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.72rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
 .yc .ev small{color:var(--mute)}
-.yc #cmpc{height:clamp(220px,32vh,300px)}
 .yc #sz{height:220px}.yc #nt{height:240px}.yc #fm{height:220px}
 .yc ol.ev{padding:0}
 .yc .ev li i{min-width:22px;width:auto;padding:0 5px;border-radius:11px}
@@ -119,52 +114,18 @@ body.quarto-dark .yc{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--grid:#26282b;
 </div>
 <div id="tip"></div>
 </section>
-<section id="which-spread-leads" class="level2">
-<h2 class="anchored" data-anchor-id="which-spread-leads">Which spread leads?</h2>
-<p>I asked the data which spread gives the earliest, most reliable warning of a US recession.</p>
-<p><strong>Setup.</strong> Monthly averages of the seven spreads, 1990–2026, standardised. The target is whether the economy is in an NBER recession 6, 12, 18 or 24 months later. I fit an <strong>L1 (lasso) logistic regression</strong>, which drops spreads that add nothing, and an <strong>L2 (ridge)</strong> version, which shares credit among correlated spreads. To test stability, I refit the lasso on 200 block-bootstrap resamples and count how often each spread survives. The 20-year stands in for the 30-year while it was suspended (2002–06).</p>
+<section id="which-spread-warns-first" class="level2">
+<h2 class="anchored" data-anchor-id="which-spread-warns-first">Which spread warns first?</h2>
+<p>Before each of the last three recessions, part of the curve inverted, meaning a shorter-term yield rose above a longer-term one. But the spreads didn’t all flip at the same time.</p>
 <div class="yc">
-<p class="panel-t">How often the lasso keeps each spread (share of 200 resamples)</p>
-<div class="scroll"><table class="heat" id="heat"></table></div>
-<p class="panel-t">How well each spread alone sorts recession from non-recession months, by lead time</p>
-<div class="chips" id="leadchips"></div>
-<svg id="lead" aria-label="Recession-signal accuracy by months ahead for each spread"></svg>
-<p class="note">Accuracy is AUC: 0.5 is a coin flip, 1.0 is perfect. Hover to read values.</p>
-<p class="panel-t">Months before each recession that the spread first inverted (monthly average)</p>
+<p class="panel-t">Months before each recession that the spread first inverted</p>
 <div class="scroll"><table id="invt"></table></div>
 </div>
-<p><strong>What it finds:</strong></p>
 <ul>
-<li><strong>10s30s is the lasso’s first pick</strong> at 12, 18 and 24 months ahead and survives 84–99% of resamples. It inverted 14 and 22 months before 2001 and 2008, and is steepest just after recessions.</li>
-<li><strong>3M–2Y is the strongest partner</strong> (survives 83–93% at 6–18 months). It’s the market’s read on the Fed: when it turns negative, cuts are being priced.</li>
-<li><strong>2s5s inverts earliest</strong>: 30, 24 and 13 months before the 2001, 2008 and 2020 recessions. 2s10s did not invert on a monthly basis before 2020.</li>
-<li><strong>3M–10Y has the shortest lead</strong> (8–16 months) but inverted before all three, which is why the Fed watches it.</li>
-</ul>
-<p><strong>Caveats.</strong> The sample has only three recessions, and one was a pandemic. The 2022–24 inversion, the deepest since the 1980s, has had no recession so far. The spreads overlap (2s30s = 2s10s + 10s30s), so the lasso picks one of a correlated group; read this as a ranking, not a forecast. The next section tests that.</p>
-</section>
-<section id="does-it-forecast-testing-out-of-sample" class="level2">
-<h2 class="anchored" data-anchor-id="does-it-forecast-testing-out-of-sample">Does it forecast? Testing out of sample</h2>
-<p>The results above are in-sample: the models saw every recession they were scored on. To test real forecasting skill, I extended the data back to 1977 with FRED. That covers six recessions, with the back-to-back 1980 and 1981–82 recessions treated as one episode. I then ran two tests:</p>
-<ul>
-<li><strong>Expanding window:</strong> each month from 1990, fit only on what was known then, including the roughly 12-month lag before the NBER dates a recession. The models are refit once a year.</li>
-<li><strong>Leave one recession out:</strong> hold out each recession episode in turn and train on the rest.</li>
-</ul>
-<p>Each test gives two scores. <strong>AUC</strong> measures how well a model ranks recession months above calm ones (0.5 is a coin flip). <strong>Brier skill</strong> measures whether its probabilities beat simply using the historical recession rate; above 0 means they do.</p>
-<div class="yc">
-<div class="ctrl"><label>Forecast horizon <select id="cmph"><option value="12" selected="">12 months</option><option value="18">18 months</option></select></label></div>
-<div class="scroll"><table id="cmpt"></table></div>
-<p class="panel-t">Out-of-sample recession probability, 12 months ahead, plotted at the month forecast</p>
-<div class="legend" id="cmplg"></div>
-<svg id="cmpc" aria-label="Out-of-sample recession probabilities with recessions shaded"></svg>
-<p class="note">Shaded = NBER recession. The near-term forward spread is approximated from 1- and 2-year yields.</p>
-</div>
-<p><strong>What the tests show:</strong></p>
-<ul>
-<li><strong>The simple 3M–10Y probit is as good as anything.</strong> Its AUC is 0.74–0.80 out of sample at 12–18 months, which is why it’s the Fed’s benchmark.</li>
-<li><strong>The lasso on seven spreads matches it only at 18 months</strong> (0.75 expanding, 0.81 leave-one-out) and trails at 12 months (0.65). Most of the in-sample edge of 10s30s doesn’t survive.</li>
-<li><strong>Extra inputs didn’t help.</strong> Adding credit spreads and the real fed funds rate added nothing, and gradient boosting did worst: there are too few recessions to learn nonlinear patterns.</li>
-<li><strong>No model reliably beats the base rate on probabilities.</strong> Brier skill is near or below 0 for all of them. The 2022–25 false alarm (the benchmark peaked at 67%) and the Covid recession, which no yield curve could see, account for most of the misses.</li>
-<li><strong>Today the three main models put the chance of recession 12 months out at 7–12%.</strong></li>
+<li><strong>2s5s warned early every time:</strong> 30, 24 and 13 months before the 2001, 2008 and 2020 recessions. Only 2s10s ever turned sooner (33 months before 2001), and it missed 2020.<sup>1</sup></li>
+<li><strong>3M–10Y turned last but never missed:</strong> 8 to 16 months ahead, before all three. That track record is why the Fed watches it most closely.<sup>2</sup></li>
+<li><strong>2s10s, the most quoted spread, didn’t invert before 2020</strong> on a monthly basis.</li>
+<li><strong>An inversion isn’t a countdown clock.</strong> The 2022–24 inversion, the deepest in decades, hasn’t been followed by a recession, and the 2020 recession was caused by a pandemic. With so few recessions to learn from, read this as which spreads warn earliest, not as a forecast.<sup>3</sup></li>
 </ul>
 </section>
 <section id="what-the-fed-and-treasury-did" class="level2">
@@ -234,7 +195,6 @@ body.quarto-dark .yc{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--grid:#26282b;
 <li><strong>2s5s is at −0.01</strong>, just inverted. 2s10s is at +0.17.</li>
 <li><strong>3M–10Y has barely moved</strong> (+0.45), so the bill end isn’t driving this.</li>
 <li><strong>The Fed is hiking again</strong> (Sep and Dec 2026, now 4.00–4.25%), which explains the front end.</li>
-<li><strong>The models put the chance of recession 12 months out at 7–12%</strong>, close to the historical base rate. 10s30s is still positive (+0.37), so its main signal isn’t flashing.</li>
 </ul>
 <p>What I’m watching next: 2s10s going below zero, then 3M–10Y. In 2022, 2s10s inverted about four months before 3M–10Y did. After an inversion, a sharp re-steepening led by falling short rates has historically come close to recessions. Scroll to 2007 and 2019–20 to see it.</p>
 <div class="aside-note">
@@ -399,27 +359,9 @@ const hide=()=>{tip.style.opacity=0};
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],fm=s=>MON[+s.slice(5,7)-1]+" "+s.slice(0,4);
 const EV=[["2007-09","Cuts begin from 5.25%","steepens"],["2008-12","Rate to 0–0.25%","steepens"],["2009-03","QE1 adds $300B of Treasuries","lowers long yields"],["2010-11","QE2: $600B of notes and bonds","lowers long yields"],["2011-09","Operation Twist: sell short, buy long","flattens"],["2013-05","Taper talk (taper tantrum)","steepens"],["2015-12","First hike since 2006","flattens"],["2017-10","QT1 begins",""],["2018-12","Last hike, 2.25–2.50%","curve near flat"],["2019-07","Three cuts; bill buying after repo stress (Oct)","re-steepens"],["2020-03","Rate to 0; unlimited QE","steepens"],["2022-03","Hikes begin; QT2 from June","flattens, then inverts"],["2023-07","Last hike, 5.25–5.50%","deepest inversion"],["2024-09","Cuts begin; QT slows","re-steepens"],["2025-12","QT ends; Fed buys bills",""],["2026-09","Hikes resume (Sep, Dec)","bear flattening"]];
 fetch("analysis.json").then(r=>r.json()).then(A=>{
-  const C=A.cols,H=["6","12","18","24"];
-  $("heat").innerHTML=`<thead><tr><th>Spread</th>${H.map(h=>`<th>${h} months ahead</th>`).join("")}</tr></thead><tbody>`+C.map(c=>`<tr><td>${esc(c)}</td>${H.map(h=>{const v=A.sel[h][c],top=A.entry[h][0]===c;return `<td class="b"><span style="width:calc(${v*100}% - 12px)"></span><b class="${top?"top":""}">${Math.round(v*100)}%</b></td>`}).join("")}</tr>`).join("")+"</tbody>";
+  const C=A.cols;
   const R=Object.keys(A.inv);
   $("invt").innerHTML=`<thead><tr><th>Spread</th>${R.map(r=>`<th>${fm(r)} recession</th>`).join("")}</tr></thead><tbody>`+C.map(c=>`<tr><td>${esc(c)}</td>${R.map(r=>{const v=A.inv[r][c];return `<td>${v==null?"didn't invert":v+" mo"}</td>`}).join("")}</tr>`).join("")+"</tbody>";
-  const on=new Set(C.map((_,i)=>i));
-  $("leadchips").innerHTML=C.map((c,i)=>`<label><input type="checkbox" checked data-i="${i}"><i class="sw" style="border-color:var(--s${i})"></i>${esc(c)}</label>`).join("");
-  $("leadchips").addEventListener("change",e=>{const i=+e.target.dataset.i;if(e.target.checked)on.add(i);else on.delete(i);lead()});
-  const lsvg=$("lead");
-  function lead(){
-    const W=lsvg.clientWidth,Ht=lsvg.clientHeight;if(!W)return;lsvg.textContent="";
-    const m={l:40,r:12,t:8,b:30},iw=W-m.l-m.r,ih=Ht-m.t-m.b,X=k=>m.l+k/36*iw,Y=v=>m.t+(1-v)/(1-.4)*ih;
-    for(let j=0;j<=6;j++){const v=.4+j/10,half=j===1;el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:half?"var(--mute)":"var(--grid)","stroke-dasharray":half?"4 3":"none"},lsvg);txt(lsvg,m.l-6,Y(v)+4,v.toFixed(1),{"text-anchor":"end"})}
-    for(let k=0;k<=36;k+=6)txt(lsvg,X(k),Ht-12,k,{"text-anchor":"middle"});
-    txt(lsvg,W-m.r,Ht-1,"months ahead",{"text-anchor":"end"});
-    on.forEach(i=>el("path",{d:A.auc[C[i]].map((v,k)=>(k?"L":"M")+X(k).toFixed(1)+","+Y(v).toFixed(1)).join(""),fill:"none",stroke:`var(--s${i})`,"stroke-width":2},lsvg));
-    const cur=el("line",{y1:m.t,y2:m.t+ih,stroke:"var(--ink)",opacity:0},lsvg);
-    const hit=el("rect",{x:m.l,y:m.t,width:iw,height:ih,fill:"transparent"},lsvg);
-    hit.addEventListener("pointermove",e=>{const b=lsvg.getBoundingClientRect(),k=Math.max(0,Math.min(36,Math.round((e.clientX-b.left-m.l)/iw*36)));cur.setAttribute("x1",X(k));cur.setAttribute("x2",X(k));cur.setAttribute("opacity",.5);
-      show(e,`<b>${k} months ahead</b>`+[...on].sort((a,b)=>A.auc[C[b]][k]-A.auc[C[a]][k]).map(i=>`<br>${esc(C[i])}: ${A.auc[C[i]][k].toFixed(2)}`).join(""))});
-    hit.addEventListener("pointerleave",()=>{hide();cur.setAttribute("opacity",0)});
-  }
   const F=A.fed,n=F.length;
   $("evl").innerHTML=EV.map((e,i)=>`<li><i>${i+1}</i><span>${fm(e[0]+"-01")}: ${esc(e[1])}${e[2]?` <small>· ${esc(e[2])}</small>`:""}</span></li>`).join("");
   $("bslg").innerHTML=[["Bills","s3"],["Notes & bonds","s0"],["MBS","s2"]].map(([a,c])=>`<span><i class="sw" style="border-color:var(--${c})"></i>${a}</span>`).join("");
@@ -458,52 +400,8 @@ fetch("analysis.json").then(r=>r.json()).then(A=>{
     line(bill,g.X,g.Y,5,"var(--claret)",2,false);
     hover(bill,g,r=>`<b>${fm(r[0]+"-01")}</b><br>Bill share: ${r[5]==null?"–":r[5].toFixed(1)+"%"}`);
   }
-  const ro2=new ResizeObserver(()=>{lead();fed()});[lsvg,pol,bs,bill].forEach(x=>ro2.observe(x));
-  lead();fed();
-}).catch(err=>console.error(err));
-}
-
-</script>
-<script>
-{
-const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg",tip=$("tip");
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
-const txt=(p,x,y,s,a={})=>{const t=el("text",Object.assign({x,y,fill:"var(--mute)"},a),p);t.textContent=s;return t};
-const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const addM=(ym,k)=>{let y=+ym.slice(0,4),m=+ym.slice(5,7)-1+k;y+=Math.floor(m/12);m=((m%12)+12)%12;return y+"-"+String(m+1).padStart(2,"0")};
-const fm=ym=>MON[+ym.slice(5,7)-1]+" "+ym.slice(0,4);
-fetch("analysis.json").then(r=>r.json()).then(A=>{
-  const short={"Probit: 3M–10Y (NY Fed benchmark)":"3M–10Y probit (benchmark)","Lasso logit: 7 spreads":"Lasso, 7 spreads","Elastic net: level, slope, curvature + credit + real FF":"Elastic net, curve factors + credit"};
-  const pct=v=>Math.round(v*100)+"%";
-  function table(){
-    const h=$("cmph").value,M=A.cmp[h],names=Object.keys(M);
-    const r2=v=>Math.round(v*100),bestA=Math.max(...names.map(n=>r2(M[n].expanding.auc))),bestL=Math.max(...names.map(n=>r2(M[n].loro.auc)));
-    $("cmpt").innerHTML=`<thead><tr><th>Model</th><th>AUC, expanding</th><th>AUC, leave-one-out</th><th>Brier skill</th><th>Peak 2023–25</th><th>Now</th></tr></thead><tbody>`+
-      names.map(n=>{const e=M[n].expanding,l=M[n].loro;return `<tr><td>${esc(n)}</td><td class="${r2(e.auc)===bestA?"top":""}">${e.auc.toFixed(2)}</td><td class="${r2(l.auc)===bestL?"top":""}">${l.auc.toFixed(2)}</td><td>${(e.bss>0?"+":"")+e.bss.toFixed(2)}</td><td>${pct(e.peak_2023_25)}</td><td>${pct(e.now)}</td></tr>`}).join("")+"</tbody>";
-  }
-  $("cmph").addEventListener("change",table);table();
-  const S=A.cmp_series,names=Object.keys(S.models),cols=["s0","s6","s2"];
-  const T=S.origins.map(o=>addM(o,S.h)),n=T.length;
-  const rec=new Map(A.rec);
-  $("cmplg").innerHTML=names.map((nm,i)=>`<span><i class="sw" style="border-color:var(--${cols[i]})"></i>${esc(short[nm]||nm)}</span>`).join("");
-  const svg=$("cmpc");
-  function draw(){
-    const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;svg.textContent="";
-    const m={l:44,r:12,t:10,b:22},iw=W-m.l-m.r,ih=H-m.t-m.b,X=i=>m.l+i/(n-1)*iw,Y=v=>m.t+(1-v)*ih;
-    T.forEach((t,i)=>{if(rec.get(t)===1)el("rect",{x:X(i)-iw/(n-1)/2,y:m.t,width:iw/(n-1)+.5,height:ih,fill:"var(--claret)",opacity:.18},svg)});
-    for(let v=0;v<=1.001;v+=.25){el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:v?"var(--grid)":"var(--mute)"},svg);txt(svg,m.l-6,Y(v)+4,Math.round(v*100)+"%",{"text-anchor":"end"})}
-    const st=W<520?8:4;T.forEach((t,i)=>{if(t.endsWith("-01")&&(+t.slice(0,4)-1991)%st===0)txt(svg,X(i),H-6,t.slice(0,4),{"text-anchor":"start"})});
-    names.forEach((nm,k)=>el("path",{d:S.models[nm].map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join(""),fill:"none",stroke:`var(--${cols[k]})`,"stroke-width":1.8},svg));
-    const cur=el("line",{y1:m.t,y2:m.t+ih,stroke:"var(--ink)",opacity:0},svg);
-    const hit=el("rect",{x:m.l,y:m.t,width:iw,height:ih,fill:"transparent"},svg);
-    hit.addEventListener("pointermove",e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((e.clientX-b.left-m.l)/iw*(n-1))));
-      cur.setAttribute("x1",X(i));cur.setAttribute("x2",X(i));cur.setAttribute("opacity",.45);
-      tip.innerHTML=`<b>${fm(T[i])}</b>${rec.get(T[i])===1?" (recession)":""}<br><small>forecast made ${fm(S.origins[i])}</small>`+names.map(nm=>`<br>${esc(short[nm]||nm)}: ${pct(S.models[nm][i])}`).join("");
-      tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.min(innerWidth-w-8,e.clientX+12)+"px";tip.style.top=(e.clientY-60)+"px"});
-    hit.addEventListener("pointerleave",()=>{tip.style.opacity=0;cur.setAttribute("opacity",0)});
-  }
-  const ro3=new ResizeObserver(draw);ro3.observe(svg);draw();
+  const ro2=new ResizeObserver(()=>fed());[pol,bs,bill].forEach(x=>ro2.observe(x));
+  fed();
 }).catch(err=>console.error(err));
 }
 
@@ -578,7 +476,15 @@ fetch("analysis.json").then(r=>r.json()).then(A=>{
 
 </section>
 
- ]]></description>
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>A spread counts as inverted in a month when its monthly average is below zero, using the Treasury’s daily par yields since 1990. The table counts back from the start of each recession, as dated by the National Bureau of Economic Research (NBER), to the first inverted month in the three years before it.↩︎</p></li>
+<li id="fn2"><p>The New York Fed’s recession indicator is a <em>probit model</em>, a regression that turns one spread (3M–10Y) into a recession probability. I tested it on data back to 1977 <em>out of sample</em>: each month it was fitted only on data available at the time, and separately with each recession left out of the fit in turn. It matched or beat more complex models in most tests, with an <em>AUC</em> (how often it ranks a recession month above a calm one) of 0.74–0.80 at 12–18 months ahead.↩︎</p></li>
+<li id="fn3"><p>I also tried more complex models: <em>lasso</em> and <em>ridge</em> logistic regressions on all seven spreads (methods that pick or blend the most useful inputs while guarding against overfitting), an <em>elastic net</em> that added credit spreads and the inflation-adjusted fed funds rate, and <em>gradient boosting</em>, a machine-learning method. When fitted on all the history, the lasso favoured 10s30s, but that edge mostly disappeared out of sample. None of them clearly beat the simple 3M–10Y model, and none produced probabilities more accurate than the historical recession rate (a <em>Brier skill score</em> near or below zero).↩︎</p></li>
+</ol>
+</section></div> ]]></description>
   <category>markets</category>
   <category>rates</category>
   <category>macro</category>
