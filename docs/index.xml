@@ -28,6 +28,7 @@
 <p>Sixty-four years of daily data say three things. First, 3M–10Y inverted before all eight recessions since 1962, 5 to 16 months ahead, with only two false alarms (1966 and 2022–24). Second, hikes flatten the curve: eight of the ten hiking runs since 1972 ended with 3M–10Y near zero or inverted, and the two that didn’t were soft landings. Third, debt management matters at the margin: Treasury has frozen note and bond auction sizes since April 2024 and funds new borrowing with bills, now 23.4% of the debt, while the Fed is buying bills again. Both keep the long end anchored.</p>
 <p>What to watch: 2s10s and then 3M–10Y crossing zero, the Fed’s January and March meetings, Treasury’s February refunding, and whether Chair Warsh shrinks the Fed’s balance sheet. The tools below let you scroll every daily curve since 1962 and download the data.</p>
 <style>
+#TOC{background:#f0eee9;padding:14px 14px 8px;border-radius:8px}#TOC ul li{margin-bottom:9px}#TOC ul li a{line-height:1.35}#toc-title{margin-bottom:12px}body.quarto-dark #TOC{background:#2b2d31}
 .yc{--ink:#2a2a2a;--mute:#6b665d;--rule:#e5e0d5;--grid:#eeeae1;--bg:#fdfcf9;--card:#f6f3ec;
 --teal:#3d5a8c;--claret:#b5513f;--ghost:#9b958a;
 --s0:#257de0;--s1:#f47230;--s2:#00b894;--s3:#f2a600;--s4:#ee7fac;--s5:#008a17;--s6:#6a4ce2;color:var(--ink)}

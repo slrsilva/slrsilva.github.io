@@ -3,7 +3,10 @@ title: "Watching the Spreads: What the Yield Curve Is Telling Us"
 description: "An interactive look at every daily Treasury yield curve since 1962, and the spreads worth monitoring as the curve flattens."
 date: 2026-12-16
 categories: [markets, rates, macro, interactive]
-toc: false
+toc: true
+toc-location: left
+toc-title: "In this article"
+toc-depth: 2
 resources:
   - curves.json
   - analysis.json
@@ -19,6 +22,7 @@ What to watch: 2s10s and then 3M–10Y crossing zero, the Fed's January and Marc
 
 ```{=html}
 <style>
+#TOC{background:#f0eee9;padding:14px 14px 8px;border-radius:8px}#TOC ul li{margin-bottom:9px}#TOC ul li a{line-height:1.35}#toc-title{margin-bottom:12px}body.quarto-dark #TOC{background:#2b2d31}
 .yc{--ink:#2a2a2a;--mute:#6b665d;--rule:#e5e0d5;--grid:#eeeae1;--bg:#fdfcf9;--card:#f6f3ec;
 --teal:#3d5a8c;--claret:#b5513f;--ghost:#9b958a;
 --s0:#257de0;--s1:#f47230;--s2:#00b894;--s3:#f2a600;--s4:#ee7fac;--s5:#008a17;--s6:#6a4ce2;color:var(--ink)}
