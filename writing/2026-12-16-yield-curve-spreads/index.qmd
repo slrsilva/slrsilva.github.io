@@ -7,6 +7,9 @@ toc: false
 resources:
   - curves.json
   - analysis.json
+  - treasury-yields-daily-1962-2026.csv
+  - treasury-spreads-daily-1962-2026.csv
+  - treasury-spreads-monthly-1962-2026.csv
 ---
 The Treasury yield curve is flattening. Over the past year the 2-year yield rose 1.15 points to 4.67%, while the 10-year rose only 0.70 to 4.84%, so the gap between them shrank from +0.62 to +0.17 points. I built a tool to scroll through every daily curve since 1962 and track the spreads that matter.
 
@@ -44,6 +47,7 @@ body.quarto-dark .yc{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--grid:#26282b;
 .yc .note{font-size:.8rem;color:var(--mute);margin:4px 0 0}
 #tip{position:fixed;pointer-events:none;background:var(--ink,#2a2a2a);color:var(--bg,#fff);font-size:13px;padding:6px 9px;border-radius:4px;opacity:0;font-variant-numeric:tabular-nums;z-index:2000}
 .yc details{margin-top:12px}.yc summary{cursor:pointer;font-weight:600;font-size:.9rem}
+.yc td.miss{color:var(--claret)}.yc td.na{color:var(--mute)}.yc th small,.yc td small{color:var(--mute);font-weight:400}
 .yc table{border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums;margin:6px 0}
 .yc th,.yc td{text-align:right;padding:4px 10px;border-bottom:1px solid var(--rule)}.yc th:first-child,.yc td:first-child{text-align:left}
 .yc #mon{width:100%}.yc #mon td,.yc #mon th{white-space:nowrap}.yc #mon td:last-child,.yc #mon th:last-child{text-align:left;color:var(--mute)}
@@ -62,6 +66,7 @@ body.quarto-dark .yc{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--grid:#26282b;
 .yc #sz{height:220px}.yc #nt{height:240px}.yc #fm{height:220px}
 .yc ol.ev{padding:0}
 .yc .ev li i{min-width:22px;width:auto;padding:0 5px;border-radius:11px}
+.yc.dlbox p{margin:6px 0}.yc a.dl{text-decoration:none!important;display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border:1px solid var(--grid);border-radius:6px;text-decoration:none;font-size:.88rem}.yc a.dl:hover{border-color:var(--teal)}
 .yc .panel-t{font-size:.85rem;font-weight:600;margin:14px 0 0}
 </style>
 ```
@@ -95,6 +100,16 @@ Drag the slider, press play, or jump to a key moment. The dashed line is the com
 </div>
 ```
 
+```{=html}
+<div class="yc dlbox">
+<p class="panel-t">Download the data (CSV)</p>
+<p><a class="dl" href="treasury-yields-daily-1962-2026.csv" download>⤓ Daily yields, all maturities, 1962–2026</a>
+<a class="dl" href="treasury-spreads-daily-1962-2026.csv" download>⤓ Daily spreads, 1962–2026</a>
+<a class="dl" href="treasury-spreads-monthly-1962-2026.csv" download>⤓ Monthly spreads + recession flag (used in the analysis below)</a></p>
+<p class="note">Yields in percent, spreads in percentage points; blank = maturity not published that day. Free to reuse with a link back.</p>
+</div>
+```
+
 ## Spreads to watch
 
 ```{=html}
@@ -110,24 +125,25 @@ Drag the slider, press play, or jump to a key moment. The dashed line is the com
 
 ## Which spread warns first?
 
-Before each of the last three recessions, part of the curve inverted: a shorter-term yield rose above a longer-term one. The spreads didn't all flip at once.
+Before every one of the eight recessions since 1962, part of the curve inverted: a shorter-term yield rose above a longer-term one. The spreads didn't all flip at once, and some flipped with no recession after.
 
 ```{=html}
 <div class="yc">
-<p class="panel-t">Months before each recession that the spread first inverted</p>
+<p class="panel-t">Months before each recession that the spread first inverted, and inversions with no recession after</p>
 <div class="scroll"><table id="invt"></table></div>
 </div>
 ```
 
-- **2s5s warned early every time:** 30, 24 and 13 months ahead. Only 2s10s ever turned sooner (before 2001), and it didn't invert at all before 2020.[^inv]
-- **3M–10Y turned last but never missed:** 8 to 16 months ahead. It's the spread the New York Fed's recession model uses.[^probit]
-- **An inversion isn't a countdown clock.** The 2022–24 inversion was the deepest in decades and no recession has followed, and 2020's recession came from a pandemic. Read this as which spreads warn earliest, not as a forecast.[^models]
+- **3M–10Y never missed:** it inverted 5 to 16 months before all eight recessions. It's the spread the New York Fed's recession model uses.[^probit]
+- **2s5s and 2s10s usually turn earlier,** up to 33 months ahead, but only since 1976, when the 2-year starts. 2s5s caught all six recessions since then; 2s10s missed 2020.
+- **False alarms are rare but real.** 3M–10Y inverted in 1966 with no recession after, and 2022–24's inversion, the deepest since the early 1980s, has had none so far. A recession has always followed a 3M–10Y inversion except those two.[^inv]
+- **It isn't a countdown clock.** Lead times ran from 5 months to almost 3 years, and 2020's recession came from a pandemic. Read inversions as a warning, not a timer.[^models]
 
-[^inv]: Inverted = monthly average below zero (Treasury daily yields since 1990). Lead = months from the first inverted month to the recession's start, as dated by the NBER.
+[^inv]: Inverted = monthly average below zero, from daily yields since 1962 (FRED before 2007, Treasury after). Lead = months from the start of the first fresh inversion (after at least three months above zero) to the recession's start, within three years before it and after the previous recession ended. "Already" = inverted since before the previous recession ended. "–" = the spread didn't exist yet (the 2-year starts in 1976, the 30-year in 1977). The 20-year stands in for the 30-year in 2002–06, when it wasn't issued; 5s30s and 10s30s came within 0.01 of zero in February 2006. False alarm = an inversion with no recession starting within three years. Recession dates from the NBER.
 
-[^probit]: A *probit* model turns the spread into a recession probability. Tested *out of sample* on data since 1977 (fitted only on data available at the time), it ranked recession months above calm ones 74–80% of the time (*AUC*) at 12–18 months ahead, matching or beating more complex models.
+[^probit]: A *probit* model turns the spread into a recession probability. Fitted only on data available at the time (with a year's lag for the NBER's dating) and tested *out of sample* on 1975–2026, 3M–10Y alone ranked recession months above calm ones 82–83% of the time (*AUC*) at 12–18 months ahead, and its probabilities beat the historical recession rate (*Brier skill* +0.09 to +0.11). Six months ahead it did much worse (AUC 67%): the spread is a long-range signal.
 
-[^models]: I also tried *lasso* and *ridge* regressions on all seven spreads, an *elastic net* adding credit spreads and the real fed funds rate, and *gradient boosting*. The lasso favoured 10s30s in-sample, but none clearly beat 3M–10Y out of sample, and none gave probabilities better than the historical recession rate (*Brier skill* near or below zero).
+[^models]: On 1977–2026 data (all seven spreads need the 30-year), I also tried *lasso* and *ridge* regressions on all seven spreads, an *elastic net* adding credit spreads and the real fed funds rate, and *gradient boosting*. The lasso favoured 10s30s in-sample, but none clearly beat 3M–10Y out of sample, and none gave probabilities better than the historical recession rate (*Brier skill* near or below zero).
 
 ## What the Fed and Treasury did
 
@@ -148,9 +164,27 @@ The Fed doesn't issue debt. **Treasury issues** bills (up to 1 year), notes (2�
 </div>
 ```
 
-- **Hikes flatten, cuts steepen.** Both hiking runs before this one (2015–18 and 2022–23) ended with the curve flat or inverted.
+- **Hikes flatten, cuts steepen.** Nine of the ten hiking runs since 1972 flattened 3M–10Y, most to near zero or below; in 1983–84 it barely moved (table below).
 - **The Fed has shaped the curve on purpose before.** Operation Twist (2011–12) sold short Treasuries and bought long ones; by 2012 the Fed held almost nothing maturing within a year.
 - **Today it is getting shorter.** Since QT ended in December 2025 it has been buying bills to keep bank reserves ample: holdings maturing within a year rose from $0.73 trillion to $1.08 trillion in 2026.
+
+| Hiking run | Fed funds (%) | 3M–10Y at start → last hike | Recession after? |
+|---|---|---|---|
+| 1972–74 | 3.8 → 12.9 | +2.25 → +0.01 | Already in one (Nov 1973) |
+| 1977–80 | 4.6 → 17.6 | +2.48 → −2.38 | Already in one (Jan 1980) |
+| 1980–81 | 9.6 → 19.1 | +1.63 → −2.05 | Yes, Jul 1981 |
+| 1983–84 | 8.8 → 11.6 | +1.85 → +1.82 | No: soft landing |
+| 1987–89 | 6.4 → 9.9 | +1.51 → +0.22 | Yes, Jul 1990 |
+| 1994–95 | 3.3 → 5.9 | +2.64 → +1.53 | No: soft landing |
+| 1999–2000 | 4.8 → 6.3 | +1.18 → +0.45 | Yes, Mar 2001 |
+| 2004–06 | 1.0 → 5.0 | +3.45 → +0.19 | Yes, Dec 2007 |
+| 2015–18 | 0.2 → 2.3 | +2.01 → +0.42 | Yes, Feb 2020 (pandemic) |
+| 2022–23 | 0.2 → 5.1 | +1.68 → −1.59 | None so far |
+| 2026– | 3.8 → 3.9 (Nov) | +0.90 → +0.45 (15 Dec) | ? |
+
+: Monthly averages; effective fed funds rate. Runs dated from first to last hike. {.striped}
+
+The two runs that left the curve clearly upward-sloping, 1983–84 and 1994–95, are the two soft landings. The Fed holdings and debt-mix data below are only published from the early 2000s, so the charts start in 2007.
 
 ### Which tenors Treasury issued
 
@@ -190,9 +224,9 @@ These are possible paths, not predictions.
 
 As of 15 Dec 2026 this is a **bear flattener**: all yields rose, short ones most. The Fed hiked in September and December (now 4.00–4.25%), and 3M–2Y turned from −0.14 to +0.28 as markets moved from pricing cuts to pricing hikes: tighter policy, not a growth scare.
 
-The early-warning spread has just turned: **2s5s is at −0.01**. Past inversions came 13–30 months before recessions, but 2022–24 was a false alarm. The more reliable 3M–10Y is still positive at +0.45.
+The early-warning spread has just turned: **2s5s is at −0.01**, lower than on 82% of days since 1976. Past 2s5s inversions came 9–30 months before recessions, but 2022–24 was a false alarm. The more reliable 3M–10Y is still positive at +0.45, though below its level on 72% of days since 1962.
 
-**What I'm watching:** 2s10s (+0.17) and then 3M–10Y going below zero, and any later re-steepening led by falling short rates (see 2007 and 2019–20 in the tool above).
+**What I'm watching:** 2s10s (+0.17) and then 3M–10Y going below zero, and any later re-steepening led by falling short rates (see 1989–90, 2000–01, 2007 and 2019–20 in the tool above).
 
 ::: {.aside-note}
 Data: U.S. Treasury daily par yield curve rates (2007–2026) and FRED daily constant-maturity yields before 2007 (back to 1962; the 2-year starts in 1976, the 30-year in 1977, the 1-month in 2001). Before September 1981 the 3-month is the T-bill rate converted to a bond-equivalent yield. Recessions from NBER via FRED. Other sources: FRED, the Federal Reserve's H.4.1 and Treasury Fiscal Data. Maturities are on a log scale.
@@ -381,7 +415,7 @@ const EV=[["2007-09","Cuts begin from 5.25%","steepens"],["2008-12","Rate to 0�
 fetch("analysis.json").then(r=>r.json()).then(A=>{
   const C=A.cols;
   const R=Object.keys(A.inv);
-  $("invt").innerHTML=`<thead><tr><th>Spread</th>${R.map(r=>`<th>${fm(r)} recession</th>`).join("")}</tr></thead><tbody>`+C.map(c=>`<tr><td>${esc(c)}</td>${R.map(r=>{const v=A.inv[r][c];return `<td>${v==null?"didn't invert":v+" mo"}</td>`}).join("")}</tr>`).join("")+"</tbody>";
+  $("invt").innerHTML=`<thead><tr><th>Spread <small>(data from)</small></th>${R.map(r=>`<th>${fm(r)}</th>`).join("")}<th>False alarms</th></tr></thead><tbody>`+C.map(c=>`<tr><td>${esc(c)} <small>(${A.since[c]})</small></td>${R.map(r=>{const v=A.inv[r][c];return v==="–"?`<td class="na">–</td>`:v==="cont"?`<td>already</td>`:v==null?`<td class="miss">missed</td>`:`<td>${v} mo</td>`}).join("")}<td>${A.fa[c].length?A.fa[c].join(", "):"none"}</td></tr>`).join("")+"</tbody>";
   const F=A.fed,n=F.length;
   $("evl").innerHTML=EV.map((e,i)=>`<li><i>${i+1}</i><span>${fm(e[0]+"-01")}: ${esc(e[1])}${e[2]?` <small>· ${esc(e[2])}</small>`:""}</span></li>`).join("");
   function axes(svg,lo,hi,step,fmt){
