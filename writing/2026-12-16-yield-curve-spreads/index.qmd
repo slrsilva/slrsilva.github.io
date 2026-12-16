@@ -70,6 +70,9 @@ body.quarto-dark .yc{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--grid:#26282b;
 .yc .ev i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.72rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
 .yc .ev small{color:var(--mute)}
 .yc #cmpc{height:clamp(220px,32vh,300px)}
+.yc #sz{height:220px}.yc #nt{height:240px}.yc #fm{height:220px}
+.yc ol.ev{padding:0}
+.yc .ev li i{min-width:22px;width:auto;padding:0 5px;border-radius:11px}
 .yc .panel-t{font-size:.85rem;font-weight:600;margin:14px 0 0}
 </style>
 ```
@@ -194,6 +197,44 @@ The Fed doesn't issue debt. **Treasury issues** bills (up to 1 year), notes (2�
 - **Operation Twist (2011–12)** was built to flatten: the Fed sold short Treasuries and bought long ones.
 - **The Fed buys bills to manage reserves**, not to steer the curve: in late 2019 after repo stress, and again since QT ended in December 2025. Its bills went from $0.23 trillion to $0.59 trillion in 2026 while MBS ran off.
 - **Treasury is leaning on bills.** Bills are 23.4% of marketable debt, the highest since early 2021 and above the 15–20% range Treasury's advisers have long recommended. Fewer long bonds relative to demand can keep long yields lower, adding to the flattening.
+
+### Treasury: which tenors it issued
+
+Treasury decides how to fund the deficit: short bills that roll over every few weeks, or notes and bonds that lock in a rate for years. It sets coupon auction sizes at its quarterly refunding (February, May, August, November) and uses bills to absorb everything else.
+
+```{=html}
+<div class="yc">
+<p class="panel-t">New-issue auction size by tenor ($ billion per auction)</p>
+<div class="legend" id="szlg"></div>
+<svg id="sz" role="img" aria-label="Treasury new-issue auction sizes by tenor"></svg>
+<p class="panel-t">Net new debt by type each year ($ trillion, change in amount outstanding)</p>
+<div class="legend" id="ntlg"></div>
+<svg id="nt" role="img" aria-label="Net Treasury issuance by security type per year"></svg>
+<ol class="ev" id="tev"></ol>
+<p class="note">Sources: Treasury Fiscal Data auction results (through Oct 2026) and Monthly Statement of the Public Debt (through Nov 2026).</p>
+</div>
+```
+
+### Where the Fed sits on the curve
+
+```{=html}
+<div class="yc">
+<p class="panel-t">Fed Treasury holdings by remaining maturity ($ trillion)</p>
+<div class="legend" id="fmlg"></div>
+<svg id="fm" role="img" aria-label="Fed Treasury holdings by remaining maturity"></svg>
+<p class="note">Source: Federal Reserve H.4.1 via FRED.</p>
+</div>
+```
+
+- **Operation Twist emptied the Fed's short end.** It held almost no bills or notes under a year from 2012 to 2014, and its 10-year-plus holdings grew from $0.09 trillion in 2007 to $1.63 trillion today.
+- **It is getting shorter again.** Since QT ended, holdings under a year have risen from $0.73 trillion to $1.08 trillion, while 5–10 year holdings have slipped.
+
+### What it can mean
+
+- **Less long debt for the market to absorb.** In 2026 bills made up $1.06 trillion of the $2.2 trillion of net new debt, and bonds only $0.34 trillion. With coupon sizes frozen since April 2024 and the Fed buying bills, long-dated supply is light. That holds down the term premium (the extra yield investors want for locking up money longer) and helps explain why 5s30s and 10s30s fell this year.
+- **Short rates bite faster.** With almost a quarter of marketable debt in bills, the Fed's 2026 hikes feed into Treasury's interest bill within months.
+- **The refunding is the risk to watch.** When Treasury raised coupon sizes in August 2023, the 10-year climbed to 4.98% by October. If it raises sizes again or cuts bills back toward the 15–20% range, more duration hits the market. Long yields could rise and the curve steepen from the long end (a bear steepener).
+- **Two forces point the same way right now.** The Fed hiking lifts the front end, and light long-end supply anchors the back end. Together they flatten the curve, which is what it has done this year.
 
 ## What they say now
 
@@ -484,6 +525,75 @@ fetch("analysis.json").then(r=>r.json()).then(A=>{
     hit.addEventListener("pointerleave",()=>{tip.style.opacity=0;cur.setAttribute("opacity",0)});
   }
   const ro3=new ResizeObserver(draw);ro3.observe(svg);draw();
+}).catch(err=>console.error(err));
+}
+
+</script>
+```
+
+```{=html}
+<script>
+{
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg",tip=$("tip");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const txt=(p,x,y,s,a={})=>{const t=el("text",Object.assign({x,y,fill:"var(--mute)"},a),p);t.textContent=s;return t};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],fm=ym=>MON[+ym.slice(5,7)-1]+" "+ym.slice(0,4);
+const show=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.min(innerWidth-w-8,e.clientX+12)+"px";tip.style.top=(e.clientY-56)+"px"};
+const hide=()=>{tip.style.opacity=0};
+const lg=(id,items)=>{$(id).innerHTML=items.map(([n,c])=>`<span><i class="sw" style="border-color:var(--${c})"></i>${esc(n)}</span>`).join("")};
+const TEV=[["2008–10","Raises coupon sizes to fund the crisis (2-year from $26B to $44B) and adds a 7-year note (2009)"],["2014","Launches the 2-year floating-rate note (Jan)"],["2014–15","Trims 2-year and 3-year auction sizes as deficits shrink"],["2018–19","Raises coupon sizes again (2-year back to $40B)"],["2020","Funds the pandemic with $2.6T of net bills; relaunches the 20-year bond (May)"],["2021–22","Cuts coupon sizes as deficits narrow (10-year from $41B to $35B)"],["2023","Debt-ceiling deal (June) is followed by a bill flood: $2.0T of net bills, almost no net notes"],["Aug 2023–Apr 2024","Raises coupon sizes: 2-year $42B to $69B, 10-year $35B to $42B, 30-year $21B to $25B"],["2024–26","Holds coupon sizes steady; starts regular buybacks (2024); funds growth with bills"],["2026","Bills reach 23.4% of marketable debt, the highest since early 2021"]];
+function axesX(svg,months,m,lo,hi,step,fmt,stYr){
+  const W=svg.clientWidth,H=svg.clientHeight,iw=W-m.l-m.r,ih=H-m.t-m.b,n=months.length;
+  const X=i=>m.l+i/(n-1)*iw,Y=v=>m.t+(hi-v)/(hi-lo)*ih;svg.textContent="";
+  for(let v=lo;v<=hi+1e-9;v+=step){el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:Math.abs(v)<1e-9?"var(--mute)":"var(--grid)"},svg);txt(svg,m.l-6,Y(v)+4,fmt(v),{"text-anchor":"end"})}
+  const st=W<520?4:2;months.forEach((t,i)=>{if(t.endsWith("-01")&&(+t.slice(0,4)-stYr)%st===0)txt(svg,X(i),H-6,t.slice(0,4),{"text-anchor":"start"})});
+  return {X,Y,iw,ih,n,W,H};
+}
+function hover(svg,m,g,fmtI){
+  const c=el("line",{y1:m.t,y2:m.t+g.ih,stroke:"var(--ink)",opacity:0},svg);
+  const h=el("rect",{x:m.l,y:m.t,width:g.iw,height:g.ih,fill:"transparent"},svg);
+  h.addEventListener("pointermove",e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(g.n-1,Math.round((e.clientX-b.left-m.l)/g.iw*(g.n-1))));c.setAttribute("x1",g.X(i));c.setAttribute("x2",g.X(i));c.setAttribute("opacity",.45);show(e,fmtI(i))});
+  h.addEventListener("pointerleave",()=>{hide();c.setAttribute("opacity",0)});
+}
+fetch("analysis.json").then(r=>r.json()).then(A=>{
+  $("tev").innerHTML=TEV.map((e,i)=>`<li><i>T${i+1}</i><span>${esc(e[0])}: ${esc(e[1])}</span></li>`).join("");
+  const SC={"2Y":"s0","5Y":"s2","10Y":"s1","20Y":"s3","30Y":"s6"};
+  lg("szlg",A.sizes.tenors.map(t=>[t.replace("Y","-year"),SC[t]]));
+  const NC=["s3","s0","s6","s2","s4"];lg("ntlg",A.net.types.map((t,i)=>[t,NC[i]]));
+  const FC=["s3","s0","s2","s6"];lg("fmlg",A.fedmat.b.map((t,i)=>[t,FC[i]]));
+  const sz=$("sz"),nt=$("nt"),fmv=$("fm");
+  function drawSz(){
+    if(!sz.clientWidth)return;const S=A.sizes,m={l:44,r:12,t:10,b:22};
+    const g=axesX(sz,S.months,m,0,80,20,v=>"$"+v+"B",2007);
+    S.tenors.forEach(t=>{let d="",pen=false,py=0;S.v[t].forEach((v,i)=>{if(v==null){pen=false;return}const x=g.X(i).toFixed(1),y=g.Y(v).toFixed(1);d+=pen?`L${x},${py}L${x},${y}`:`M${x},${y}`;py=y;pen=true});el("path",{d,fill:"none",stroke:`var(--${SC[t]})`,"stroke-width":2},sz)});
+    hover(sz,m,g,i=>`<b>${fm(S.months[i])}</b>`+S.tenors.map(t=>S.v[t][i]==null?"":`<br>${t}: $${S.v[t][i]}B`).join(""));
+  }
+  function drawNt(){
+    const W=nt.clientWidth,H=nt.clientHeight;if(!W)return;nt.textContent="";
+    const N=A.net,m={l:44,r:12,t:10,b:34},iw=W-m.l-m.r,ih=H-m.t-m.b,lo=-1.5,hi=4.5;
+    const Y=v=>m.t+(hi-v)/(hi-lo)*ih,bw=iw/N.years.length;
+    for(let v=lo;v<=hi+1e-9;v+=.5){if(Math.abs(v%1)>1e-9&&Math.abs(v)>1e-9)continue;el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:Math.abs(v)<1e-9?"var(--mute)":"var(--grid)"},nt);txt(nt,m.l-6,Y(v)+4,(v<0?"−$"+(-v):"$"+v)+"T",{"text-anchor":"end"})}
+    N.years.forEach((yr,i)=>{
+      const x=m.l+i*bw+2,w=Math.max(2,bw-4);let up=0,dn=0;
+      N.v[i].forEach((v,k)=>{if(!v)return;const a=v>0?up:dn,b=a+v;el("rect",{x,y:Y(Math.max(a,b)),width:w,height:Math.max(.5,Math.abs(Y(a)-Y(b))-1),fill:`var(--${NC[k]})`,rx:1},nt);if(v>0)up=b;else dn=b});
+      const lab=yr.startsWith("2026")?"2026*":yr;if(W>=560||i%2===0||yr.startsWith("2026"))txt(nt,x+w/2,H-18,W<560?"'"+lab.slice(2):lab,{"text-anchor":"middle","font-size":"11"});
+      const hit=el("rect",{x:m.l+i*bw,y:m.t,width:bw,height:ih,fill:"transparent"},nt);
+      hit.addEventListener("pointermove",e=>show(e,`<b>${esc(yr)}</b>`+N.types.map((t,k)=>`<br>${t}: ${N.v[i][k]>=0?"+":"−"}$${Math.abs(N.v[i][k]).toFixed(2)}T`).join("")));
+      hit.addEventListener("pointerleave",hide);
+    });
+    txt(nt,W-m.r,H-2,"* through November",{"text-anchor":"end","font-size":"11"});
+  }
+  function drawFm(){
+    if(!fmv.clientWidth)return;const F=A.fedmat,m={l:44,r:12,t:10,b:22};
+    const g=axesX(fmv,F.months,m,0,6,2,v=>"$"+v+"T",2007),base=F.v.map(()=>0);
+    F.b.forEach((b,k)=>{const top=F.v.map((r,i)=>base[i]+r[k]);
+      const d=top.map((v,i)=>(i?"L":"M")+g.X(i).toFixed(1)+","+g.Y(v).toFixed(1)).join("")+base.map((v,i)=>"L"+g.X(g.n-1-i).toFixed(1)+","+g.Y(base[g.n-1-i]).toFixed(1)).join("")+"Z";
+      el("path",{d,fill:`var(--${FC[k]})`,opacity:.85,stroke:"var(--bg)","stroke-width":1},fmv);top.forEach((v,i)=>{base[i]=v})});
+    hover(fmv,m,g,i=>`<b>${fm(F.months[i])}</b>`+F.b.map((b,k)=>`<br>${esc(b)}: $${F.v[i][k].toFixed(2)}T`).join(""));
+  }
+  const ro4=new ResizeObserver(()=>{drawSz();drawNt();drawFm()});[sz,nt,fmv].forEach(x=>ro4.observe(x));
+  drawSz();drawNt();drawFm();
 }).catch(err=>console.error(err));
 }
 
