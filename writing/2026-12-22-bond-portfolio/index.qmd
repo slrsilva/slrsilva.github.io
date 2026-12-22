@@ -1,0 +1,52 @@
+---
+title: "Build a Bond Portfolio"
+description: "Pick from 31 US dollar bonds issued in the past year, set the mix, and see the average yield and the cash you'd receive."
+date: 2026-12-22
+categories: [bonds, investing, interactive]
+toc: false
+draft: true
+resources:
+  - app.js
+  - bonds.js
+  - style.css
+---
+
+This starts with 13 bonds from 13 different issuers: 30% in floating-rate notes, 40% in investment-grade company bonds and 30% in government bonds. All are in US dollars, rated investment grade, open to any investor (no Rule 144A private placements) and issued since 22 December 2025. Swap any of them, change the weights, and everything updates.
+
+::: {.aside-note}
+**Prices and yields here are estimates, not quotes.** Live bond prices aren't free, so each one is worked out from the 21 December 2026 Treasury curve plus the extra yield the bond paid when it was issued.
+
+*This is a personal project for learning. It isn't financial advice or a recommendation to buy any bond, and it doesn't reflect the views of my employer.*
+:::
+
+```{=html}
+<link rel="stylesheet" href="style.css">
+<div id="bp"></div>
+<script src="bonds.js"></script>
+<script src="app.js"></script>
+```
+
+## What to keep in mind
+
+- **Floating-rate coupons will change.** They reset every three months with SOFR, the overnight US lending rate. The starting view holds SOFR at 4.18%; switch to "Follows the Treasury curve" to see a path closer to what markets expect.
+- **Yield assumes you hold to maturity** and that nobody defaults. Most of the company bonds can also be repaid early by the issuer, which isn't modelled.
+- **Minimum sizes matter.** Many government bonds trade in lots of $200,000. The amounts here aren't rounded to tradable lots.
+- **Taxes, fees and dealer mark-ups are left out.**
+
+::: {.callout-note collapse="true"}
+## Method and data
+
+- **Bond terms** come from issuers' SEC filings, finance ministry releases and deal reports, linked beside each bond. The filings were read through search extracts rather than in full. Identifiers and coupons were checked against OpenFIGI where a CUSIP was available. Where an ISIN couldn't be confirmed, the table says so.
+- **Fixed-rate yields** are the Treasury yield for the bond's remaining life, plus its spread over Treasuries on pricing day. For companies, the estimate adds the change since then in the ICE BofA spread index for that rating (FRED, to 18 December). Government spreads are kept at their issue level, so they miss any later change in a country's risk, such as Moody's cuts to Mexico (May) and Poland (September).
+- **Accuracy check:** the same method was compared with three published November 2026 yields. It was off by 0.00, 0.04 and 0.17 percentage points.
+- **A few inputs are inferred:** AT&T's issue price from its net proceeds, Archer-Daniels-Midland's agency ratings from S&P and Fitch only, and Canada's issue yield from its reported spread of 0.02 points.
+- **Floater yields** use the projected coupons, so they depend on the SOFR path you pick. The coupon now building up uses SOFR's 90-day average (3.96%).
+- **Average yield** weights each bond's yield by its market value. All yields are on a semi-annual basis.
+- **"Follows the Treasury curve"** starts from today's SOFR and adds the rise or fall in short-term rates implied by Treasury yields. It's an approximation, not the SOFR futures curve.
+- **The rate slider** moves all Treasury yields and SOFR by the same amount and leaves spreads alone.
+- **Average rating** uses the middle of three agency ratings, or the lower of two.
+:::
+
+::: {.made-with}
+*Built with Claude.*
+:::

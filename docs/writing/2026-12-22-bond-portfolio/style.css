@@ -1,0 +1,42 @@
+#bp{--frn:#2f5aa8;--ig:#d0701f;--sov:#14927f;--line:rgba(120,115,105,.35);--soft:#6b665d;font-variant-numeric:tabular-nums}
+.quarto-dark #bp{--frn:#6f95e0;--ig:#d0782f;--sov:#1fa38c;--soft:#a09b91}
+#bp small{color:var(--soft);font-size:.78rem;font-weight:400}
+#bp input[type=text],#bp input[type=number],#bp select,#bp button{font:inherit;color:inherit;background:transparent;border:1.5px solid var(--line);border-radius:4px;padding:.3rem .5rem}
+#bp select option{color:#2a2a2a;background:#fff}
+#bp button{cursor:pointer}#bp button:hover{border-color:currentColor}
+#bp :focus-visible{outline:2px solid var(--frn);outline-offset:2px}
+.bp-panel{border:2px solid var(--bh-ink);background:var(--bh-panel);padding:1rem 1.1rem;display:grid;gap:1rem;margin:1.2rem 0}
+.bp-row{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:flex-end}
+.bp-f{display:grid;gap:.3rem;font-size:.9rem;font-weight:500}.bp-f input[type=number]{width:4.6rem}.bp-money input{width:9rem}
+.bp-wide{flex:1 1 17rem}.bp-wide input{width:100%;accent-color:var(--frn)}
+.bp-key{display:inline-block;width:.75em;height:.75em;border-radius:2px;margin-right:.4em}
+.bp-key.frn{background:var(--frn)}.bp-key.ig{background:var(--ig)}.bp-key.sov{background:var(--sov)}
+.bp-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--bh-ink)}
+.bp-kpi>div{padding:.8rem 1rem;display:grid;align-content:start}.bp-kpi>div+div{border-left:1px solid var(--line)}
+.bp-kpi span{font-size:.85rem}.bp-kpi strong{font-size:1.6rem;line-height:1.3;letter-spacing:-.02em}
+#bp .bp-rules{list-style:none;padding:0;margin:.8rem 0 0;display:flex;flex-wrap:wrap;gap:.25rem 1.4rem;font-size:.9rem}
+.bp-rules .ok b{color:var(--sov)}.bp-rules .no b{color:var(--bh-red)}
+.bp-tools{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;margin:.8rem 0;font-size:.92rem}
+.bp-seg{display:inline-flex}#bp .bp-seg button{border-radius:0}#bp .bp-seg button+button{margin-left:-1.5px}
+#bp .bp-seg button[aria-pressed=true]{background:var(--bh-ink);color:var(--bs-body-bg,#fff);border-color:var(--bh-ink)}
+.bp-chart{position:relative}.bp-chart svg{display:block;overflow:visible}
+.bp-chart text{font-size:12px;fill:var(--soft)}.bp-chart .val{fill:currentColor}
+.bp-chart .grid{stroke:var(--line);stroke-width:.7}.bp-chart .hit{fill:transparent}.bp-chart .hit:hover{fill:var(--line);fill-opacity:.35}
+.bp-chart path.frn{fill:var(--frn)}.bp-chart path.ig{fill:var(--ig)}.bp-chart path.sov{fill:var(--sov)}
+.bp-leg{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;font-size:.85rem;margin-bottom:.4rem}
+.bp-tip{position:absolute;top:34px;pointer-events:none;background:var(--bs-body-bg,#fff);border:1.5px solid var(--bh-ink);padding:.5rem .7rem;font-size:.82rem;min-width:12.5rem;z-index:2}
+.bp-tip>span{display:flex;align-items:center}.bp-tip em{margin-left:auto;padding-left:1rem;font-style:normal}.bp-tip .sum{border-top:1px solid var(--line);margin-top:.3rem;padding-top:.3rem}
+.bp-note{font-size:.88rem;color:var(--soft)}.bp-det summary{cursor:pointer}
+.bp-scroll{overflow-x:auto}
+.bp-t{width:100%;border-collapse:collapse;font-size:.88rem;margin:.3rem 0 1rem}
+.bp-t th{text-align:left;font-weight:600;border-bottom:2px solid var(--bh-ink);padding:.35rem .5rem;vertical-align:bottom;white-space:nowrap}
+.bp-t th small,.bp-t td small{display:block}
+.bp-t td{border-bottom:1px solid var(--line);padding:.45rem .5rem;white-space:nowrap}
+.bp-t .n{text-align:right}#bp-pick tbody tr:not(.on) td:not(:first-child){opacity:.75}
+.bp-t input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:var(--frn);vertical-align:middle}
+#bp .bp-t input[type=number]{width:5rem;text-align:right;padding:.2rem .35rem}#bp .bp-t input.own{border-color:var(--frn);font-weight:600}
+.bp-t .tot td{font-weight:700;border-top:2px solid var(--bh-ink)}
+.bp-mob{display:none}
+.bp-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:700px){.bp-kpi{grid-template-columns:1fr 1fr}.bp-kpi>div:nth-child(3){border-left:0}.bp-kpi>div:nth-child(n+3){border-top:1px solid var(--line)}#bp-pick :is(th,td):is(:nth-child(3),:nth-child(4)){display:none}#bp .bp-mob{display:inline}.bp-t th{white-space:normal}.bp-t th,.bp-t td{padding-inline:.25rem}#bp .bp-t input[type=number]{width:4rem}
+#bp-pick .bp-t td:nth-child(2){white-space:normal;min-width:0;overflow-wrap:anywhere}}
