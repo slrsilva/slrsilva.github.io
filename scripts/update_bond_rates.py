@@ -1,4 +1,4 @@
-"""Refresh the daily rates behind writing/2026-12-22-bond-portfolio (free sources, standard library only).
+"""Refresh the daily rates behind tools/bond-portfolio (free sources, standard library only).
 
 Reads bonds.js, writes market.js to the page source and to its published copy in docs/.
 Any missing, stale or odd-looking input stops the run and leaves the old file in place.
@@ -7,7 +7,7 @@ import csv, datetime as D, io, json, pathlib, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGE = "writing/2026-12-22-bond-portfolio"
+PAGE = "tools/bond-portfolio"
 TENORS = ["1 Mo", "1.5 Month", "2 Mo", "3 Mo", "4 Mo", "6 Mo", "1 Yr", "2 Yr", "3 Yr", "5 Yr", "7 Yr", "10 Yr", "20 Yr", "30 Yr"]
 OAS = {"AAA": "BAMLC0A1CAAA", "AA": "BAMLC0A2CAA", "A": "BAMLC0A3CA", "BBB": "BAMLC0A4CBBB"}
 

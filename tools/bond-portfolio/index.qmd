@@ -1,10 +1,11 @@
 ---
 title: "Build a Bond Portfolio"
 description: "Pick from 57 US dollar bonds issued in the past six months, set the mix, and see the average yield and the cash you'd receive."
-date: 2026-12-22
-categories: [bonds, investing, interactive]
 toc: false
-draft: true
+page-layout: full
+title-block-banner: false
+aliases:
+  - /writing/2026-12-22-bond-portfolio/index.html
 resources:
   - app.js
   - bonds.js
@@ -12,13 +13,21 @@ resources:
   - style.css
 ---
 
+::: {.bp-wip}
+**Work in progress.** I'm still building this tool. Bonds, figures and features may change, and some details aren't confirmed yet.
+:::
+
+::::: {.bp-cols}
+:::: {}
 This starts with 13 bonds from 13 different issuers: 30% in floating-rate notes, 40% in investment-grade company bonds and 30% in government bonds. The full list has 57 bonds. All are in US dollars, rated investment grade, at least $100 million in size, sold publicly (no private placements) and issued since 22 June 2026. Swap any of them, change the weights, and everything updates.
+::::
 
 ::: {.aside-note}
 **Prices and yields here are estimates, not quotes.** Live bond prices aren't free, so each one is worked out from the latest Treasury curve plus the extra yield the bond paid when it was issued.
 
 *This is a personal project for learning. It isn't financial advice or a recommendation to buy any bond, and it doesn't reflect the views of my employer.*
 :::
+:::::
 
 ```{=html}
 <link rel="stylesheet" href="style.css">
@@ -28,6 +37,8 @@ This starts with 13 bonds from 13 different issuers: 30% in floating-rate notes,
 <script src="app.js"></script>
 ```
 
+::::: {.bp-cols}
+:::: {}
 ## What to keep in mind
 
 - **Floating-rate coupons will change.** Most reset every three months with SOFR, the overnight US lending rate. The starting view holds SOFR at today's level; switch to "Follows the Treasury curve" to see a path closer to what markets expect.
@@ -35,7 +46,9 @@ This starts with 13 bonds from 13 different issuers: 30% in floating-rate notes,
 - **Lots are $100,000 of face value.** The page buys whole lots only, so weights land close to your targets and some cash is left over. A few issuers, often governments, set a higher minimum of $200,000, so check before trading.
 - **Issue size is the amount first sold.** Later additions, as with US Treasuries, aren't included.
 - **Taxes, fees and dealer mark-ups are left out.**
+::::
 
+:::: {}
 ## How the floaters are kept vanilla
 
 A floater makes this list only if it pays one fixed margin over a standard short-term rate from start to finish, and repays in full on one date. That rules out:
@@ -46,6 +59,8 @@ A floater makes this list only if it pays one fixed margin over a standard short
 - **Notes linked to anything else**, such as shares, inflation or swap rates.
 
 The filings say the Amazon and Alphabet floaters can't be redeemed early, and Microsoft's has no redemption option. For Caterpillar and the World Bank I couldn't confirm the call terms, and the table says so. The US Treasury floater follows the 13-week Treasury bill instead of SOFR and resets weekly.
+::::
+:::::
 
 ::: {.callout-note collapse="true"}
 ## Method and data
