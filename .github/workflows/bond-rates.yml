@@ -1,0 +1,28 @@
+name: Refresh bond page rates
+on:
+  schedule:
+    - cron: "23 12 * * 1-5"   # weekdays, after the previous day's figures are out
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: bond-rates
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_bond_rates.py
+      - name: Publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add writing/2026-12-22-bond-portfolio/market.js docs/writing/2026-12-22-bond-portfolio/market.js
+          git diff --cached --quiet && { echo "No new rates"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh bond page rates"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"   # bot pushes don't start a Pages build

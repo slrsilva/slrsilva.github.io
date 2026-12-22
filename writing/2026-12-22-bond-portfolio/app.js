@@ -1,6 +1,8 @@
-/* Bond portfolio builder: pricing, portfolio maths and page rendering. Data lives in bonds.js. */
+/* Bond portfolio builder: pricing, portfolio maths and page rendering. Bond terms live in bonds.js, daily rates in market.js. */
 (() => {
-const D = window.BOND_DATA, root = document.getElementById("bp"), $ = s => root.querySelector(s);
+const D = Object.assign(window.BOND_DATA, window.BOND_MARKET);
+D.bonds.forEach(b => { b.dOas = D.dOas[b.id] || 0; b.basis = b.tsy ? D.tsyBasis : 0; });
+const root = document.getElementById("bp"), $ = s => root.querySelector(s);
 const SL = {frn: "Floating-rate notes", ig: "Investment-grade corporates", sov: "Sovereigns and state-backed issuers"};
 const LOT = 1e5;   // board lot: positions are whole multiples of US$100,000 face
 const SHORT = {frn: "Floaters", ig: "Corporates", sov: "Sovereigns"}, KEYS = ["frn", "ig", "sov"];
@@ -131,6 +133,7 @@ root.innerHTML = `
     <label class="bp-f">Path of SOFR (sets floater coupons)<select id="bp-path"><option value="flat">Stays at today's ${D.sofr.toFixed(2)}%</option><option value="fwd">Follows the Treasury curve</option></select></label>
   </div>
 </div>
+<p class="bp-note">Based on market rates as of ${nice(D.asOf)}.${days(D.asOf, new Date().toISOString().slice(0, 10)) > 7 ? " <b>The daily update has stopped, so these figures are out of date.</b>" : ""}</p>
 <div id="bp-kpi" class="bp-kpi" aria-live="polite"></div>
 <ul id="bp-rules" class="bp-rules"></ul>
 <h2 id="cash-flow">Forecast cash flow</h2>

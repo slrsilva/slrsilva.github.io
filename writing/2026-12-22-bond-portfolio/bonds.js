@@ -1,7 +1,5 @@
-// Generated data: terms from issuer filings; curve from US Treasury; SOFR and ICE BofA spreads from FRED
+// Bond terms from issuer filings. Daily rates are in market.js
 window.BOND_DATA = {
- "asOf": "2026-12-21",
- "settle": "2026-12-23",
  "T": [
   0.08333333333333333,
   0.125,
@@ -18,24 +16,6 @@ window.BOND_DATA = {
   20,
   30
  ],
- "curve": [
-  4.31,
-  4.38,
-  4.45,
-  4.45,
-  4.54,
-  4.65,
-  4.76,
-  4.86,
-  4.86,
-  4.86,
-  4.93,
-  5.02,
-  5.44,
-  5.41
- ],
- "sofr": 4.18,
- "sofr90": 3.96,
  "bonds": [
   {
    "sleeve": "frn",
@@ -53,9 +33,9 @@ window.BOND_DATA = {
    "ncOk": true,
    "spread": 0.58,
    "issueSpread": 0.58,
-   "dOas": 0.16,
    "priced": "2026-07-07",
-   "id": "amazonf2907"
+   "id": "amazonf2907",
+   "bucket": "AA"
   },
   {
    "sleeve": "frn",
@@ -73,9 +53,9 @@ window.BOND_DATA = {
    "ncOk": true,
    "spread": 0.44,
    "issueSpread": 0.44,
-   "dOas": 0.12,
    "priced": "2026-08-06",
-   "id": "alphabetf2808"
+   "id": "alphabetf2808",
+   "bucket": "AA"
   },
   {
    "sleeve": "frn",
@@ -93,9 +73,9 @@ window.BOND_DATA = {
    "ncOk": true,
    "spread": 0.6,
    "issueSpread": 0.6,
-   "dOas": 0.12,
    "priced": "2026-08-06",
-   "id": "alphabetf2908"
+   "id": "alphabetf2908",
+   "bucket": "AA"
   },
   {
    "sleeve": "frn",
@@ -113,9 +93,9 @@ window.BOND_DATA = {
    "ncOk": true,
    "spread": 0.35,
    "issueSpread": 0.35,
-   "dOas": 0.01,
    "priced": "2026-10-29",
-   "id": "microsoftf2811"
+   "id": "microsoftf2811",
+   "bucket": "AAA"
   },
   {
    "sleeve": "frn",
@@ -133,9 +113,9 @@ window.BOND_DATA = {
    "ncOk": true,
    "spread": 0.53,
    "issueSpread": 0.53,
-   "dOas": 0.01,
    "priced": "2026-10-29",
-   "id": "microsoftf2911"
+   "id": "microsoftf2911",
+   "bucket": "AAA"
   },
   {
    "sleeve": "frn",
@@ -153,9 +133,9 @@ window.BOND_DATA = {
    "ncOk": false,
    "spread": 0.52,
    "issueSpread": 0.52,
-   "dOas": 0.15,
    "priced": "2026-08-10",
-   "id": "caterpillarf2908"
+   "id": "caterpillarf2908",
+   "bucket": "A"
   },
   {
    "sleeve": "frn",
@@ -173,7 +153,6 @@ window.BOND_DATA = {
    "ncOk": false,
    "spread": 0.37,
    "issueSpread": 0.37,
-   "dOas": 0,
    "priced": "2026-09-29",
    "id": "worldf3212"
   },
@@ -193,9 +172,9 @@ window.BOND_DATA = {
    "cpn": 5.2,
    "issueYield": 5.204,
    "issueSpread": 0.423,
-   "dOas": 0.01,
    "priced": "2026-10-29",
-   "id": "microsoft3111"
+   "id": "microsoft3111",
+   "bucket": "AAA"
   },
   {
    "sleeve": "ig",
@@ -213,9 +192,9 @@ window.BOND_DATA = {
    "cpn": 5.55,
    "issueYield": 5.595,
    "issueSpread": 0.614,
-   "dOas": 0.01,
    "priced": "2026-10-29",
-   "id": "microsoft3611"
+   "id": "microsoft3611",
+   "bucket": "AAA"
   },
   {
    "sleeve": "ig",
@@ -233,9 +212,9 @@ window.BOND_DATA = {
    "cpn": 5.269,
    "issueYield": 5.269,
    "issueSpread": 0.635,
-   "dOas": 0.16,
    "priced": "2026-08-05",
-   "id": "archer-daniels-midland3609"
+   "id": "archer-daniels-midland3609",
+   "bucket": "A"
   },
   {
    "sleeve": "ig",
@@ -253,9 +232,9 @@ window.BOND_DATA = {
    "cpn": 5.75,
    "issueYield": 5.779,
    "issueSpread": 0.946,
-   "dOas": 0.23,
    "priced": "2026-09-09",
-   "id": "fedex3609"
+   "id": "fedex3609",
+   "bucket": "BBB"
   },
   {
    "sleeve": "ig",
@@ -273,9 +252,9 @@ window.BOND_DATA = {
    "cpn": 4.6,
    "issueYield": 4.61,
    "issueSpread": 0.43,
-   "dOas": 0.16,
    "priced": "2026-07-07",
-   "id": "amazon2907"
+   "id": "amazon2907",
+   "bucket": "AA"
   },
   {
    "sleeve": "ig",
@@ -293,9 +272,9 @@ window.BOND_DATA = {
    "cpn": 4.8,
    "issueYield": 4.829,
    "issueSpread": 0.559,
-   "dOas": 0.16,
    "priced": "2026-07-07",
-   "id": "amazon3107"
+   "id": "amazon3107",
+   "bucket": "AA"
   },
   {
    "sleeve": "ig",
@@ -313,9 +292,9 @@ window.BOND_DATA = {
    "cpn": 5.3,
    "issueYield": 5.341,
    "issueSpread": 0.791,
-   "dOas": 0.16,
    "priced": "2026-07-07",
-   "id": "amazon3607"
+   "id": "amazon3607",
+   "bucket": "AA"
   },
   {
    "sleeve": "ig",
@@ -333,9 +312,9 @@ window.BOND_DATA = {
    "cpn": 5.05,
    "issueYield": 5.052,
    "issueSpread": 0.201,
-   "dOas": 0.06,
    "priced": "2026-10-19",
-   "id": "walmart2910"
+   "id": "walmart2910",
+   "bucket": "AA"
   },
   {
    "sleeve": "ig",
@@ -353,9 +332,9 @@ window.BOND_DATA = {
    "cpn": 5.15,
    "issueYield": 5.196,
    "issueSpread": 0.255,
-   "dOas": 0.06,
    "priced": "2026-10-19",
-   "id": "walmart3110"
+   "id": "walmart3110",
+   "bucket": "AA"
   },
   {
    "sleeve": "ig",
@@ -373,9 +352,9 @@ window.BOND_DATA = {
    "cpn": 5.35,
    "issueYield": 5.372,
    "issueSpread": 0.332,
-   "dOas": 0.06,
    "priced": "2026-10-19",
-   "id": "walmart3310"
+   "id": "walmart3310",
+   "bucket": "AA"
   },
   {
    "sleeve": "ig",
@@ -393,9 +372,9 @@ window.BOND_DATA = {
    "cpn": 5.55,
    "issueYield": 5.579,
    "issueSpread": 0.429,
-   "dOas": 0.06,
    "priced": "2026-10-19",
-   "id": "walmart3610"
+   "id": "walmart3610",
+   "bucket": "AA"
   },
   {
    "sleeve": "ig",
@@ -413,9 +392,9 @@ window.BOND_DATA = {
    "cpn": 4.9,
    "issueYield": 4.956,
    "issueSpread": 0.376,
-   "dOas": 0.02,
    "priced": "2026-11-09",
-   "id": "novartis2911"
+   "id": "novartis2911",
+   "bucket": "AA"
   },
   {
    "sleeve": "ig",
@@ -433,9 +412,9 @@ window.BOND_DATA = {
    "cpn": 5.2,
    "issueYield": 5.214,
    "issueSpread": 0.532,
-   "dOas": 0.02,
    "priced": "2026-11-09",
-   "id": "novartis3202"
+   "id": "novartis3202",
+   "bucket": "AA"
   },
   {
    "sleeve": "ig",
@@ -453,9 +432,9 @@ window.BOND_DATA = {
    "cpn": 5.3,
    "issueYield": 5.397,
    "issueSpread": 0.627,
-   "dOas": 0.02,
    "priced": "2026-11-09",
-   "id": "novartis3402"
+   "id": "novartis3402",
+   "bucket": "AA"
   },
   {
    "sleeve": "ig",
@@ -473,9 +452,9 @@ window.BOND_DATA = {
    "cpn": 4.6,
    "issueYield": 4.64,
    "issueSpread": 0.439,
-   "dOas": 0.14,
    "priced": "2026-08-13",
-   "id": "amd2908"
+   "id": "amd2908",
+   "bucket": "A"
   },
   {
    "sleeve": "ig",
@@ -493,9 +472,9 @@ window.BOND_DATA = {
    "cpn": 5.0,
    "issueYield": 5.018,
    "issueSpread": 0.697,
-   "dOas": 0.14,
    "priced": "2026-08-13",
-   "id": "amd3108"
+   "id": "amd3108",
+   "bucket": "A"
   },
   {
    "sleeve": "ig",
@@ -513,9 +492,9 @@ window.BOND_DATA = {
    "cpn": 5.25,
    "issueYield": 5.264,
    "issueSpread": 0.793,
-   "dOas": 0.14,
    "priced": "2026-08-13",
-   "id": "amd3308"
+   "id": "amd3308",
+   "bucket": "A"
   },
   {
    "sleeve": "ig",
@@ -533,9 +512,9 @@ window.BOND_DATA = {
    "cpn": 5.5,
    "issueYield": 5.532,
    "issueSpread": 0.901,
-   "dOas": 0.14,
    "priced": "2026-08-13",
-   "id": "amd3608"
+   "id": "amd3608",
+   "bucket": "A"
   },
   {
    "sleeve": "ig",
@@ -553,9 +532,9 @@ window.BOND_DATA = {
    "cpn": 4.625,
    "issueYield": 4.734,
    "issueSpread": 0.423,
-   "dOas": 0.12,
    "priced": "2026-08-06",
-   "id": "alphabet2908"
+   "id": "alphabet2908",
+   "bucket": "AA"
   },
   {
    "sleeve": "ig",
@@ -573,9 +552,9 @@ window.BOND_DATA = {
    "cpn": 4.875,
    "issueYield": 4.992,
    "issueSpread": 0.59,
-   "dOas": 0.12,
    "priced": "2026-08-06",
-   "id": "alphabet3108"
+   "id": "alphabet3108",
+   "bucket": "AA"
   },
   {
    "sleeve": "ig",
@@ -593,9 +572,9 @@ window.BOND_DATA = {
    "cpn": 5.2,
    "issueYield": 5.275,
    "issueSpread": 0.744,
-   "dOas": 0.12,
    "priced": "2026-08-06",
-   "id": "alphabet3308"
+   "id": "alphabet3308",
+   "bucket": "AA"
   },
   {
    "sleeve": "ig",
@@ -613,9 +592,9 @@ window.BOND_DATA = {
    "cpn": 5.45,
    "issueYield": 5.52,
    "issueSpread": 0.829,
-   "dOas": 0.12,
    "priced": "2026-08-06",
-   "id": "alphabet3608"
+   "id": "alphabet3608",
+   "bucket": "AA"
   },
   {
    "sleeve": "ig",
@@ -633,9 +612,9 @@ window.BOND_DATA = {
    "cpn": 5.85,
    "issueYield": 5.85,
    "issueSpread": 1.109,
-   "dOas": -0.01,
    "priced": "2026-11-03",
-   "id": "meta3111"
+   "id": "meta3111",
+   "bucket": "AA"
   },
   {
    "sleeve": "ig",
@@ -653,9 +632,9 @@ window.BOND_DATA = {
    "cpn": 6.25,
    "issueYield": 6.29,
    "issueSpread": 1.459,
-   "dOas": -0.01,
    "priced": "2026-11-03",
-   "id": "meta3311"
+   "id": "meta3311",
+   "bucket": "AA"
   },
   {
    "sleeve": "ig",
@@ -673,9 +652,9 @@ window.BOND_DATA = {
    "cpn": 6.55,
    "issueYield": 6.552,
    "issueSpread": 1.601,
-   "dOas": -0.01,
    "priced": "2026-11-03",
-   "id": "meta3611"
+   "id": "meta3611",
+   "bucket": "AA"
   },
   {
    "sleeve": "ig",
@@ -693,9 +672,9 @@ window.BOND_DATA = {
    "cpn": 5.6,
    "issueYield": 5.635,
    "issueSpread": 0.702,
-   "dOas": 0.06,
    "priced": "2026-11-16",
-   "id": "sp3112"
+   "id": "sp3112",
+   "bucket": "A"
   },
   {
    "sleeve": "ig",
@@ -713,9 +692,9 @@ window.BOND_DATA = {
    "cpn": 5.8,
    "issueYield": 5.814,
    "issueSpread": 0.764,
-   "dOas": 0.06,
    "priced": "2026-11-16",
-   "id": "sp3412"
+   "id": "sp3412",
+   "bucket": "A"
   },
   {
    "sleeve": "ig",
@@ -733,9 +712,9 @@ window.BOND_DATA = {
    "cpn": 6.0,
    "issueYield": 6.001,
    "issueSpread": 0.878,
-   "dOas": 0.06,
    "priced": "2026-11-16",
-   "id": "sp3612"
+   "id": "sp3612",
+   "bucket": "A"
   },
   {
    "sleeve": "ig",
@@ -753,9 +732,9 @@ window.BOND_DATA = {
    "cpn": 5.625,
    "issueYield": 5.63,
    "issueSpread": 0.83,
-   "dOas": 0.24,
    "priced": "2026-09-14",
-   "id": "aon3109"
+   "id": "aon3109",
+   "bucket": "BBB"
   },
   {
    "sleeve": "ig",
@@ -773,9 +752,9 @@ window.BOND_DATA = {
    "cpn": 5.95,
    "issueYield": 5.993,
    "issueSpread": 1.023,
-   "dOas": 0.24,
    "priced": "2026-09-14",
-   "id": "aon3609"
+   "id": "aon3609",
+   "bucket": "BBB"
   },
   {
    "sleeve": "ig",
@@ -793,9 +772,9 @@ window.BOND_DATA = {
    "cpn": 6.2,
    "issueYield": 6.232,
    "issueSpread": 0.989,
-   "dOas": 0.2,
    "priced": "2026-09-28",
-   "id": "kroger3611"
+   "id": "kroger3611",
+   "bucket": "BBB"
   },
   {
    "sleeve": "ig",
@@ -813,9 +792,9 @@ window.BOND_DATA = {
    "cpn": 5.05,
    "issueYield": 5.066,
    "issueSpread": 0.496,
-   "dOas": 0.11,
    "priced": "2026-09-08",
-   "id": "john3109"
+   "id": "john3109",
+   "bucket": "A"
   },
   {
    "sleeve": "sov",
@@ -833,7 +812,6 @@ window.BOND_DATA = {
    "cpn": 4.625,
    "issueYield": 4.699,
    "issueSpread": 0.508,
-   "dOas": 0,
    "priced": "2026-06-16",
    "id": "philippines3112"
   },
@@ -853,7 +831,6 @@ window.BOND_DATA = {
    "cpn": 5.325,
    "issueYield": 5.355,
    "issueSpread": 0.924,
-   "dOas": 0,
    "priced": "2026-06-16",
    "id": "philippines3606"
   },
@@ -873,7 +850,6 @@ window.BOND_DATA = {
    "cpn": 6.25,
    "issueYield": 6.373,
    "issueSpread": 1.809,
-   "dOas": 0,
    "priced": "2026-06-22",
    "id": "mexico3708"
   },
@@ -893,7 +869,6 @@ window.BOND_DATA = {
    "cpn": 6.06,
    "issueYield": 6.072,
    "issueSpread": 1.109,
-   "dOas": 0,
    "priced": "2026-11-09",
    "id": "peru3811"
   },
@@ -913,7 +888,6 @@ window.BOND_DATA = {
    "cpn": 5.05,
    "issueYield": 5.05,
    "issueSpread": 0.149,
-   "dOas": 0,
    "priced": "2026-11-17",
    "id": "ontario3111"
   },
@@ -933,7 +907,6 @@ window.BOND_DATA = {
    "cpn": 4.25,
    "issueYield": 4.324,
    "issueSpread": 0.063,
-   "dOas": 0,
    "priced": "2026-07-15",
    "id": "export3107"
   },
@@ -953,7 +926,6 @@ window.BOND_DATA = {
    "cpn": 4.875,
    "issueYield": 4.974,
    "issueSpread": 0.033,
-   "dOas": 0,
    "priced": "2026-10-20",
    "id": "world3110"
   },
@@ -973,7 +945,6 @@ window.BOND_DATA = {
    "cpn": 4.5,
    "issueYield": 4.556,
    "issueSpread": 0.025,
-   "dOas": 0,
    "priced": "2026-08-18",
    "id": "world3308"
   },
@@ -993,7 +964,6 @@ window.BOND_DATA = {
    "cpn": 4.875,
    "issueYield": 4.884,
    "issueSpread": 0.053,
-   "dOas": 0,
    "priced": "2026-09-15",
    "id": "ida3109"
   },
@@ -1013,7 +983,6 @@ window.BOND_DATA = {
    "cpn": 4.375,
    "issueYield": 4.421,
    "issueSpread": 0.029,
-   "dOas": 0,
    "priced": "2026-08-18",
    "id": "european3111"
   },
@@ -1033,7 +1002,6 @@ window.BOND_DATA = {
    "cpn": 4.75,
    "issueYield": null,
    "issueSpread": 0,
-   "dOas": 0,
    "priced": "2026-09-30",
    "id": "us2809"
   },
@@ -1053,7 +1021,6 @@ window.BOND_DATA = {
    "cpn": 4.875,
    "issueYield": null,
    "issueSpread": 0,
-   "dOas": 0,
    "priced": "2026-10-15",
    "id": "us2910"
   },
@@ -1073,7 +1040,6 @@ window.BOND_DATA = {
    "cpn": 5.0,
    "issueYield": null,
    "issueSpread": 0,
-   "dOas": 0,
    "priced": "2026-09-30",
    "id": "us3109"
   },
@@ -1093,7 +1059,6 @@ window.BOND_DATA = {
    "cpn": 5.0,
    "issueYield": null,
    "issueSpread": 0,
-   "dOas": 0,
    "priced": "2026-09-30",
    "id": "us3309"
   },
@@ -1113,7 +1078,6 @@ window.BOND_DATA = {
    "cpn": 4.625,
    "issueYield": null,
    "issueSpread": 0,
-   "dOas": 0,
    "priced": "2026-08-17",
    "id": "us3608"
   },
@@ -1133,7 +1097,6 @@ window.BOND_DATA = {
    "cpn": 5.125,
    "issueYield": null,
    "issueSpread": 0,
-   "dOas": 0,
    "priced": "2026-08-31",
    "id": "us4608"
   },
@@ -1153,7 +1116,6 @@ window.BOND_DATA = {
    "cpn": 5.125,
    "issueYield": null,
    "issueSpread": 0,
-   "dOas": 0,
    "priced": "2026-08-17",
    "id": "us5608"
   },
@@ -1172,10 +1134,8 @@ window.BOND_DATA = {
    "size": 30000,
    "ncOk": true,
    "tsy": true,
-   "basis": 0.21,
    "spread": 0.05,
    "issueSpread": 0.05,
-   "dOas": 0,
    "priced": "2026-07-31",
    "id": "usf2807"
   }

@@ -8,13 +8,14 @@ draft: true
 resources:
   - app.js
   - bonds.js
+  - market.js
   - style.css
 ---
 
 This starts with 13 bonds from 13 different issuers: 30% in floating-rate notes, 40% in investment-grade company bonds and 30% in government bonds. The full list has 57 bonds. All are in US dollars, rated investment grade, at least $100 million in size, sold publicly (no private placements) and issued since 22 June 2026. Swap any of them, change the weights, and everything updates.
 
 ::: {.aside-note}
-**Prices and yields here are estimates, not quotes.** Live bond prices aren't free, so each one is worked out from the 21 December 2026 Treasury curve plus the extra yield the bond paid when it was issued.
+**Prices and yields here are estimates, not quotes.** Live bond prices aren't free, so each one is worked out from the latest Treasury curve plus the extra yield the bond paid when it was issued.
 
 *This is a personal project for learning. It isn't financial advice or a recommendation to buy any bond, and it doesn't reflect the views of my employer.*
 :::
@@ -23,12 +24,13 @@ This starts with 13 bonds from 13 different issuers: 30% in floating-rate notes,
 <link rel="stylesheet" href="style.css">
 <div id="bp"></div>
 <script src="bonds.js"></script>
+<script src="market.js"></script>
 <script src="app.js"></script>
 ```
 
 ## What to keep in mind
 
-- **Floating-rate coupons will change.** Most reset every three months with SOFR, the overnight US lending rate. The starting view holds SOFR at 4.18%; switch to "Follows the Treasury curve" to see a path closer to what markets expect.
+- **Floating-rate coupons will change.** Most reset every three months with SOFR, the overnight US lending rate. The starting view holds SOFR at today's level; switch to "Follows the Treasury curve" to see a path closer to what markets expect.
 - **Yield assumes you hold to maturity** and that nobody defaults. Most of the company bonds can also be repaid early by the issuer, which isn't modelled.
 - **Lots are $100,000 of face value.** The page buys whole lots only, so weights land close to your targets and some cash is left over. A few issuers, often governments, set a higher minimum of $200,000, so check before trading.
 - **Issue size is the amount first sold.** Later additions, as with US Treasuries, aren't included.
@@ -49,11 +51,12 @@ The filings say the Amazon and Alphabet floaters can't be redeemed early, and Mi
 ## Method and data
 
 - **Bond terms** come from issuers' SEC filings, finance ministry releases and deal reports, linked beside each bond. The filings were read through search extracts rather than in full. Identifiers and coupons were checked against OpenFIGI where a CUSIP was available. Where an ISIN couldn't be confirmed, the table says so.
-- **Fixed-rate yields** are the Treasury yield for the bond's remaining life, plus its spread over Treasuries on pricing day. For companies, the estimate adds the change since then in the ICE BofA spread index for that rating (FRED, to 18 December). Government spreads are kept at their issue level, so they miss any later change in a country's risk, such as a rating change.
+- **Fixed-rate yields** are the Treasury yield for the bond's remaining life, plus its spread over Treasuries on pricing day. For companies, the estimate adds the change since then in the ICE BofA spread index for that rating (from FRED). Government spreads are kept at their issue level, so they miss any later change in a country's risk, such as a rating change.
+- **Rates refresh every weekday** from the US Treasury and FRED. The bond list and its terms don't; they were last checked on 22 December 2026.
 - **Accuracy check:** the same method was compared with three published November 2026 yields for bonds in the first version of this page. It was off by 0.00, 0.04 and 0.17 percentage points.
 - **A few inputs are inferred or second-hand:** Mexico's and Export Development Canada's issue prices come from bond data sites, and Export Development Canada's pricing day is approximate. Yields for AMD, Alphabet and two Meta bonds are worked out from their issue prices. The first coupon dates for S&P Global and Novartis are assumed. Archer-Daniels-Midland's ratings are from S&P and Fitch only.
 - **The list isn't complete.** It covers recent deals whose terms I could find in public sources, not every bond issued since June.
-- **Floater yields** use the projected coupons, so they depend on the SOFR path you pick. The coupon now building up uses SOFR's 90-day average (3.96%).
+- **Floater yields** use the projected coupons, so they depend on the SOFR path you pick. The coupon now building up uses SOFR's 90-day average.
 - **Average yield** weights each bond's yield by its market value. All yields are on a semi-annual basis.
 - **"Follows the Treasury curve"** starts from today's SOFR and adds the rise or fall in short-term rates implied by Treasury yields. It's an approximation, not the SOFR futures curve.
 - **The rate slider** moves all Treasury yields and SOFR by the same amount and leaves spreads alone.
