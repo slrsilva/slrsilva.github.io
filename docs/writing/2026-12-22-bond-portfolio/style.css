@@ -38,5 +38,8 @@
 .bp-t .tot td{font-weight:700;border-top:2px solid var(--bh-ink)}
 .bp-mob{display:none}
 .bp-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-@media(max-width:700px){.bp-kpi{grid-template-columns:1fr 1fr}.bp-kpi>div:nth-child(3){border-left:0}.bp-kpi>div:nth-child(n+3){border-top:1px solid var(--line)}#bp-pick :is(th,td):is(:nth-child(3),:nth-child(4)){display:none}#bp .bp-mob{display:inline}.bp-t th{white-space:normal}.bp-t th,.bp-t td{padding-inline:.25rem}#bp .bp-t input[type=number]{width:4rem}
+@media(max-width:700px){.bp-kpi{grid-template-columns:1fr 1fr}.bp-kpi>div:nth-child(3){border-left:0}.bp-kpi>div:nth-child(n+3){border-top:1px solid var(--line)}#bp-pick :is(th,td):is(:nth-child(3),:nth-child(4),:nth-child(5),:nth-child(6)){display:none}#bp .bp-mob{display:inline}.bp-t th{white-space:normal}.bp-t th,.bp-t td{padding-inline:.25rem}#bp .bp-t input[type=number]{width:4rem}
 #bp-pick .bp-t td:nth-child(2){white-space:normal;min-width:0;overflow-wrap:anywhere}}
+.bp-sort{max-width:16rem}
+#bp-pick .bp-t td:nth-child(2){white-space:normal}#bp-pick .bp-t :is(th,td){padding-inline:.35rem}
+#bp #bp-pick .bp-t input[type=number]{width:4rem}

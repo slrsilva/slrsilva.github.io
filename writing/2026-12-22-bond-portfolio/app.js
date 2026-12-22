@@ -1,7 +1,8 @@
 /* Bond portfolio builder: pricing, portfolio maths and page rendering. Data lives in bonds.js. */
 (() => {
 const D = window.BOND_DATA, root = document.getElementById("bp"), $ = s => root.querySelector(s);
-const SL = {frn: "Floating-rate notes", ig: "Investment-grade corporates", sov: "Sovereigns"};
+const SL = {frn: "Floating-rate notes", ig: "Investment-grade corporates", sov: "Sovereigns and state-backed issuers"};
+const LOT = 1e5;   // board lot: positions are whole multiples of US$100,000 face
 const SHORT = {frn: "Floaters", ig: "Corporates", sov: "Sovereigns"}, KEYS = ["frn", "ig", "sov"];
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -34,7 +35,7 @@ function flows(b, st) {                 // per 100 face, dates after settlement
     let c;
     if (b.sleeve === "frn") {
       const inProgress = prev < D.settle;
-      const r = inProgress ? D.sofr90 : sofrAt(days(D.settle, prev) / 365.25, st);
+      const r = (b.basis || 0) + (inProgress ? D.sofr90 : sofrAt(days(D.settle, prev) / 365.25, st));
       c = (r + b.spread) * days(prev, dt) / 360;
     } else c = i === 0 ? b.cpn * d360(prev, dt) / 360 : b.cpn / 2;
     if (dt > D.settle) out.push({date: dt, coupon: c, principal: dt === b.mat ? 100 : 0, prev});
@@ -51,8 +52,8 @@ function value(b, st) {
   if (b.sleeve === "frn") {
     const dm = b.issueSpread + b.dOas;  // discount margin today
     let df = 1; dirty = 0;
-    fl.forEach((f, i) => { const a = i ? f.prev : D.settle; const r = sofrAt(Math.max(0, days(D.settle, a) / 365.25), st); df /= 1 + (r + dm) / 100 * days(a, f.date) / 360; dirty += (f.coupon + f.principal) * df; });
-    accrued = (D.sofr90 + b.spread) * Math.max(0, days(start, D.settle)) / 360;
+    fl.forEach((f, i) => { const a = i ? f.prev : D.settle; const r = (b.basis || 0) + sofrAt(Math.max(0, days(D.settle, a) / 365.25), st); df /= 1 + (r + dm) / 100 * days(a, f.date) / 360; dirty += (f.coupon + f.principal) * df; });
+    accrued = (D.sofr90 + (b.basis || 0) + b.spread) * Math.max(0, days(start, D.settle)) / 360;
     y = irr(fl, dirty); dur = days(D.settle, fl[0].date) / 365.25;
   } else {
     y = par(life) + b.issueSpread + b.dOas + st.shift / 100;
@@ -68,7 +69,7 @@ const score = r => { const v = r.split("/").map(x => Math.max(SP.indexOf(x), MD.
 
 /* ── state (kept in the address bar so a portfolio can be shared) ── */
 const byId = Object.fromEntries(D.bonds.map(b => [b.id, b]));
-const fresh = () => ({w: {frn: 30, ig: 40, sov: 30}, sel: Object.fromEntries(D.bonds.filter(b => b.def).map(b => [b.id, null])), amt: 1e7, shift: 0, path: "flat", view: "year", princ: true});
+const fresh = () => ({w: {frn: 30, ig: 40, sov: 30}, sel: Object.fromEntries(D.bonds.filter(b => b.def).map(b => [b.id, null])), amt: 1e7, shift: 0, path: "flat", view: "year", princ: true, sort: "new"});
 let st = fresh();
 function load() {
   const h = new URLSearchParams(location.hash.slice(1)); if (!h.has("b")) return;
@@ -94,18 +95,28 @@ function weights() {
 function compute() {
   const w = weights(), tot = Object.values(w).reduce((a, x) => a + x, 0);
   const all = Object.fromEntries(D.bonds.map(b => [b.id, value(b, st)]));
-  const pos = Object.keys(w).map(i => { const v = all[i], mv = tot ? st.amt * w[i] / tot : 0; return {...v, w: tot ? w[i] / tot : 0, mv, face: mv / v.dirty * 100}; });
-  const av = f => pos.reduce((a, p) => a + p.w * f(p), 0), cf = [];
-  pos.forEach(p => p.fl.forEach(f => cf.push({date: f.date, k: p.b.sleeve, b: p.b, coupon: f.coupon * p.face / 100, principal: f.principal * p.face / 100})));
+  /* Whole lots: round every target down, then spend what is left one lot at a time on the group, then the bond, furthest below target. */
+  const pos = Object.keys(w).filter(i => tot && w[i] > 0).map(i => { const v = all[i], goal = st.amt * w[i] / tot, lot = LOT * v.dirty / 100, n = Math.floor(goal / lot + 1e-9); return {...v, goal, lot, n}; });
+  let cash = st.amt - pos.reduce((a, p) => a + p.n * p.lot, 0);
+  const gap = p => p.goal - p.n * p.lot, ggap = k => pos.filter(p => p.b.sleeve === k).reduce((a, p) => a + gap(p), 0);
+  for (;;) {
+    const g = Object.fromEntries(KEYS.map(k => [k, ggap(k)])), c = pos.filter(p => p.lot <= cash && gap(p) > 0).sort((a, b) => g[b.b.sleeve] - g[a.b.sleeve] || gap(b) - gap(a))[0];
+    if (!c) break; c.n++; cash -= c.lot;
+  }
+  const inv = st.amt - cash;
+  pos.forEach(p => { p.mv = p.n * p.lot; p.face = p.n * LOT; p.w = inv > 0 ? p.mv / inv : 0; });
+  const held = pos.filter(p => p.n > 0), missed = pos.filter(p => !p.n);
+  const av = f => held.reduce((a, p) => a + p.w * f(p), 0), cf = [];
+  held.forEach(p => p.fl.forEach(f => cf.push({date: f.date, k: p.b.sleeve, b: p.b, coupon: f.coupon * p.face / 100, principal: f.principal * p.face / 100})));
   cf.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
   const yr = addM(D.settle, 12, P(D.settle).d);
-  return {w, tot, all, pos, cf, y: av(p => p.y), dur: av(p => p.dur), life: av(p => p.life), rate: av(p => score(p.b.ratings)),
+  return {w, tot, all, pos: held, missed, cash, inv, cf, y: av(p => p.y), dur: av(p => p.dur), life: av(p => p.life), rate: av(p => score(p.b.ratings)),
     inc12: cf.filter(f => f.date <= yr).reduce((a, f) => a + f.coupon, 0), cpn: cf.reduce((a, f) => a + f.coupon, 0), prin: cf.reduce((a, f) => a + f.principal, 0)};
 }
 
 const usd = v => "$" + Math.round(v).toLocaleString("en-US");
 const short = v => v >= 1e9 ? `$${+(v / 1e9).toFixed(2)}B` : v >= 1e6 ? `$${+(v / 1e6).toFixed(2)}M` : v >= 1e3 ? `$${+(v / 1e3).toFixed(0)}K` : `$${Math.round(v)}`;
-const label = b => b.sleeve === "frn" ? `SOFR + ${b.spread.toFixed(2)}%` : `${+b.cpn.toFixed(3)}%`;
+const label = b => b.sleeve === "frn" ? `${b.tsy ? "13-week T-bill" : "SOFR"} + ${b.spread.toFixed(2)}%` : `${+b.cpn.toFixed(3)}%`;
 
 /* ── static frame ── */
 root.innerHTML = `
@@ -129,20 +140,21 @@ root.innerHTML = `
 <details class="bp-det"><summary>Show the numbers</summary><div class="bp-scroll" id="bp-ctab"></div></details>
 <p class="bp-tools"><button type="button" id="bp-csv">Download every payment (CSV)</button></p>
 <h2 id="pick">Pick your bonds</h2>
-<p>Tick or untick any bond. Each group's weight is shared equally across its bonds; type a weight to override it.</p>
+<p>Tick or untick any bond. Each group's weight is shared equally across its bonds; type a weight to override it. Amounts are then rounded to whole lots of $100,000 face value.</p>
+<label class="bp-f bp-sort">Sort by<select id="bp-sort"><option value="new">Most recently issued</option><option value="yield">Highest yield</option><option value="mat">Soonest to mature</option><option value="size">Largest issue</option></select></label>
 <div id="bp-pick"></div>`;
 
 function renderPick(r) {
   const act = document.activeElement?.dataset?.id, kind = act && (document.activeElement.type === "checkbox" ? "cb" : "wt");
   const scroll = [...root.querySelectorAll("#bp-pick .bp-scroll")].map(e => e.scrollLeft);
   $("#bp-pick").innerHTML = KEYS.map(k => {
-    const bs = D.bonds.filter(b => b.sleeve === k).sort((a, b) => (b.def - a.def) || a.issuer.localeCompare(b.issuer) || (a.mat < b.mat ? -1 : 1));
-    return `<h3><i class="bp-key ${k}"></i>${SL[k]} <small>${bs.filter(b => b.id in st.sel).length} picked · ${+st.w[k]}%</small></h3>
-<div class="bp-scroll"><table class="bp-t"><thead><tr><th><span class="bp-sr">Pick</span></th><th>Bond</th><th>Ratings<small>Moody's/S&amp;P/Fitch</small></th><th>Issued</th><th class="n">Est. price</th><th class="n">Est. yield</th><th class="n">Weight %</th></tr></thead><tbody>
+    const bs = D.bonds.filter(b => b.sleeve === k).sort((a, b) => ({new: b.issued.localeCompare(a.issued), yield: r.all[b.id].y - r.all[a.id].y, mat: a.mat.localeCompare(b.mat), size: b.size - a.size})[st.sort] || a.issuer.localeCompare(b.issuer) || a.mat.localeCompare(b.mat)), face = Object.fromEntries(r.pos.map(p => [p.b.id, p.face]));
+    return `<h3><i class="bp-key ${k}"></i>${SL[k]} <small>${bs.filter(b => b.id in st.sel).length} picked of ${bs.length} · target ${+st.w[k]}%</small></h3>
+<div class="bp-scroll"><table class="bp-t"><thead><tr><th><span class="bp-sr">Pick</span></th><th>Bond</th><th>Ratings<small>Moody's/S&amp;P/Fitch</small></th><th>Issued</th><th class="n">Issue size</th><th class="n">Est. price</th><th class="n">Est. yield</th><th class="n">Target %</th><th class="n">Face value</th></tr></thead><tbody>
 ${bs.map(b => { const v = r.all[b.id], on = b.id in st.sel; return `<tr class="${on ? "on" : ""}"><td><input type="checkbox" data-id="${b.id}" ${on ? "checked" : ""} aria-label="Include ${esc(b.issuer)} ${my(b.mat)}"></td>
-<td><b>${esc(b.issuer)}</b> ${label(b)}<small>due ${nice(b.mat)} · <span class="bp-mob">${b.ratings} · </span>${b.isin || "ISIN not confirmed"} · <a href="${b.src}" target="_blank" rel="noopener">source</a></small></td>
-<td>${b.ratings}</td><td>${nice(b.issued)}</td><td class="n">${v.clean.toFixed(2)}</td><td class="n">${v.y.toFixed(2)}%</td>
-<td class="n">${on ? `<input type="number" min="0" max="100" step="0.5" data-id="${b.id}" value="${+(r.w[b.id] || 0).toFixed(2)}" class="${st.sel[b.id] != null ? "own" : ""}" aria-label="Weight of ${esc(b.issuer)} ${my(b.mat)}">` : ""}</td></tr>`; }).join("")}</tbody></table></div>`; }).join("");
+<td><b>${esc(b.issuer)}</b> ${label(b)}<small>due ${nice(b.mat)} · <span class="bp-mob">${b.ratings} · issued ${nice(b.issued)} · ${short(b.size * 1e6)} · </span>${b.sleeve === "frn" ? (b.ncOk ? "not callable · " : "call terms not confirmed · ") : ""}${b.isin || "ISIN not confirmed"} · <a href="${b.src}" target="_blank" rel="noopener">source</a></small></td>
+<td>${b.ratings}</td><td>${nice(b.issued)}</td><td class="n">${short(b.size * 1e6)}</td><td class="n">${v.clean.toFixed(2)}</td><td class="n">${v.y.toFixed(2)}%</td>
+<td class="n">${on ? `<input type="number" min="0" max="100" step="0.5" data-id="${b.id}" value="${+(r.w[b.id] || 0).toFixed(2)}" class="${st.sel[b.id] != null ? "own" : ""}" aria-label="Weight of ${esc(b.issuer)} ${my(b.mat)}">` : ""}</td><td class="n">${on ? face[b.id] ? short(face[b.id]) : "none" : ""}</td></tr>`; }).join("")}</tbody></table></div>`; }).join("");
   root.querySelectorAll("#bp-pick .bp-scroll").forEach((e, i) => e.scrollLeft = scroll[i] || 0);
   if (act) root.querySelector(`#bp-pick input[data-id="${act}"][type=${kind === "cb" ? "checkbox" : "number"}]`)?.focus();
 }
@@ -174,31 +186,34 @@ function renderChart(r) {
   const tip = box.querySelector(".bp-tip");
   box.querySelectorAll(".hit").forEach(h => { const show = () => { const b = bk[+h.dataset.i]; tip.innerHTML = `<b>${b.long}</b>${KEYS.map(k => `<span><i class="bp-key ${k}"></i>${SHORT[k]}<em>${usd(b.v[k])}</em></span>`).join("")}<span class="sum">Coupons<em>${usd(b.c)}</em></span><span>Principal<em>${usd(b.p)}</em></span>`; tip.hidden = false; const x = L + bw * (+h.dataset.i + .5), tw = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(W - tw, x < W / 2 ? x + w / 2 + 8 : x - w / 2 - tw - 8)) + "px"; };
     h.addEventListener("pointerenter", show); h.addEventListener("click", show); h.addEventListener("pointerleave", () => tip.hidden = true); });
-  $("#bp-cap").textContent = !r.pos.length ? "Pick at least one bond to see its cash flow." : `Held to maturity, all bonds together pay ${usd(r.cpn)} in coupons and return ${usd(r.prin)} of principal. Repaid principal is not reinvested. Floater coupons are projections; fixed coupons are contractual.`;
+  $("#bp-cap").textContent = !r.pos.length ? "Pick at least one bond, with enough money for one lot, to see its cash flow." : `Held to maturity, all bonds together pay ${usd(r.cpn)} in coupons and return ${usd(r.prin)} of principal. Repaid principal is not reinvested. Floater coupons are projections; fixed coupons are contractual.`;
   const sum = k => bk.reduce((a, b) => a + b[k], 0);
   $("#bp-ctab").innerHTML = `<table class="bp-t"><thead><tr><th>${st.view === "year" ? "Year" : "Month"}</th><th class="n">Coupons</th><th class="n">Principal</th><th class="n">Total</th></tr></thead><tbody>${bk.map(b => `<tr><td>${b.long}</td><td class="n">${usd(b.c)}</td><td class="n">${usd(b.p)}</td><td class="n">${usd(b.c + b.p)}</td></tr>`).join("")}<tr class="tot"><td>Total</td><td class="n">${usd(sum("c"))}</td><td class="n">${usd(sum("p"))}</td><td class="n">${usd(sum("c") + sum("p"))}</td></tr></tbody></table>`;
 }
 let R;
 function render(skipPick) {
   R = compute(); const n = R.pos.length, names = new Set(R.pos.map(p => p.b.issuer)).size, has = n > 0, sumW = KEYS.reduce((a, k) => a + +st.w[k], 0);
-  $("#bp-kpi").innerHTML = [["Average yield", has ? R.y.toFixed(2) + "%" : "–", "weighted by market value"], ["Income, next 12 months", has ? usd(R.inc12) : "–", has ? `${(R.inc12 / st.amt * 100).toFixed(2)}% of the amount invested` : ""], ["Average duration", has ? R.dur.toFixed(1) + " yrs" : "–", has ? `a 1-point rise in rates costs about ${R.dur.toFixed(1)}%` : ""], ["Average rating", has ? SP[Math.round(R.rate)] : "–", has ? `average life ${R.life.toFixed(1)} years` : ""]]
+  $("#bp-kpi").innerHTML = [["Average yield", has ? R.y.toFixed(2) + "%" : "–", "weighted by market value"], ["Income, next 12 months", has ? usd(R.inc12) : "–", has ? `${(R.inc12 / R.inv * 100).toFixed(2)}% of the ${short(R.inv)} invested` : ""], ["Average duration", has ? R.dur.toFixed(1) + " yrs" : "–", has ? `a 1-point rise in rates costs about ${R.dur.toFixed(1)}%` : ""], ["Average rating", has ? SP[Math.round(R.rate)] : "–", has ? `average life ${R.life.toFixed(1)} years` : ""]]
     .map(([a, b, c]) => `<div><span>${a}</span><strong>${b}</strong><small>${c}</small></div>`).join("");
-  const empty = KEYS.filter(k => +st.w[k] > 0 && !R.pos.some(p => p.b.sleeve === k)), act = KEYS.map(k => Math.round(R.pos.filter(p => p.b.sleeve === k).reduce((a, p) => a + p.w, 0) * 100));
+  const empty = KEYS.filter(k => +st.w[k] > 0 && !Object.keys(st.sel).some(i => byId[i].sleeve === k)), act = KEYS.map(k => Math.round(R.pos.filter(p => p.b.sleeve === k).reduce((a, p) => a + p.w, 0) * 100));
   const ok = (t, s) => `<li class="${t ? "ok" : "no"}"><b>${t ? "✓" : "✕"}</b> ${s}</li>`;
-  $("#bp-rules").innerHTML = ok(n === 13 && names === 13, `${n} bond${n === 1 ? "" : "s"}, ${names} issuer${names === 1 ? "" : "s"} (target 13)`) + ok(act.join() === "30,40,30" && sumW === 100 && !empty.length, `${act.join(" / ")} split (target 30 / 40 / 30)`) + `<li class="ok"><b>✓</b> All USD, investment grade, no 144A, issued in the past year</li>`
+  $("#bp-rules").innerHTML = ok(n === 13 && names === 13, `${n} bond${n === 1 ? "" : "s"}, ${names} issuer${names === 1 ? "" : "s"} (target 13)`) + ok(act.every((x, i) => Math.abs(x - [30, 40, 30][i]) <= 1) && sumW === 100 && !empty.length, `${act.join(" / ")} split after rounding to lots (target 30 / 40 / 30)`) + `<li class="ok"><b>✓</b> USD, investment grade, no private placements, $100M+ issue size, issued since 22 June 2026</li>`
+    + (has ? `<li class="ok"><b>✓</b> ${usd(R.cash)} left in cash after buying whole $100,000 lots</li>` : "")
+    + (R.missed.length ? `<li class="no"><b>✕</b> Not enough money for one $100,000 lot of ${R.missed.map(p => esc(p.b.issuer)).join(", ")}</li>` : "")
     + (sumW !== 100 ? `<li class="no">Group weights add to ${sumW}%, so they are scaled to 100%.</li>` : "") + (empty.length ? `<li class="no">No bond picked in ${empty.map(k => SHORT[k].toLowerCase()).join(" or ")}; its weight goes to the other groups.</li>` : "");
   $("#bp-shv").textContent = st.shift ? `${st.shift > 0 ? "+" : "−"}${Math.abs(st.shift / 100).toFixed(2)} points` : "no change";
   root.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === st.view));
   if (!skipPick) renderPick(R); renderChart(R);
 }
-function sync() { $("#bp-amt").value = st.amt.toLocaleString("en-US"); KEYS.forEach(k => $(`[data-w=${k}]`).value = st.w[k]); $("#bp-shift").value = st.shift; $("#bp-path").value = st.path; $("#bp-princ").checked = st.princ; }
+function sync() { $("#bp-amt").value = st.amt.toLocaleString("en-US"); KEYS.forEach(k => $(`[data-w=${k}]`).value = st.w[k]); $("#bp-shift").value = st.shift; $("#bp-path").value = st.path; $("#bp-princ").checked = st.princ; $("#bp-sort").value = st.sort; }
 const upd = () => { save(); render(); };
 root.addEventListener("input", e => { const t = e.target;
   if (t.id === "bp-amt") { const v = +t.value.replace(/\D/g, "").slice(0, 12); t.value = v ? v.toLocaleString("en-US") : ""; if (v >= 1000) { st.amt = v; upd(); } }
   else if (t.id === "bp-shift") { st.shift = +t.value; upd(); }
   else if (t.dataset.w) { st.w[t.dataset.w] = Math.min(100, Math.max(0, +t.value || 0)); upd(); } });
 root.addEventListener("change", e => { const t = e.target;
-  if (t.id === "bp-path") { st.path = t.value; upd(); } else if (t.id === "bp-princ") { st.princ = t.checked; render(true); }
+  if (t.id === "bp-sort") { st.sort = t.value; renderPick(R); }
+  else if (t.id === "bp-path") { st.path = t.value; upd(); } else if (t.id === "bp-princ") { st.princ = t.checked; render(true); }
   else if (t.id === "bp-amt" || t.dataset.w) sync();
   else if (t.dataset.id && t.type === "checkbox") { t.checked ? st.sel[t.dataset.id] = null : delete st.sel[t.dataset.id]; upd(); }
   else if (t.dataset.id) { st.sel[t.dataset.id] = t.value === "" ? null : Math.min(100, Math.max(0, +t.value)); upd(); } });

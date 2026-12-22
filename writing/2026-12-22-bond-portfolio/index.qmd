@@ -1,6 +1,6 @@
 ---
 title: "Build a Bond Portfolio"
-description: "Pick from 31 US dollar bonds issued in the past year, set the mix, and see the average yield and the cash you'd receive."
+description: "Pick from 57 US dollar bonds issued in the past six months, set the mix, and see the average yield and the cash you'd receive."
 date: 2026-12-22
 categories: [bonds, investing, interactive]
 toc: false
@@ -11,7 +11,7 @@ resources:
   - style.css
 ---
 
-This starts with 13 bonds from 13 different issuers: 30% in floating-rate notes, 40% in investment-grade company bonds and 30% in government bonds. All are in US dollars, rated investment grade, open to any investor (no Rule 144A private placements) and issued since 22 December 2025. Swap any of them, change the weights, and everything updates.
+This starts with 13 bonds from 13 different issuers: 30% in floating-rate notes, 40% in investment-grade company bonds and 30% in government bonds. The full list has 57 bonds. All are in US dollars, rated investment grade, at least $100 million in size, sold publicly (no private placements) and issued since 22 June 2026. Swap any of them, change the weights, and everything updates.
 
 ::: {.aside-note}
 **Prices and yields here are estimates, not quotes.** Live bond prices aren't free, so each one is worked out from the 21 December 2026 Treasury curve plus the extra yield the bond paid when it was issued.
@@ -28,18 +28,31 @@ This starts with 13 bonds from 13 different issuers: 30% in floating-rate notes,
 
 ## What to keep in mind
 
-- **Floating-rate coupons will change.** They reset every three months with SOFR, the overnight US lending rate. The starting view holds SOFR at 4.18%; switch to "Follows the Treasury curve" to see a path closer to what markets expect.
+- **Floating-rate coupons will change.** Most reset every three months with SOFR, the overnight US lending rate. The starting view holds SOFR at 4.18%; switch to "Follows the Treasury curve" to see a path closer to what markets expect.
 - **Yield assumes you hold to maturity** and that nobody defaults. Most of the company bonds can also be repaid early by the issuer, which isn't modelled.
-- **Minimum sizes matter.** Many government bonds trade in lots of $200,000. The amounts here aren't rounded to tradable lots.
+- **Lots are $100,000 of face value.** The page buys whole lots only, so weights land close to your targets and some cash is left over. A few issuers, often governments, set a higher minimum of $200,000, so check before trading.
+- **Issue size is the amount first sold.** Later additions, as with US Treasuries, aren't included.
 - **Taxes, fees and dealer mark-ups are left out.**
+
+## How the floaters are kept vanilla
+
+A floater makes this list only if it pays one fixed margin over a standard short-term rate from start to finish, and repays in full on one date. That rules out:
+
+- **Fixed-to-floating notes**, which pay a fixed rate first. Most bank issues work this way.
+- **Notes the issuer can redeem early.** Royal Bank of Canada's December 2029 floater was in the first version of this page. It can be called in December 2028, so it's gone.
+- **Caps, collars and other built-in options**, such as a Citigroup floater from December that can't pay more than 6%. A floor at 0% is standard and allowed.
+- **Notes linked to anything else**, such as shares, inflation or swap rates.
+
+The filings say the Amazon and Alphabet floaters can't be redeemed early, and Microsoft's has no redemption option. For Caterpillar and the World Bank I couldn't confirm the call terms, and the table says so. The US Treasury floater follows the 13-week Treasury bill instead of SOFR and resets weekly.
 
 ::: {.callout-note collapse="true"}
 ## Method and data
 
 - **Bond terms** come from issuers' SEC filings, finance ministry releases and deal reports, linked beside each bond. The filings were read through search extracts rather than in full. Identifiers and coupons were checked against OpenFIGI where a CUSIP was available. Where an ISIN couldn't be confirmed, the table says so.
-- **Fixed-rate yields** are the Treasury yield for the bond's remaining life, plus its spread over Treasuries on pricing day. For companies, the estimate adds the change since then in the ICE BofA spread index for that rating (FRED, to 18 December). Government spreads are kept at their issue level, so they miss any later change in a country's risk, such as Moody's cuts to Mexico (May) and Poland (September).
-- **Accuracy check:** the same method was compared with three published November 2026 yields. It was off by 0.00, 0.04 and 0.17 percentage points.
-- **A few inputs are inferred:** AT&T's issue price from its net proceeds, Archer-Daniels-Midland's agency ratings from S&P and Fitch only, and Canada's issue yield from its reported spread of 0.02 points.
+- **Fixed-rate yields** are the Treasury yield for the bond's remaining life, plus its spread over Treasuries on pricing day. For companies, the estimate adds the change since then in the ICE BofA spread index for that rating (FRED, to 18 December). Government spreads are kept at their issue level, so they miss any later change in a country's risk, such as a rating change.
+- **Accuracy check:** the same method was compared with three published November 2026 yields for bonds in the first version of this page. It was off by 0.00, 0.04 and 0.17 percentage points.
+- **A few inputs are inferred or second-hand:** Mexico's and Export Development Canada's issue prices come from bond data sites, and Export Development Canada's pricing day is approximate. Yields for AMD, Alphabet and two Meta bonds are worked out from their issue prices. The first coupon dates for S&P Global and Novartis are assumed. Archer-Daniels-Midland's ratings are from S&P and Fitch only.
+- **The list isn't complete.** It covers recent deals whose terms I could find in public sources, not every bond issued since June.
 - **Floater yields** use the projected coupons, so they depend on the SOFR path you pick. The coupon now building up uses SOFR's 90-day average (3.96%).
 - **Average yield** weights each bond's yield by its market value. All yields are on a semi-annual basis.
 - **"Follows the Treasury curve"** starts from today's SOFR and adds the rise or fall in short-term rates implied by Treasury yields. It's an approximation, not the SOFR futures curve.
