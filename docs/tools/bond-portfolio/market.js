@@ -1,22 +1,22 @@
 // Written by scripts/update_bond_rates.py from US Treasury and FRED data
 window.BOND_MARKET = {
- "asOf": "2026-12-23",
- "settle": "2026-12-28",
+ "asOf": "2026-12-24",
+ "settle": "2026-12-29",
  "curve": [
   4.35,
-  4.42,
-  4.46,
+  4.44,
+  4.48,
   4.46,
   4.57,
   4.66,
-  4.75,
+  4.77,
+  4.85,
+  4.85,
   4.86,
-  4.86,
-  4.87,
   4.93,
-  5.03,
-  5.45,
-  5.42
+  5.04,
+  5.46,
+  5.43
  ],
  "sofr": 4.19,
  "sofr90": 3.97,
