@@ -10,7 +10,7 @@
 <label class="fr-q">Search<input type="search" placeholder="Ticker, fund or benchmark" autocomplete="off"></label>
 <label>Period<select data-k="p">${P.map((x, i) => `<option value="${i}">${x}</option>`).join("")}</select></label>
 <label>Show<select data-k="show"><option value="all">All funds</option><option value="both">With a benchmark return</option><option value="fund">Fund return only</option><option value="none">No returns</option></select></label>
-<a class="fr-dl" href="fund-returns-2026.xlsx" download>Download as Excel</a></div>
+<div class="fr-dl"><a href="fund-returns-2026.xlsx" download>Excel file</a><a href="fund-fact-sheets-2026.zip" download>All fact sheets + Excel (zip, 104 MB)</a></div></div>
 <p class="fr-count" aria-live="polite"></p><div class="fr-scroll"></div><button class="fr-more" type="button">Show more</button>`;
   const box = root.querySelector(".fr-scroll"), more = root.querySelector(".fr-more"), count = root.querySelector(".fr-count");
   const kind = f => f[5].every(v => v == null) ? "none" : f[6].every(v => v == null) ? "fund" : "both";

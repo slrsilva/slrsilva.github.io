@@ -10,6 +10,7 @@ resources:
   - funds.js
   - style.css
   - fund-returns-2026.xlsx
+  - fund-fact-sheets-2026.zip
 ---
 
 Search a fund to see its net return beside its benchmark. Returns are after fund fees with distributions reinvested, and are yearly averages beyond one year. Each fund is in its own currency.
@@ -34,3 +35,4 @@ Search a fund to see its net return beside its benchmark. Returns are after fund
 - **"FT, converted"** means the Financial Times showed the return in sterling and it was converted back to the fund's currency. Treat these as close estimates.
 - **Leveraged and inverse funds** are shown against the plain index, not the leveraged multiple.
 - **Fact sheet links** go to the issuer's own site, so the sheet there may be newer than the figures here.
+- **The zip** holds the 437 fact sheets that could be downloaded, saved in December 2026, plus the Excel file with links to each one. Unzip it before opening the Excel file. The fact sheets belong to their issuers.
