@@ -1,0 +1,36 @@
+---
+title: "Fund Returns and Fact Sheets"
+description: "Net returns against the benchmark for 655 funds, with links to the issuers' fact sheets."
+draft: true
+toc: false
+page-layout: full
+title-block-banner: false
+resources:
+  - app.js
+  - funds.js
+  - style.css
+  - fund-returns-2026.xlsx
+---
+
+Search a fund to see its net return beside its benchmark. Returns are after fund fees with distributions reinvested, and are yearly averages beyond one year. Each fund is in its own currency.
+
+::: {.aside-note}
+**Dates differ between funds.** Check the "As of" column before comparing two funds. Benchmarks appear only where the fact sheet prints one.
+
+*This is a personal project for learning. It isn't financial advice or a recommendation to buy any fund, and it doesn't reflect the views of my employer.*
+:::
+
+```{=html}
+<link rel="stylesheet" href="style.css">
+<div id="fr"></div>
+<script src="funds.js"></script>
+<script src="app.js"></script>
+```
+
+## About the numbers
+
+- **Fact sheet returns** are read from the issuer's PDF. The benchmark is the index printed on the same sheet, on the same date. If a sheet lists several, the first is used.
+- **Yahoo Finance and Financial Times returns** fill in where no sheet could be read. Neither gives a benchmark, so it's blank.
+- **"FT, converted"** means the Financial Times showed the return in sterling and it was converted back to the fund's currency. Treat these as close estimates.
+- **Leveraged and inverse funds** are shown against the plain index, not the leveraged multiple.
+- **Fact sheet links** go to the issuer's own site, so the sheet there may be newer than the figures here.
