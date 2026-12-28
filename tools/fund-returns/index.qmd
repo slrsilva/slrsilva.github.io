@@ -34,5 +34,6 @@ Search a fund to see its net return beside its benchmark. Returns are after fund
 - **Yahoo Finance and Financial Times returns** fill in where no sheet could be read. Neither gives a benchmark, so it's blank.
 - **"FT, converted"** means the Financial Times showed the return in sterling and it was converted back to the fund's currency. Treat these as close estimates.
 - **Leveraged and inverse funds** are shown against the plain index, not the leveraged multiple.
-- **Fact sheet links** go to the issuer's own site, so the sheet there may be newer than the figures here. Where no direct PDF link was found (162 funds), "Fund page" opens the fund's page on the issuer's site instead. A few go to the issuer's home page or fund list, and the note under the fund name says so. One private fund has no link.
+- **Fact sheet links** go to the issuer's own site, so the sheet there may be newer than the figures here.
+- **Fund page links** open the fund's page on the issuer's website. They're filled mainly where no direct PDF link was found. A few go to the issuer's home page or fund list, and the note under the fund name says so. One private fund has neither link.
 - **The zip** holds the 442 fact sheets that could be downloaded, saved in December 2026, plus the Excel file with links to each one. Unzip it before opening the Excel file. The fact sheets belong to their issuers.

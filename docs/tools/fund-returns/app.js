@@ -4,6 +4,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const pct = v => v == null ? '<span class="none">–</span>' : (v < 0 ? "−" : "") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
   const date = d => d ? new Date(d + "T00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "";
+  const link = (u, t, n) => `<td class="w">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${t} for ${esc(n)}">Open</a>` : '<span class="none">–</span>'}</td>`;
   const diff = f => f[5][st.p] == null || f[6][st.p] == null ? null : +(f[5][st.p] - f[6][st.p]).toFixed(2);
   const val = { name: f => f[1].toLowerCase(), fund: f => f[5][st.p], bench: f => f[6][st.p], diff };
   root.innerHTML = `<div class="fr-bar">
@@ -20,9 +21,9 @@
     const g = val[st.sort];
     rows.sort((a, b) => { const x = g(a), y = g(b); return x == null ? (y == null ? 0 : 1) : y == null ? -1 : (x < y ? -1 : x > y ? 1 : 0) * st.dir; });
     const th = (k, t, c = "") => `<th class="${c}" aria-sort="${st.sort === k ? (st.dir > 0 ? "ascending" : "descending") : "none"}"><button type="button" data-s="${k}">${t}${st.sort === k ? (st.dir > 0 ? " ↑" : " ↓") : ""}</button></th>`;
-    box.innerHTML = `<table><thead><tr><th>Ticker</th>${th("name", "Fund")}${th("fund", "Fund return", "n")}${th("bench", "Benchmark", "n")}${th("diff", "Difference", "n")}<th class="fr-bn">Benchmark index</th><th>As of</th><th class="fr-src">Source</th><th>Link</th></tr></thead><tbody>${rows.slice(0, st.n).map(f => {
+    box.innerHTML = `<table><thead><tr><th>Ticker</th>${th("name", "Fund")}${th("fund", "Fund return", "n")}${th("bench", "Benchmark", "n")}${th("diff", "Difference", "n")}<th class="fr-bn">Benchmark index</th><th>As of</th><th class="fr-src">Source</th><th>Fact sheet</th><th>Fund page</th></tr></thead><tbody>${rows.slice(0, st.n).map(f => {
       const d = diff(f);
-      return `<tr><td class="w">${esc(f[0])}</td><td class="fr-name">${esc(f[1])}${f[9] ? `<small>${esc(f[9])}</small>` : ""}</td><td class="n">${pct(f[5][st.p])}</td><td class="n">${pct(f[6][st.p])}</td><td class="n ${d > 0 ? "up" : d < 0 ? "down" : ""}">${d > 0 ? "+" : ""}${pct(d)}</td><td class="fr-bn">${esc(f[4])}</td><td class="w">${date(f[3])}</td><td class="fr-src w">${f[8] ? `<a href="${esc(f[8])}" target="_blank" rel="noopener">${esc(f[7])}</a>` : esc(f[7])}</td><td class="w">${f[2] ? `<a href="${esc(f[2])}" target="_blank" rel="noopener" aria-label="${f[10] ? "Fund page" : "Fact sheet"} for ${esc(f[1])}">${f[10] ? "Fund page" : "Fact sheet"}</a>` : '<span class="none">–</span>'}</td></tr>`;
+      return `<tr><td class="w">${esc(f[0])}</td><td class="fr-name">${esc(f[1])}${f[9] ? `<small>${esc(f[9])}</small>` : ""}</td><td class="n">${pct(f[5][st.p])}</td><td class="n">${pct(f[6][st.p])}</td><td class="n ${d > 0 ? "up" : d < 0 ? "down" : ""}">${d > 0 ? "+" : ""}${pct(d)}</td><td class="fr-bn">${esc(f[4])}</td><td class="w">${date(f[3])}</td><td class="fr-src w">${f[8] ? `<a href="${esc(f[8])}" target="_blank" rel="noopener">${esc(f[7])}</a>` : esc(f[7])}</td>${link(f[2], "Fact sheet", f[1])}${link(f[10], "Fund page", f[1])}</tr>`;
     }).join("")}</tbody></table>`;
     count.textContent = rows.length ? `Showing ${Math.min(st.n, rows.length)} of ${rows.length} funds` : "No funds match. Try a shorter search.";
     more.hidden = st.n >= rows.length;
