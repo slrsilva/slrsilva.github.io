@@ -10,6 +10,7 @@ main.content :is(.aside-note,.description){font-size:.8rem}
 .fr-bar{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:flex-end;margin-bottom:.7rem}
 .fr-bar label{display:grid;gap:.25rem;font-size:.77rem;font-weight:500}.fr-bar .fr-q{flex:1 1 16rem;max-width:28rem}.fr-q input{width:100%}
 .fr-dl{margin-left:auto;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
+#fr .fr-btn[aria-pressed=true]{background:var(--up);border-color:var(--up);color:#fff}.quarto-dark #fr .fr-btn[aria-pressed=true]{color:#12201d}
 .fr-count{color:var(--soft);margin:0 0 .4rem}
 .fr-scroll{overflow-x:auto}
 #fr table{width:100%;border-collapse:collapse;font-size:.774rem;margin:0}
