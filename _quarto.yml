@@ -26,7 +26,7 @@ website:
 
   navbar:
     background: light
-    collapse-below: md
+    collapse-below: xl
     left:
       - text: Home
         href: index.qmd
@@ -34,6 +34,8 @@ website:
         href: daily/index.html
       - text: Bond Tool
         href: tools/bond-portfolio/index.qmd
+      - text: Funds Screener Tool
+        href: tools/fund-returns/index.qmd
       - text: Grad School
         href: projects.qmd
       - text: About

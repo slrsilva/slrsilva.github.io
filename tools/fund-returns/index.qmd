@@ -1,7 +1,6 @@
 ---
-title: "Fund Returns and Fact Sheets"
+title: "Funds Screener Tool"
 description: "Net returns against the benchmark for 655 funds, with links to the issuers' fact sheets and fund pages."
-draft: true
 toc: false
 page-layout: full
 title-block-banner: false
@@ -9,9 +8,9 @@ resources:
   - app.js
   - funds.js
   - style.css
-  - fund-returns-2026.xlsx
-  - fund-fact-sheets-2026-part-1.zip
-  - fund-fact-sheets-2026-part-2.zip
+  - fund-returns.xlsx
+  - fund-fact-sheets-part-1.zip
+  - fund-fact-sheets-part-2.zip
 ---
 
 Search a fund to see its net return beside its benchmark. Returns are after fund fees with distributions reinvested, and are yearly averages beyond one year. Each fund is in its own currency.
@@ -38,4 +37,5 @@ Search a fund to see its net return beside its benchmark. Returns are after fund
 - **Leveraged and inverse funds** are shown against the plain index, not the leveraged multiple.
 - **Fact sheet links** go to the issuer's own site, so the sheet there may be newer than the figures here.
 - **Fund page links** open the fund's page on the issuer's website. A few go to another share class of the same fund, or to the issuer's home page or fund list, and the note under the fund name says so. One private fund has neither link.
-- **The two zips** hold the 486 fact sheets that could be downloaded, saved in December 2026, plus the Excel file with links to each one. Unzip both into the same place before opening the Excel file. The fact sheets belong to their issuers.
+- **The two zips** hold the fact sheets that could be downloaded, plus the Excel file with links to each one. Unzip both into the same place before opening the Excel file. The fact sheets belong to their issuers.
+- **Updates:** the returns, fact sheets, links and Excel file are refreshed once a month, in the second week. A fund keeps its earlier figures and date until its issuer publishes newer ones.
