@@ -30,14 +30,14 @@ body.quarto-dark .yr{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--bg:#18191b;--
 .yr svg .k{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .yr .b{fill:var(--bar)}.yr .h{fill:var(--hot)}.yr .r{fill:var(--rec)}.yr rect.b:hover,.yr rect.r:hover{fill:var(--ink)}
 .yr .note{font-size:.8rem;color:var(--mute);margin:8px 0 0}
-.yr details{margin-top:10px}.yr summary{cursor:pointer;font-weight:600;font-size:.9rem}.yr .scroll{overflow:auto;max-height:420px}
+.yr ul.note{padding-left:18px;margin:10px 0 0}.yr ul.note li{margin:0 0 3px;line-height:1.5}.yr details{margin-top:10px}.yr summary{cursor:pointer;font-weight:600;font-size:.9rem}.yr .scroll{overflow:auto;max-height:420px}
 .yr table{border-collapse:collapse;width:100%;font-size:.84rem;font-variant-numeric:tabular-nums}.yr td,.yr th{text-align:right;padding:4px 6px;border-bottom:1px solid var(--rule)}.yr td:first-child,.yr th:first-child{text-align:left}
 #yr-tip{position:fixed;pointer-events:none;background:#2a2a2a;color:#fff;font-size:13px;padding:6px 9px;border-radius:4px;opacity:0;z-index:2000}
 </style>
 <div class="yr">
 <div class="tabs" id="yr-tabs" role="group" aria-label="Choose a measure"></div>
 <div class="key"><span><i style="background:var(--hot)"></i>2026</span><span><i style="background:var(--rec)"></i>2017–2025</span><span><i style="background:var(--bar)"></i>Earlier years</span><span><i class="l"></i>Historical average</span></div>
-<div id="yr-charts"></div><p class="note" id="yr-cap"></p>
+<div id="yr-charts"></div><ul class="note" id="yr-cap"></ul>
 <details><summary>Every year as a table</summary><div class="tabs" id="yr-tt" role="group" aria-label="Choose a market"></div><div class="scroll"><table id="yr-tb"></table></div></details>
 </div>
 <div id="yr-tip" role="status"></div>
@@ -62,8 +62,8 @@ const CUR={php:{t:"Pesos",s:"PSEi (pesos)",src:"<a href=\"https://markets.ft.com
 const PS={k:"php",n:"Philippine stocks (PSEi)",cur:1,get src(){return Array(2).fill(CUR[this.k].src)}};
 const N=[{k:"sp",src:['<a href="https://www.slickcharts.com/sp500/returns">Slickcharts</a>','<a href="https://finance.yahoo.com/quote/%5EGSPC/history/">Yahoo Finance</a>'],n:"S&amp;P 500",s:"S&amp;P 500"},{k:"acwi",src:Array(2).fill('<a href="https://www.msci.com/indexes/index/892400">MSCI ACWI Index</a>'),n:"Global stocks (ACWI)",s:"ACWI"},PS];
 const pct=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1)+'%';
-const M=[{t:'Total return',i:1,w:10,lo:-70,hi:100,over:1,f:pct,a:v=>(v<0?'−'+-v:v)+'%',c:'Price change plus reinvested dividends, except the PSEi, which is price only. Further right is better.'},
-{t:'Max drawdown',i:2,w:5,lo:-65,hi:0,f:pct,a:v=>(v<0?'−'+-v:v)+'%',c:'The worst fall from a high during the year, counting from the previous year’s close. Further right is better.'}];
+const M=[{t:'Total return',i:1,w:10,lo:-70,hi:100,over:1,f:pct,a:v=>(v<0?'−'+-v:v)+'%',c:['Total return is price change plus reinvested dividends, except for the PSEi, which is price only.','Further right is better.']},
+{t:'Max drawdown',i:2,w:5,lo:-65,hi:0,f:pct,a:v=>(v<0?'−'+-v:v)+'%',c:['Max drawdown is the worst fall from a high during the year, counting from the previous year’s close.','Further right is better.']}];
 const $=i=>document.getElementById('yr-'+i),tip=$('tip');let m=0,k=N[0].k;
 const med=a=>{a=[...a].sort((x,y)=>x-y);const h=a.length>>1;return a.length%2?a[h]:(a[h-1]+a[h])/2};
 function draw(){const q=M[m],n=Math.round((q.hi-q.lo)/q.w);
@@ -80,7 +80,7 @@ function draw(){const q=M[m],n=Math.round((q.hi-q.lo)/q.w);
   g+=`<line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="var(--mute)"/>`+lab;
   
   return `<div class="row"><div class="head"><div class="nm"><b>${s.n}</b><span class="src">Source: ${s.src[m]}</span>${s.cur?'<div class="cur" role="group" aria-label="Choose a currency">'+Object.keys(CUR).map(c=>`<button id="yr-c-${c}" data-c="${c}" aria-pressed="${c==s.k}">${CUR[c].t}</button>`).join('')+'</div>':''}</div><div class="st">${[["2026",q.f(now)],["Average",q.f(avg)],["Typical year",q.f(med(past))],["Since",R[0][0]]].map(x=>`<div><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join("")}</div></div><svg height="${H+22}" role="img" aria-label="${s.n}, ${q.t}: 2026 ${q.f(now)}, average ${q.f(avg)}, median of earlier years ${q.f(med(past))}">${g}</svg></div>`}).join('');
- $('cap').textContent=q.c+' Each block is one year; hover or tap to see which. Average and typical year both cover the years before 2026. The typical year is the median: half of all years were better, half worse.';
+ $('cap').innerHTML=[...q.c,'Each block is one year. Hover or tap to see which.','Green blocks are the most recent 10 years: light green for 2017–2025, dark green for 2026.','Average and typical year both cover the years before 2026.','The typical year is the median: half of all years were better, half worse.'].map(x=>'<li>'+x+'</li>').join('');
  $('tabs').innerHTML=M.map((x,i)=>`<button id="yr-m${i}" data-i="${i}" aria-pressed="${i==m}">${x.t}</button>`).join('')}
 function table(){$('tt').innerHTML=[...N.filter(s=>!s.cur),...Object.keys(CUR).map(c=>({k:c,s:CUR[c].s}))].map(s=>`<button id="yr-t-${s.k}" data-k="${s.k}" aria-pressed="${s.k==k}">${s.s}</button>`).join('');
  $('tb').innerHTML='<tr><th>Year</th><th>Return</th><th>Max drawdown</th></tr>'+[...DATA[k]].reverse().map(r=>`<tr><td>${r[0]}</td>`+M.map(q=>`<td>${r[q.i]==null?'–':q.f(r[q.i])}</td>`).join('')+'</tr>').join('')}
