@@ -231,10 +231,10 @@ body.quarto-dark .yc{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--grid:#26282b;
 <div class="scroll"><table id="invt"></table></div>
 </div>
 <ul>
-<li><strong>3M–10Y never missed:</strong> it inverted 5 to 16 months before all eight recessions. It’s the spread the New York Fed’s recession model uses.<sup>1</sup></li>
+<li><strong>3M–10Y never missed:</strong> it inverted 5 to 16 months before all eight recessions. It’s the spread the New York Fed’s recession model uses.</li>
 <li><strong>2s5s and 2s10s turn earlier,</strong> up to 33 months ahead (data from 1976). 2s5s caught all six recessions since then; 2s10s missed 2020.</li>
-<li><strong>False alarms are rare but real:</strong> 3M–10Y inverted in 1966 and in 2022–24 with no recession after, at least so far.<sup>2</sup></li>
-<li><strong>It’s a warning, not a timer.</strong> Leads ranged from 5 months to almost 3 years.<sup>3</sup></li>
+<li><strong>False alarms are rare but real:</strong> 3M–10Y inverted in 1966 and in 2022–24 with no recession after, at least so far.<sup>1</sup></li>
+<li><strong>It’s a warning, not a timer.</strong> Leads ranged from 5 months to almost 3 years.</li>
 </ul>
 </section>
 <section id="what-the-fed-and-treasury-did" class="level2">
@@ -264,7 +264,7 @@ body.quarto-dark .yc{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--grid:#26282b;
 <ul>
 <li><strong>Hikes flatten, cuts steepen.</strong> Nine of ten hiking runs since 1972 flattened 3M–10Y, most to near zero or below. The two that left it clearly positive, 1983–84 and 1994–95, were the soft landings (table).</li>
 <li><strong>QE swapped the Fed’s bills for bonds.</strong> Bills were a third to half of its Treasuries until 2007. Its holdings then grew from $0.7 trillion to $6.1 trillion (2021), almost all notes and bonds, and Operation Twist (2011–12) took bills to zero.</li>
-<li><strong>Now it is buying bills again:</strong> $0.23 trillion at the end of 2025, $0.59 trillion on 9 December 2026.<sup>4</sup></li>
+<li><strong>Now it is buying bills again:</strong> $0.23 trillion at the end of 2025, $0.59 trillion on 9 December 2026.<sup>2</sup></li>
 </ul>
 <table class="table-striped caption-top table">
 <caption>Monthly averages; effective fed funds rate. Runs dated from first to last hike.</caption>
@@ -737,10 +737,8 @@ fetch("analysis.json").then(r=>r.json()).then(A=>{
 <div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
 
 <ol>
-<li id="fn1"><p>A <em>probit</em> model turns 3M–10Y into a recession probability. Tested <em>out of sample</em> on 1975–2026 (fitted only on data available at the time), it ranked recession months above calm ones 82–83% of the time (<em>AUC</em>) 12–18 months ahead and beat the historical recession rate (<em>Brier skill</em> +0.09 to +0.11). Six months ahead it was weak (AUC 67%).↩︎</p></li>
-<li id="fn2"><p>Inverted = monthly average below zero (FRED daily yields before 2007, Treasury after). Lead = months from the first fresh inversion (after three or more months above zero) to the recession’s start as dated by the NBER, looking back up to three years. “Already” = still inverted from before the previous recession ended; “–” = no data yet (2-year from 1976, 30-year from 1977; the 20-year stands in during 2002–06). 5s30s and 10s30s came within 0.01 of zero in February 2006. False alarm = no recession within three years.↩︎</p></li>
-<li id="fn3"><p>On 1977–2026 data I also tried <em>lasso</em>, <em>ridge</em>, an <em>elastic net</em> adding credit spreads and the real fed funds rate, and <em>gradient boosting</em> on all seven spreads. None clearly beat 3M–10Y out of sample.↩︎</p></li>
-<li id="fn4"><p>Federal Reserve H.4.1 (Treasury bills held outright, via FRED). The holdings charts use the Fed’s quarterly Financial Accounts, which run through September 2026.↩︎</p></li>
+<li id="fn1"><p>Inverted = monthly average below zero (FRED daily yields before 2007, Treasury after). Lead = months from the first fresh inversion (after three or more months above zero) to the recession’s start as dated by the NBER, looking back up to three years. “Already” = still inverted from before the previous recession ended; “–” = no data yet (2-year from 1976, 30-year from 1977; the 20-year stands in during 2002–06). 5s30s and 10s30s came within 0.01 of zero in February 2006. False alarm = no recession within three years.↩︎</p></li>
+<li id="fn2"><p>Federal Reserve H.4.1 (Treasury bills held outright, via FRED). The holdings charts use the Fed’s quarterly Financial Accounts, which run through September 2026.↩︎</p></li>
 </ol>
 </section></div> ]]></description>
   <category>markets</category>

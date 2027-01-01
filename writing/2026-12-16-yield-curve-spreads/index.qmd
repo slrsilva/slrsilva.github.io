@@ -144,18 +144,14 @@ Part of the curve inverted (a shorter yield rose above a longer one) before ever
 </div>
 ```
 
-- **3M–10Y never missed:** it inverted 5 to 16 months before all eight recessions. It's the spread the New York Fed's recession model uses.[^probit]
+- **3M–10Y never missed:** it inverted 5 to 16 months before all eight recessions. It's the spread the New York Fed's recession model uses.
 - **2s5s and 2s10s turn earlier,** up to 33 months ahead (data from 1976). 2s5s caught all six recessions since then; 2s10s missed 2020.
 - **False alarms are rare but real:** 3M–10Y inverted in 1966 and in 2022–24 with no recession after, at least so far.[^inv]
-- **It's a warning, not a timer.** Leads ranged from 5 months to almost 3 years.[^models]
+- **It's a warning, not a timer.** Leads ranged from 5 months to almost 3 years.
 
 [^inv]: Inverted = monthly average below zero (FRED daily yields before 2007, Treasury after). Lead = months from the first fresh inversion (after three or more months above zero) to the recession's start as dated by the NBER, looking back up to three years. "Already" = still inverted from before the previous recession ended; "–" = no data yet (2-year from 1976, 30-year from 1977; the 20-year stands in during 2002–06). 5s30s and 10s30s came within 0.01 of zero in February 2006. False alarm = no recession within three years.
 
-[^probit]: A *probit* model turns 3M–10Y into a recession probability. Tested *out of sample* on 1975–2026 (fitted only on data available at the time), it ranked recession months above calm ones 82–83% of the time (*AUC*) 12–18 months ahead and beat the historical recession rate (*Brier skill* +0.09 to +0.11). Six months ahead it was weak (AUC 67%).
-
 [^rmp]: Federal Reserve H.4.1 (Treasury bills held outright, via FRED). The holdings charts use the Fed's quarterly Financial Accounts, which run through September 2026.
-
-[^models]: On 1977–2026 data I also tried *lasso*, *ridge*, an *elastic net* adding credit spreads and the real fed funds rate, and *gradient boosting* on all seven spreads. None clearly beat 3M–10Y out of sample.
 
 ## What the Fed and Treasury did
 
