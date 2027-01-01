@@ -47,7 +47,7 @@ body.quarto-dark .yr{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--bg:#18191b;--
 
 ## What stands out
 
-**The ride was normal, the reward wasn't.** At their worst, the S&P 500 and ACWI were each down about 12% from their highs. A typical year has a fall of about 13%.
+**The ride was a little smoother than average, but the reward was smaller.** At their worst, the S&P 500 and ACWI were each down about 12% from their highs. In an average year, that fall is about 16% to 17%.
 
 **The peso made it worse.** The PSEi [fell 5.4% in pesos](https://business.inquirer.net/628352/psei-ends-2026-down-5-42-despite-four-day-rally). The peso also lost ground, starting at ₱58.79 and [ending the year at ₱64.28 to the dollar](https://tribune.net.ph/2026/12/29/psei-closes-2026-at-15-year-low-peso-ends-at-p6428), which turned that into a loss of about 13.5% for anyone counting in dollars.
 
@@ -67,7 +67,6 @@ const pct=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1)+'%';
 const M=[{t:'Total return',i:1,w:10,lo:-70,hi:100,over:1,f:pct,a:v=>(v<0?'−'+-v:v)+'%',c:['Total return is price change plus reinvested dividends, except for the PSEi, which is price only.','Further right is better.']},
 {t:'Max drawdown',i:2,w:5,lo:-65,hi:0,f:pct,a:v=>(v<0?'−'+-v:v)+'%',c:['Max drawdown is the worst fall from a high during the year, counting from the previous year’s close.','Further right is better.']}];
 const $=i=>document.getElementById('yr-'+i),tip=$('tip');let m=0,k=N[0].k;
-const med=a=>{a=[...a].sort((x,y)=>x-y);const h=a.length>>1;return a.length%2?a[h]:(a[h-1]+a[h])/2};
 function draw(){const q=M[m],n=Math.round((q.hi-q.lo)/q.w);
  $('charts').innerHTML=N.map(s=>{
   const W=$('charts').clientWidth||600,cw=W/n,R=DATA[s.k].filter(r=>r[q.i]!=null),bins=Array.from({length:n},()=>[]);
@@ -81,8 +80,8 @@ function draw(){const q=M[m],n=Math.round((q.hi-q.lo)/q.w);
   g+=`<line x1="${ax}" x2="${ax}" y1="17" y2="${H}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4" pointer-events="none"/><text class="k" text-anchor="middle" x="${Math.max(58,Math.min(W-58,ax))}" y="11">Average ${q.f(avg)}</text>`;
   g+=`<line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="var(--mute)"/>`+lab;
   
-  return `<div class="row"><div class="head"><div class="nm"><b>${s.n}</b><span class="src">Source: ${s.src[m]}</span>${s.cur?'<div class="cur" role="group" aria-label="Choose a currency">'+Object.keys(CUR).map(c=>`<button id="yr-c-${c}" data-c="${c}" aria-pressed="${c==s.k}">${CUR[c].t}</button>`).join('')+'</div>':''}</div><div class="st">${[["2026",q.f(now)],["Average",q.f(avg)],["Typical year",q.f(med(past))],["Since",R[0][0]]].map(x=>`<div><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join("")}</div></div><svg height="${H+22}" role="img" aria-label="${s.n}, ${q.t}: 2026 ${q.f(now)}, average ${q.f(avg)}, median of earlier years ${q.f(med(past))}">${g}</svg></div>`}).join('');
- $('cap').innerHTML=[...q.c,'Each block is one year. Hover or tap to see which.','Green blocks are the most recent 10 years: light green for 2017–2025, dark green for 2026.','Average and typical year both cover the years before 2026.','The typical year is the median: half of all years were better, half worse.'].map(x=>'<li>'+x+'</li>').join('');
+  return `<div class="row"><div class="head"><div class="nm"><b>${s.n}</b><span class="src">Source: ${s.src[m]}</span>${s.cur?'<div class="cur" role="group" aria-label="Choose a currency">'+Object.keys(CUR).map(c=>`<button id="yr-c-${c}" data-c="${c}" aria-pressed="${c==s.k}">${CUR[c].t}</button>`).join('')+'</div>':''}</div><div class="st">${[["2026",q.f(now)],["Average",q.f(avg)],["Since",R[0][0]]].map(x=>`<div><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join("")}</div></div><svg height="${H+22}" role="img" aria-label="${s.n}, ${q.t}: 2026 ${q.f(now)}, average ${q.f(avg)}">${g}</svg></div>`}).join('');
+ $('cap').innerHTML=[...q.c,'Each block is one year. Hover or tap to see which.','Green blocks are the most recent 10 years: light green for 2017–2025, dark green for 2026.','The average is the mean of all years before 2026.'].map(x=>'<li>'+x+'</li>').join('');
  $('tabs').innerHTML=M.map((x,i)=>`<button id="yr-m${i}" data-i="${i}" aria-pressed="${i==m}">${x.t}</button>`).join('')}
 function table(){$('tt').innerHTML=[...N.filter(s=>!s.cur),...Object.keys(CUR).map(c=>({k:c,s:CUR[c].s}))].map(s=>`<button id="yr-t-${s.k}" data-k="${s.k}" aria-pressed="${s.k==k}">${s.s}</button>`).join('');
  $('tb').innerHTML='<tr><th>Year</th><th>Return</th><th>Max drawdown</th></tr>'+[...DATA[k]].reverse().map(r=>`<tr><td>${r[0]}</td>`+M.map(q=>`<td>${r[q.i]==null?'–':q.f(r[q.i])}</td>`).join('')+'</tr>').join('')}
