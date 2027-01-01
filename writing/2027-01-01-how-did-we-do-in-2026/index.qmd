@@ -53,7 +53,9 @@ body.quarto-dark .yr{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--bg:#18191b;--
 ::: {.aside-note}
 **About the data.** S&P 500: total returns since 1926 from [Slickcharts](https://www.slickcharts.com/sp500/returns); max drawdown since 1928 from Yahoo Finance daily closes, without dividends. Global: MSCI ACWI since 2001. It is in US dollars, with dividends after withholding tax, and includes back-tested years. Philippines: PSEi daily closes since 1988 from FT Markets, without dividends, so it looks a little worse next to the other two than it really was. For US dollars, I used year-end central bank (BSP) rates [as listed here](https://taxcalculator.com.ph/exchange-rates/peso-dollar-history) and in copies of the BSP file up to 2003, then Yahoo Finance daily rates with one-day spikes smoothed out. Max drawdown in dollars starts in 2004, when daily rates begin.
 
-**Inspiration.** The idea for this post and its charts came from a similar chart that Michael Batnick and Ben Carlson discussed on the [Animal Spirits podcast, episode 497](https://www.youtube.com/watch?v=hbDvGNax1cM&t=1080s), around the 18-minute mark. I put together the data and charts here myself, and any mistakes are mine.
+**Inspiration.** The idea for this post and its charts came from a similar chart that Michael Batnick and Ben Carlson discussed on the [Animal Spirits podcast, episode 497](https://www.youtube.com/watch?v=hbDvGNax1cM&t=1080s), around the 18-minute mark.
+
+This post and its graphics were prepared with help from Claude. I reviewed the content and I'm responsible for any errors.
 
 *This is not financial advice. Past returns don't predict future ones.*
 :::
