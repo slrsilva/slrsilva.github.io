@@ -56,27 +56,6 @@
     "text": "Footnotes\n\n\nA probit model turns 3M–10Y into a recession probability. Tested out of sample on 1975–2026 (fitted only on data available at the time), it ranked recession months above calm ones 82–83% of the time (AUC) 12–18 months ahead and beat the historical recession rate (Brier skill +0.09 to +0.11). Six months ahead it was weak (AUC 67%).↩︎\nInverted = monthly average below zero (FRED daily yields before 2007, Treasury after). Lead = months from the first fresh inversion (after three or more months above zero) to the recession’s start as dated by the NBER, looking back up to three years. “Already” = still inverted from before the previous recession ended; “–” = no data yet (2-year from 1976, 30-year from 1977; the 20-year stands in during 2002–06). 5s30s and 10s30s came within 0.01 of zero in February 2006. False alarm = no recession within three years.↩︎\nOn 1977–2026 data I also tried lasso, ridge, an elastic net adding credit spreads and the real fed funds rate, and gradient boosting on all seven spreads. None clearly beat 3M–10Y out of sample.↩︎\nFederal Reserve H.4.1 (Treasury bills held outright, via FRED). The holdings charts use the Fed’s quarterly Financial Accounts, which run through September 2026.↩︎"
   },
   {
-    "objectID": "tools/bond-portfolio/index.html",
-    "href": "tools/bond-portfolio/index.html",
-    "title": "Build a Bond Portfolio",
-    "section": "",
-    "text": "Work in progress. I’m still building this tool. Bonds, figures and features may change, and some details aren’t confirmed yet."
-  },
-  {
-    "objectID": "tools/bond-portfolio/index.html#what-to-keep-in-mind",
-    "href": "tools/bond-portfolio/index.html#what-to-keep-in-mind",
-    "title": "Build a Bond Portfolio",
-    "section": "What to keep in mind",
-    "text": "What to keep in mind\n\nFloating-rate coupons will change. Most reset every three months with SOFR, the overnight US lending rate. The starting view holds SOFR at today’s level; switch to “Follows the Treasury curve” to see a path closer to what markets expect.\nYield assumes you hold to maturity and that nobody defaults. Most of the company bonds can also be repaid early by the issuer, which isn’t modelled.\nLots are $100,000 of face value. The page buys whole lots only, so weights land close to your targets and some cash is left over. A few issuers, often governments, set a higher minimum of $200,000, so check before trading.\nIssue size is the amount first sold. Later additions, as with US Treasuries, aren’t included.\nTaxes, fees and dealer mark-ups are left out."
-  },
-  {
-    "objectID": "tools/bond-portfolio/index.html#how-the-floaters-are-kept-vanilla",
-    "href": "tools/bond-portfolio/index.html#how-the-floaters-are-kept-vanilla",
-    "title": "Build a Bond Portfolio",
-    "section": "How the floaters are kept vanilla",
-    "text": "How the floaters are kept vanilla\nA floater makes this list only if it pays one fixed margin over a standard short-term rate from start to finish, and repays in full on one date. That rules out:\n\nFixed-to-floating notes, which pay a fixed rate first. Most bank issues work this way.\nNotes the issuer can redeem early. Royal Bank of Canada’s December 2029 floater was in the first version of this page. It can be called in December 2028, so it’s gone.\nCaps, collars and other built-in options, such as a Citigroup floater from December that can’t pay more than 6%. A floor at 0% is standard and allowed.\nNotes linked to anything else, such as shares, inflation or swap rates.\n\nThe filings say the Amazon and Alphabet floaters can’t be redeemed early, and Microsoft’s has no redemption option. For Caterpillar and the World Bank I couldn’t confirm the call terms, and the table says so. The US Treasury floater follows the 13-week Treasury bill instead of SOFR and resets weekly."
-  },
-  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Sandro Silva",

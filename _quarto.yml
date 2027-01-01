@@ -32,8 +32,6 @@ website:
         href: index.qmd
       - text: My Morning Brief
         href: daily/index.html
-      - text: Bond Tool
-        href: tools/bond-portfolio/index.qmd
       - text: Funds Screener Tool
         href: tools/fund-returns/index.qmd
       - text: Grad School
