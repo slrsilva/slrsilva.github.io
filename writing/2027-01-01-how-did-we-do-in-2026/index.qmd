@@ -3,7 +3,7 @@ title: "How Did We Do in 2026?"
 description: "The S&P 500, global stocks and Philippine stocks in 2026, compared with every year I could find data for."
 date: 2027-01-01
 draft: true
-categories: [markets, investing, philippines, interactive]
+categories: [investing, "s&p500", psei, acwi]
 toc: false
 ---
 
