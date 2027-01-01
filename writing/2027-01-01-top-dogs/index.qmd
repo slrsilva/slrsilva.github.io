@@ -2,6 +2,7 @@
 title: "Are Yesteryear's Top Dogs Still Relevant Today?"
 description: "I tracked the 20 largest S&P 500 companies every year since 1989: how long they stayed on top, how long they stayed in the index, and whether owning them beat the index."
 date: 2027-01-01
+draft: true
 categories: [markets, investing, interactive]
 toc: true
 toc-location: left
