@@ -7,21 +7,25 @@ categories: [markets, investing, philippines, interactive]
 toc: false
 ---
 
-**Fine, if you owned the world. Not so fine, if you owned the Philippines.** With dividends, the S&P 500 returned 7.4% and global stocks (ACWI) 6.7%, both less than half of a typical year. Philippine stocks lost 9.6% in US dollars.
+Happy New Year! A new year is a good time to look back at how certain markets did: the US (S&P 500), our local market here in the Philippines, and the global market (ACWI, an index of stocks from around the world that several ETFs track).
+
+With dividends, the S&P 500 returned 7.4% and global stocks (ACWI) 6.7%, both less than half of a typical year. Philippine stocks lost 9.6% in US dollars.
 
 ```{=html}
 <style>
-.yr{--ink:#2a2a2a;--mute:#6b665d;--rule:#e5e0d5;--bg:#fdfcf9;--bar:#bdb6a8;--hot:#b5513f;color:var(--ink);margin-bottom:22px}
-body.quarto-dark .yr{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--bg:#18191b;--bar:#56585c;--hot:#d77a64}
+.yr{--ink:#2a2a2a;--mute:#6b665d;--rule:#e5e0d5;--bg:#fdfcf9;--bar:#d3cdc1;--hot:#b5513f;--rec:#e3a294;color:var(--ink);margin-bottom:22px}
+body.quarto-dark .yr{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--bg:#18191b;--bar:#45474b;--hot:#e5826b;--rec:#8d4f42}
 .yr *{box-sizing:border-box}
 .yr .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
 .yr button{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:0 13px;border:1px solid var(--mute);background:none;color:var(--ink);border-radius:6px;cursor:pointer}
 .yr button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.yr button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 .yr .row{display:block;margin:0;padding:14px 0 4px;border-top:1px solid var(--rule)}
-.yr .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:.88rem}.yr .head span{color:var(--mute)}
+.yr .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:.88rem}.yr .head{align-items:flex-start;margin-bottom:8px}.yr .nm b{font-size:1rem}.yr .src{display:block;font-size:.78rem;color:var(--mute)}
+.yr .st{display:flex;flex-wrap:wrap;gap:4px 20px;color:var(--hot);font-weight:700}.yr .st div{line-height:1.25}.yr .st small{display:block;font-size:.76rem;font-weight:600}.yr .st strong{font-size:1.2rem;font-weight:800;font-variant-numeric:tabular-nums}
+.yr .key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--mute);margin:0 0 12px}.yr .key span{display:inline-flex;align-items:center;gap:6px}.yr .key i{width:13px;height:13px;border-radius:2px}.yr .key i.l{width:0;height:15px;border-left:2px dashed var(--ink);border-radius:0}
 .yr svg{display:block;width:100%;overflow:visible}.yr svg text{font:12px Inter,system-ui,sans-serif;fill:var(--mute)}
 .yr svg .k{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
-.yr .b{fill:var(--bar)}.yr .h{fill:var(--hot)}.yr rect.b:hover{fill:var(--ink)}
+.yr .b{fill:var(--bar)}.yr .h{fill:var(--hot)}.yr .r{fill:var(--rec)}.yr rect.b:hover,.yr rect.r:hover{fill:var(--ink)}
 .yr .note{font-size:.8rem;color:var(--mute);margin:8px 0 0}
 .yr details{margin-top:10px}.yr summary{cursor:pointer;font-weight:600;font-size:.9rem}.yr .scroll{overflow:auto;max-height:420px}
 .yr table{border-collapse:collapse;width:100%;font-size:.84rem;font-variant-numeric:tabular-nums}.yr td,.yr th{text-align:right;padding:4px 6px;border-bottom:1px solid var(--rule)}.yr td:first-child,.yr th:first-child{text-align:left}
@@ -29,6 +33,7 @@ body.quarto-dark .yr{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--bg:#18191b;--
 </style>
 <div class="yr">
 <div class="tabs" id="yr-tabs" role="group" aria-label="Choose a measure"></div>
+<div class="key"><span><i style="background:var(--hot)"></i>2026</span><span><i style="background:var(--rec)"></i>2017–2025</span><span><i style="background:var(--bar)"></i>Earlier years</span><span><i class="l"></i>Historical average</span></div>
 <div id="yr-charts"></div><p class="note" id="yr-cap"></p>
 <details><summary>Every year as a table</summary><div class="tabs" id="yr-tt" role="group" aria-label="Choose a market"></div><div class="scroll"><table id="yr-tb"></table></div></details>
 </div>
@@ -50,7 +55,7 @@ body.quarto-dark .yr{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--bg:#18191b;--
 ```{=html}
 <script>{
 const DATA={"sp":[[1926,11.62,null],[1927,37.49,null],[1928,43.61,-10.3],[1929,-8.42,-44.6],[1930,-24.9,-44.3],[1931,-43.34,-57.5],[1932,-8.19,-51.0],[1933,53.99,-29.4],[1934,-1.44,-29.3],[1935,47.67,-15.9],[1936,33.92,-12.8],[1937,-35.03,-45.5],[1938,31.12,-28.9],[1939,-0.41,-21.2],[1940,-9.78,-29.6],[1941,-11.59,-22.9],[1942,20.34,-17.8],[1943,25.9,-13.1],[1944,19.75,-6.9],[1945,36.44,-6.9],[1946,-8.07,-26.6],[1947,5.71,-14.7],[1948,5.5,-13.5],[1949,18.79,-13.2],[1950,31.71,-14.0],[1951,24.02,-8.1],[1952,18.37,-6.8],[1953,-0.99,-14.8],[1954,52.62,-4.4],[1955,31.56,-10.6],[1956,6.56,-10.6],[1957,-10.78,-20.7],[1958,43.36,-4.4],[1959,11.96,-9.2],[1960,0.47,-13.6],[1961,26.89,-6.2],[1962,-8.73,-26.9],[1963,22.8,-6.5],[1964,16.48,-3.5],[1965,12.45,-9.6],[1966,-10.06,-22.2],[1967,23.98,-6.6],[1968,11.06,-9.3],[1969,-8.5,-16.0],[1970,3.86,-25.9],[1971,14.3,-13.9],[1972,19.0,-5.1],[1973,-14.69,-23.4],[1974,-26.47,-37.6],[1975,37.23,-14.1],[1976,23.93,-8.4],[1977,-7.16,-15.6],[1978,6.57,-13.6],[1979,18.61,-10.2],[1980,32.5,-17.1],[1981,-4.92,-18.4],[1982,21.55,-16.6],[1983,22.56,-6.9],[1984,6.27,-12.7],[1985,31.73,-7.7],[1986,18.67,-9.4],[1987,5.25,-33.5],[1988,16.61,-7.6],[1989,31.69,-7.6],[1990,-3.1,-19.9],[1991,30.47,-5.7],[1992,7.62,-6.2],[1993,10.08,-5.0],[1994,1.32,-8.9],[1995,37.58,-2.5],[1996,22.96,-7.6],[1997,33.36,-10.8],[1998,28.58,-19.3],[1999,21.04,-12.1],[2000,-9.1,-17.2],[2001,-11.89,-29.7],[2002,-22.1,-33.8],[2003,28.68,-14.1],[2004,10.88,-8.2],[2005,4.91,-7.2],[2006,15.79,-7.7],[2007,5.49,-10.1],[2008,-37.0,-48.8],[2009,26.46,-27.6],[2010,15.06,-16.0],[2011,2.11,-19.4],[2012,16.0,-9.9],[2013,32.39,-5.8],[2014,13.69,-7.4],[2015,1.38,-12.4],[2016,11.96,-10.5],[2017,21.83,-2.8],[2018,-4.38,-19.8],[2019,31.49,-6.8],[2020,18.4,-33.9],[2021,28.71,-5.2],[2022,-18.11,-25.4],[2023,26.29,-10.3],[2024,25.02,-8.5],[2025,17.88,-18.9],[2026,7.38,-11.8]],"acwi":[[2001,-16.21,-31.0],[2002,-19.32,-30.4],[2003,33.99,-14.1],[2004,15.23,-8.1],[2005,10.84,-6.3],[2006,20.95,-12.3],[2007,11.66,-11.3],[2008,-42.19,-51.7],[2009,34.63,-26.5],[2010,12.67,-15.7],[2011,-7.35,-23.1],[2012,16.13,-12.9],[2013,22.8,-8.6],[2014,4.16,-9.2],[2015,-2.36,-14.9],[2016,7.86,-11.4],[2017,23.97,-1.9],[2018,-9.41,-19.3],[2019,26.6,-6.2],[2020,16.25,-33.7],[2021,18.54,-5.6],[2022,-18.36,-26.4],[2023,22.2,-10.6],[2024,17.49,-8.3],[2025,22.34,-16.1],[2026,6.74,-11.7]],"ph":[[1999,15.01,-27.2],[2000,-47.49,-57.5],[2001,-20.09,-43.5],[2006,66.79,-24.5],[2007,43.76,-26.4],[2008,-56.39,-61.6],[2009,88.85,-13.8],[2010,51.92,-15.8],[2011,-0.42,-22.1],[2012,45.97,-10.3],[2013,-8.37,-31.1],[2014,25.75,-7.7],[2015,-12.19,-23.6],[2016,-4.06,-23.0],[2017,21.23,-5.5],[2018,-17.27,-27.4],[2019,7.82,-12.5],[2020,-3.97,-41.8],[2021,-1.44,-15.7],[2022,-14.05,-31.4],[2023,0.81,-18.9],[2024,2.11,-16.4],[2025,-0.06,-16.4],[2026,-9.6,-24.8]]};
-const N=[{k:"sp",n:"S&amp;P 500",s:"S&amp;P 500"},{k:"acwi",n:"Global stocks (ACWI)",s:"ACWI"},{k:"ph",n:"Philippine stocks (MSCI, in US$)",s:"Philippines"}];
+const N=[{k:"sp",src:['<a href="https://www.slickcharts.com/sp500/returns">Slickcharts</a>','<a href="https://finance.yahoo.com/quote/%5EGSPC/history/">Yahoo Finance</a>'],n:"S&amp;P 500",s:"S&amp;P 500"},{k:"acwi",src:Array(2).fill('<a href="https://www.msci.com/indexes/index/892400">MSCI ACWI Index</a>'),n:"Global stocks (ACWI)",s:"ACWI"},{k:"ph",src:Array(2).fill('<a href="https://www.msci.com/indexes/index/710465">MSCI Philippines IMI 25/50 Index</a>'),n:"Philippine stocks (in US$)",s:"Philippines"}];
 const pct=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1)+'%';
 const M=[{t:'Total return',i:1,w:10,lo:-60,hi:90,f:pct,a:v=>(v<0?'−'+-v:v)+'%',c:'Price change plus reinvested dividends. Further right is better.'},
 {t:'Max drawdown',i:2,w:5,lo:-65,hi:0,f:pct,a:v=>(v<0?'−'+-v:v)+'%',c:'The worst fall from a high during the year, counting from the previous year’s close. Further right is better.'}];
@@ -60,14 +65,16 @@ function draw(){const q=M[m],n=Math.round((q.hi-q.lo)/q.w);
  $('charts').innerHTML=N.map(s=>{
   const W=$('charts').clientWidth||600,cw=W/n,R=DATA[s.k].filter(r=>r[q.i]!=null),bins=Array.from({length:n},()=>[]);
   [...R].reverse().forEach(r=>bins[Math.max(0,Math.min(n-1,Math.floor((r[q.i]-q.lo)/q.w+1e-9)))].push(r));
-  const mx=Math.max(...bins.map(b=>b.length)),u=Math.max(5,Math.min(16,170/mx)),H=mx*u+26;let g='',lab='';
-  bins.forEach((b,i)=>b.forEach((r,j)=>{g+=`<rect class="${r[0]==2026?'h':'b'}" data-y="${r[0]}" data-v="${q.f(r[q.i])}" x="${i*cw+1}" y="${H-(j+1)*u}" width="${cw-2}" height="${u-1}"/>`;
+  const mx=Math.max(...bins.map(b=>b.length)),u=Math.max(5,Math.min(16,170/mx)),H=mx*u+46;let g='',lab='';
+  bins.forEach((b,i)=>b.forEach((r,j)=>{g+=`<rect class="${r[0]==2026?'h':r[0]>2016?'r':'b'}" data-y="${r[0]}" data-v="${q.f(r[q.i])}" x="${i*cw+1}" y="${H-(j+1)*u}" width="${cw-2}" height="${u-1}"/>`;
    if(r[0]==2026)lab=`<text class="k" text-anchor="middle" x="${Math.max(18,Math.min(W-18,(i+.5)*cw))}" y="${H-b.length*u-6}">2026</text>`}));
   const st=Math.ceil(56/cw);for(let i=0;i<=n;i++){const v=+(q.lo+i*q.w).toFixed(2);if(Math.round(v/q.w)%st==0&&(i==0||i==n||(i*cw>40&&W-i*cw>40)))g+=`<text text-anchor="${i==0?'start':i==n?'end':'middle'}" x="${i*cw}" y="${H+17}">${q.a(v)}</text>`}
+  const now=R.at(-1)[q.i],past=R.slice(0,-1).map(r=>r[q.i]),avg=past.reduce((a,b)=>a+b,0)/past.length,ax=(avg-q.lo)/q.w*cw;
+  g+=`<line x1="${ax}" x2="${ax}" y1="17" y2="${H}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4" pointer-events="none"/><text class="k" text-anchor="middle" x="${Math.max(58,Math.min(W-58,ax))}" y="11">Average ${q.f(avg)}</text>`;
   g+=`<line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="var(--mute)"/>`+lab;
-  const now=R.at(-1)[q.i],past=R.slice(0,-1).map(r=>r[q.i]);
-  return `<div class="row"><div class="head"><b>${s.n}</b><span>2026: <b style="color:var(--ink)">${q.f(now)}</b> · typical year: ${q.f(med(past))} · since ${R[0][0]}</span></div><svg height="${H+22}" role="img" aria-label="${s.n}, ${q.t}: 2026 ${q.f(now)}, median of earlier years ${q.f(med(past))}">${g}</svg></div>`}).join('');
- $('cap').textContent=q.c+' Each block is one year. “Typical” is the median of all earlier years.';
+  
+  return `<div class="row"><div class="head"><div class="nm"><b>${s.n}</b><span class="src">Source: ${s.src[m]}</span></div><div class="st">${[["2026",q.f(now)],["Average",q.f(avg)],["Typical year",q.f(med(past))],["Since",R[0][0]]].map(x=>`<div><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join("")}</div></div><svg height="${H+22}" role="img" aria-label="${s.n}, ${q.t}: 2026 ${q.f(now)}, average ${q.f(avg)}, median of earlier years ${q.f(med(past))}">${g}</svg></div>`}).join('');
+ $('cap').textContent=q.c+' Each block is one year; hover or tap to see which. Average and typical year both cover the years before 2026. The typical year is the median: half of all years were better, half worse.';
  $('tabs').innerHTML=M.map((x,i)=>`<button id="yr-m${i}" data-i="${i}" aria-pressed="${i==m}">${x.t}</button>`).join('')}
 function table(){$('tt').innerHTML=N.map(s=>`<button id="yr-t-${s.k}" data-k="${s.k}" aria-pressed="${s.k==k}">${s.s}</button>`).join('');
  $('tb').innerHTML='<tr><th>Year</th><th>Return</th><th>Max drawdown</th></tr>'+[...DATA[k]].reverse().map(r=>`<tr><td>${r[0]}</td>`+M.map(q=>`<td>${r[q.i]==null?'–':q.f(r[q.i])}</td>`).join('')+'</tr>').join('')}
