@@ -202,8 +202,8 @@ gtag('config', 'G-9FYFKWYLVG', { 'anonymize_ip': true});
 <p>It’s another story for the Philippines, where we ended well below our usual. The PSEi fell 5.4% in pesos, or about 13.5% in US dollars, before dividends. Its average year is a gain of 10.3% in pesos.</p>
 <p>I’ve also added a max drawdown tab. It shows the biggest drop from a high during each year, to give a sense of how the journey went and not just where it ended.</p>
 <style>
-.yr{--ink:#2a2a2a;--mute:#6b665d;--rule:#e5e0d5;--bg:#fdfcf9;--bar:#d3cdc1;--hot:#2f7d4f;--rec:#9fcdae;--stat:#4a4a4a;color:var(--ink);margin-bottom:22px}
-body.quarto-dark .yr{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--bg:#18191b;--bar:#45474b;--hot:#62c48a;--rec:#356b4b;--stat:#c9c5bc}
+.yr{--ink:#2a2a2a;--mute:#6b665d;--rule:#e5e0d5;--bg:#fdfcf9;--bar:#d3cdc1;--hot:#2f7d4f;--rec:#9fcdae;--dn:#b5513f;--dnr:#e3a294;--stat:#4a4a4a;color:var(--ink);margin-bottom:22px}
+body.quarto-dark .yr{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--bg:#18191b;--bar:#45474b;--hot:#62c48a;--rec:#356b4b;--dn:#ee8870;--dnr:#8d4f42;--stat:#c9c5bc}
 .yr *{box-sizing:border-box}
 .yr .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
 .yr button{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:0 13px;border:1px solid var(--mute);background:none;color:var(--ink);border-radius:6px;cursor:pointer}
@@ -215,7 +215,7 @@ body.quarto-dark .yr{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--bg:#18191b;--
 .yr .key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--mute);margin:0 0 12px}.yr .key span{display:inline-flex;align-items:center;gap:6px}.yr .key i{width:13px;height:13px;border-radius:2px}.yr .key i.l{width:0;height:15px;border-left:2px dashed var(--ink);border-radius:0}
 .yr svg{display:block;width:100%;overflow:visible}.yr svg text{font:12px Inter,system-ui,sans-serif;fill:var(--mute)}
 .yr svg .k{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
-.yr .b{fill:var(--bar)}.yr .h{fill:var(--hot)}.yr .r{fill:var(--rec)}.yr rect.b:hover,.yr rect.r:hover{fill:var(--ink)}
+.yr .b{fill:var(--bar)}.yr .h{fill:var(--hot)}.yr .r{fill:var(--rec)}.yr .h.n{fill:var(--dn)}.yr .r.n{fill:var(--dnr)}.yr.loss .key .up{display:none}.yr rect.b:hover,.yr rect.r:hover{fill:var(--ink)}
 .yr .note{font-size:.8rem;color:var(--mute);margin:8px 0 0}
 .yr ul.note{padding-left:18px;margin:10px 0 0}.yr ul.note li{margin:0 0 3px;line-height:1.5}.yr details{margin-top:10px}.yr summary{cursor:pointer;font-weight:600;font-size:.9rem}.yr .scroll{overflow:auto;max-height:420px}
 .yr table{border-collapse:collapse;width:100%;font-size:.84rem;font-variant-numeric:tabular-nums}.yr td,.yr th{text-align:right;padding:4px 6px;border-bottom:1px solid var(--rule)}.yr td:first-child,.yr th:first-child{text-align:left}
@@ -223,7 +223,7 @@ body.quarto-dark .yr{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--bg:#18191b;--
 </style>
 <div class="yr">
 <div class="tabs" id="yr-tabs" role="group" aria-label="Choose a measure"></div>
-<div class="key"><span><i style="background:var(--hot)"></i>2026</span><span><i style="background:var(--rec)"></i>2017–2025</span><span><i style="background:var(--bar)"></i>Earlier years</span><span><i class="l"></i>Historical average</span></div>
+<div class="key"><span><i class="up" style="background:var(--hot)"></i><i style="background:var(--dn)"></i>2026</span><span><i class="up" style="background:var(--rec)"></i><i style="background:var(--dnr)"></i>2017–2025</span><span><i style="background:var(--bar)"></i>Earlier years</span><span><i class="l"></i>Historical average</span></div>
 <div id="yr-charts"></div><ul class="note" id="yr-cap"></ul>
 <details><summary>Every year as a table</summary><div class="tabs" id="yr-tt" role="group" aria-label="Choose a market"></div><div class="scroll"><table id="yr-tb"></table></div></details>
 </div>
@@ -234,6 +234,7 @@ body.quarto-dark .yr{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--bg:#18191b;--
 <p><strong>The peso made it worse.</strong> The PSEi <a href="https://business.inquirer.net/628352/psei-ends-2026-down-5-42-despite-four-day-rally">fell 5.4% in pesos</a>. The peso also lost ground, starting at ₱58.79 and <a href="https://tribune.net.ph/2026/12/29/psei-closes-2026-at-15-year-low-peso-ends-at-p6428">ending the year at ₱64.28 to the dollar</a>, which turned that into a loss of about 13.5% for anyone counting in dollars.</p>
 <div class="aside-note">
 <p><strong>About the data.</strong> S&amp;P 500: total returns since 1926 from <a href="https://www.slickcharts.com/sp500/returns">Slickcharts</a>; max drawdown since 1928 from Yahoo Finance daily closes, without dividends. Global: MSCI ACWI since 2001. It is in US dollars, with dividends after withholding tax, and includes back-tested years. Philippines: PSEi daily closes since 1988 from FT Markets, without dividends, so it looks a little worse next to the other two than it really was. For US dollars, I used year-end central bank (BSP) rates <a href="https://taxcalculator.com.ph/exchange-rates/peso-dollar-history">as listed here</a> and in copies of the BSP file up to 2003, then Yahoo Finance daily rates with one-day spikes smoothed out. Max drawdown in dollars starts in 2004, when daily rates begin.</p>
+<p><strong>Inspiration.</strong> The idea for this post came from listening to Michael Batnick and Ben Carlson on the <a href="https://www.youtube.com/watch?v=hbDvGNax1cM">Animal Spirits podcast, episode 497</a>. The data, charts and any mistakes are mine.</p>
 <p><em>This is not financial advice. Past returns don’t predict future ones.</em></p>
 </div>
 <script>{
@@ -250,7 +251,7 @@ function draw(){const q=M[m],n=Math.round((q.hi-q.lo)/q.w);
   const W=$('charts').clientWidth||600,cw=W/n,R=DATA[s.k].filter(r=>r[q.i]!=null),bins=Array.from({length:n},()=>[]);
   [...R].reverse().forEach(r=>bins[Math.max(0,Math.min(n-1,Math.floor((r[q.i]-q.lo)/q.w+1e-9)))].push(r));
   const mx=Math.max(...bins.map(b=>b.length)),u=Math.max(5,Math.min(16,170/mx)),H=mx*u+46;let g='',lab='';
-  bins.forEach((b,i)=>b.forEach((r,j)=>{g+=`<rect class="${r[0]==2026?'h':r[0]>2016?'r':'b'}" data-y="${r[0]}" data-v="${q.f(r[q.i])}" x="${i*cw+1}" y="${H-(j+1)*u}" width="${cw-2}" height="${u-1}"/>`;
+  bins.forEach((b,i)=>b.forEach((r,j)=>{g+=`<rect class="${(r[0]==2026?'h':r[0]>2016?'r':'b')+(r[q.i]<0?' n':'')}" data-y="${r[0]}" data-v="${q.f(r[q.i])}" x="${i*cw+1}" y="${H-(j+1)*u}" width="${cw-2}" height="${u-1}"/>`;
    if(r[0]==2026)lab=`<text class="k" text-anchor="middle" x="${Math.max(18,Math.min(W-18,(i+.5)*cw))}" y="${H-b.length*u-6}">2026</text>`}));
   const st=Math.ceil(56/cw);for(let i=0;i<=n-(q.over?2:0);i++){const v=+(q.lo+i*q.w).toFixed(2);if(Math.round(v/q.w)%st==0&&(i==0||i==n||(i*cw>40&&W-i*cw>40)))g+=`<text text-anchor="${i==0?'start':i==n?'end':'middle'}" x="${i*cw}" y="${H+17}">${q.a(v)}</text>`}
   if(q.over)g+=`<text text-anchor="end" x="${W}" y="${H+17}">90%+</text>`;
@@ -259,7 +260,7 @@ function draw(){const q=M[m],n=Math.round((q.hi-q.lo)/q.w);
   g+=`<line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="var(--mute)"/>`+lab;
   
   return `<div class="row"><div class="head"><div class="nm"><b>${s.n}</b><span class="src">Source: ${s.src[m]}</span>${s.cur?'<div class="cur" role="group" aria-label="Choose a currency">'+Object.keys(CUR).map(c=>`<button id="yr-c-${c}" data-c="${c}" aria-pressed="${c==s.k}">${CUR[c].t}</button>`).join('')+'</div>':''}</div><div class="st">${[["2026",q.f(now)],["Average",q.f(avg)],["Since",R[0][0]]].map(x=>`<div><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join("")}</div></div><svg height="${H+22}" role="img" aria-label="${s.n}, ${q.t}: 2026 ${q.f(now)}, average ${q.f(avg)}">${g}</svg></div>`}).join('');
- $('cap').innerHTML=[...q.c,'Each block is one year. Hover or tap to see which.','Green blocks are the most recent 10 years: light green for 2017–2025, dark green for 2026.','The average is the mean of all years before 2026.'].map(x=>'<li>'+x+'</li>').join('');
+ $('charts').closest('.yr').classList.toggle('loss',m==1);$('cap').innerHTML=[...q.c,'Each block is one year. Hover or tap to see which.',m?'Red blocks are the most recent 10 years. The strongest shade is 2026.':'Colored blocks are the most recent 10 years: green for gains, red for losses. The strongest shade is 2026.','The average is the mean of all years before 2026.'].map(x=>'<li>'+x+'</li>').join('');
  $('tabs').innerHTML=M.map((x,i)=>`<button id="yr-m${i}" data-i="${i}" aria-pressed="${i==m}">${x.t}</button>`).join('')}
 function table(){$('tt').innerHTML=[...N.filter(s=>!s.cur),...Object.keys(CUR).map(c=>({k:c,s:CUR[c].s}))].map(s=>`<button id="yr-t-${s.k}" data-k="${s.k}" aria-pressed="${s.k==k}">${s.s}</button>`).join('');
  $('tb').innerHTML='<tr><th>Year</th><th>Return</th><th>Max drawdown</th></tr>'+[...DATA[k]].reverse().map(r=>`<tr><td>${r[0]}</td>`+M.map(q=>`<td>${r[q.i]==null?'–':q.f(r[q.i])}</td>`).join('')+'</tr>').join('')}
