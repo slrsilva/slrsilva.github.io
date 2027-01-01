@@ -1,0 +1,216 @@
+---
+title: "Are Yesteryear's Top Dogs Still Relevant Today?"
+description: "I tracked the 20 largest S&P 500 companies every year since 1989: how long they stayed on top, how long they stayed in the index, and whether owning them beat the index."
+date: 2027-01-01
+categories: [markets, investing, interactive]
+toc: true
+toc-location: left
+toc-title: "In this article"
+toc-depth: 2
+resources:
+  - data.json
+  - top20-vs-sp500-1990-2026.csv
+---
+A new year is a good time to look back, so I went through the biggest companies in the S&P 500, year by year, and asked what became of them.
+
+**In short.** Most of yesterday's top dogs are still around, but few are still on top. Of the 20 largest companies at the end of 1989, 12 are still in the S&P 500 and only two, Walmart and Exxon Mobil, are still in the top 20.
+
+Owning the top 20 and refreshing the list every year did slightly better than the index: about 11.5% a year against 10.7% since 1990. But at the end of 2022, after 33 years, the top 20 was 1% *behind*. The whole lead came from the last four years. For me, that's a case for sticking with the broad market.
+
+```{=html}
+<style>
+#TOC{background:#f0eee9;padding:14px 14px 8px;border-radius:8px}#TOC ul li{margin-bottom:9px}#TOC ul li a{line-height:1.35}#toc-title{margin-bottom:12px}body.quarto-dark #TOC{background:#2b2d31}
+.td{--ink:#2a2a2a;--mute:#6b665d;--rule:#e5e0d5;--grid:#eeeae1;--bg:#fdfcf9;--card:#f6f3ec;--teal:#3d5a8c;--claret:#b5513f;--r1:#2c4673;--r2:#7891bd;--r3:#c3cfe4;color:var(--ink)}
+body.quarto-dark .td{--ink:#e8e5de;--mute:#a09b91;--rule:#303235;--grid:#26282b;--bg:#18191b;--card:#222326;--teal:#8fa9d8;--claret:#d77a64;--r1:#b9cbee;--r2:#6d88bb;--r3:#34466a}
+.td{margin-bottom:22px}.td *{box-sizing:border-box}.td #yt{min-width:560px}
+.td svg{display:block;width:100%;overflow:visible;font:12px Inter,system-ui,sans-serif}
+.td #gro{height:320px}.td #rel{height:190px}.td #gro,.td #rel{touch-action:pan-y}
+.td .pt{font-size:.85rem;font-weight:600;margin:16px 0 4px}
+.td .note{font-size:.8rem;color:var(--mute);margin:6px 0 0}
+.td .legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.85rem;color:var(--mute);margin:4px 0}
+.td .legend span{display:inline-flex;align-items:center;gap:6px}
+.td .legend i{width:20px;height:3px;display:inline-block}.td .legend i.q{width:13px;height:13px;border-radius:2px}
+.td select{font:inherit;font-size:16px;min-height:40px;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:6px;padding:0 10px}
+.td label{font-size:.85rem;color:var(--mute);display:inline-flex;align-items:center;gap:8px;margin:4px 14px 4px 0}
+.td .x{overflow-x:auto}
+.td table{border-collapse:collapse;font-size:.88rem;width:100%;font-variant-numeric:tabular-nums}
+.td th,.td td{padding:4px 10px;border-bottom:1px solid var(--rule);text-align:left}.td .n{text-align:right}
+.td .b{display:grid;grid-template-columns:minmax(96px,130px) 1fr;gap:6px 10px;align-items:center;font-size:.88rem}
+.td .b div.t{display:flex;align-items:center;gap:8px}.td .b u{display:block;height:20px;background:var(--teal);border-radius:0 4px 4px 0;text-decoration:none}
+.td summary{cursor:pointer;font-weight:600;font-size:.9rem}.td details{margin-top:10px}
+.td .gone{color:var(--claret)}
+#tdtip{position:fixed;pointer-events:none;background:#2a2a2a;color:#fff;font-size:13px;padding:6px 9px;border-radius:4px;opacity:0;z-index:2000;font-variant-numeric:tabular-nums;max-width:260px}
+</style>
+<div id="tdtip"></div>
+```
+
+## Where 1980's giants went
+
+In January 1980 the list was mostly oil, plus IBM, AT&T, General Motors and General Electric. Half of that top 10 has since left the index.[^x]
+
+| Jan 1980 | Company | Where it is now |
+|---|---|---|
+| 1 | IBM | In the S&P 500 |
+| 2 | AT&T Corp. | Left 2005, bought by SBC, which took the name |
+| 3 | Exxon | In the S&P 500, and still in the top 20 |
+| 4 | General Motors | Left 2009 in bankruptcy; the new GM joined in 2013 |
+| 5 | Standard Oil of Indiana (Amoco) | Left 1998, merged into BP |
+| 6 | Schlumberger | In the S&P 500, as SLB |
+| 7 | General Electric | In the S&P 500, as GE Aerospace |
+| 8 | Mobil | Left 1999, merged with Exxon |
+| 9 | Standard Oil of California (Chevron) | In the S&P 500 |
+| 10 | Atlantic Richfield | Left 2000, bought by BP |
+
+: {tbl-colwidths="[13,40,47]"}
+
+[^x]: 1980 ranking and the five exits: [Xfinlink](https://xfinlink.com/blog/largest-sp500-companies-top-10-history-python), which leaves out Royal Dutch Petroleum. I couldn't find a free, reliable list of ranks 11 to 20 before 1989, so everything after this section starts there.
+
+Leaving the index was rarely a collapse. Four of these five were taken over; only General Motors went bankrupt.
+
+## How long do they stay on top?
+
+From the end of 1989 to the end of 2026, 67 companies made the top 20. The typical one appeared in 8 of the 38 year-end lists, and 11 appeared only once. **Walmart is the only company on every list.**
+
+```{=html}
+<div class="td">
+<p class="pt">Of each year's top 20, how many were still in the top 20 later (average)</p>
+<div class="b" id="sv"></div>
+</div>
+```
+
+About three names drop out every year. After 10 years, roughly half the list has changed; after 20 years, about two-thirds.
+
+```{=html}
+<div class="td">
+<p class="pt">Every company that made the top 20, by year-end rank</p>
+<label>Show <select id="flt"><option value="10">10 or more years on the list</option><option value="1">all 67 companies</option></select></label>
+<div class="legend"><span><i class="q" style="background:var(--r1)"></i>Rank 1–5</span><span><i class="q" style="background:var(--r2)"></i>6–10</span><span><i class="q" style="background:var(--r3)"></i>11–20</span><span class="gone">● left the S&amp;P 500</span></div>
+<div class="x"><svg id="heat" role="img" aria-label="Year-end rank of every company in the S&P 500 top 20, 1989 to 2026"></svg></div>
+<p class="note">Hover or tap a square for the rank. Companies are ordered by the first year they made the list.</p>
+<p class="pt">Look up a year</p>
+<label>Top 20 at the end of <select id="yr"></select></label>
+<div class="x"><table id="yt"></table></div>
+</div>
+```
+
+The leaders also change with the times. In 1989 the top 20 held oil companies, phone companies and consumer brands. In 1999 the leaders included Microsoft, Cisco, Intel and Lucent. At the end of 2026 they are Apple, Alphabet, Microsoft and NVIDIA, with Micron and AMD making the list for the first time.
+
+## How long do they stay in the index?
+
+Much longer. Of the 67 companies, **53 are in the S&P 500 today** and 14 have left:
+
+- **Eleven were bought or merged:** Amoco, Mobil, GTE, Pacific Telesis, AT&T Corp., BellSouth, Lucent, American Home Products (Wyeth), EMC, Tyco and Time Warner.
+- **Two failed:** WorldCom (2002) and General Motors (2009).
+- **One was removed by rule:** Royal Dutch Petroleum, when S&P dropped foreign companies in 2002.
+
+So being a giant makes a company likely to survive. It doesn't make it a great stock.
+
+## Did owning the giants beat the index?
+
+I tested a simple rule: at each year-end, buy the 20 largest companies in proportion to their size, hold for a year, then refresh the list.
+
+```{=html}
+<div class="td">
+<div class="legend"><span><i style="background:var(--teal)"></i>Top 20, refreshed yearly</span><span><i style="background:var(--claret)"></i>S&amp;P 500</span></div>
+<p class="pt">Growth of $10,000 since the end of 1989, dividends reinvested (log scale)</p>
+<svg id="gro" role="img" aria-label="Growth of $10,000 in the top 20 and in the S&P 500"></svg>
+<p class="pt">Top 20 compared with the S&amp;P 500 (above 1 = ahead of the index)</p>
+<svg id="rel" role="img" aria-label="Value of the top 20 portfolio divided by the value of the S&P 500 portfolio"></svg>
+<p class="note">Before taxes and trading costs. <a href="top20-vs-sp500-1990-2026.csv" download>Download the yearly returns (CSV)</a></p>
+<details><summary>Yearly returns</summary><div class="x"><table id="at"></table></div></details>
+</div>
+```
+
+| Return per year | Top 20 | S&P 500 | Winner |
+|---|---:|---:|---|
+| 1990–1999 | 22.4% | 18.2% | Top 20 |
+| 2000–2009 | −3.9% | −0.9% | S&P 500 |
+| 2010–2019 | 13.4% | 13.6% | About even |
+| 2020–2026 | 17.8% | 13.9% | Top 20 |
+| **1990–2026** | **11.5%** | **10.7%** | **Top 20** |
+
+: Total return, dividends included. {.striped}
+
+- **The giants win in tech booms and lose in the hangover.** They led in the 1990s, gave most of it back in the 2000s, and were 1% behind by the end of 2022. The AI rally then put them 31% ahead.
+- **Winning years were only a modest majority.** The top 20 beat the index in 22 of 37.
+- **The single biggest company did worse.** Holding only the number one stock each year returned 9.3% a year, behind the index and with far bigger swings.
+- **My numbers are kind to the giants.** Companies that stopped trading mostly have no free price history, so I had to estimate those years, and I probably understated the worst losses. With harsher estimates the top 20 drops to about 11.2% a year.[^gap]
+
+[^gap]: Of 740 company-years, 668 use actual total returns. For 47 I used the change in market value plus the index's dividend yield. For 23, the company had dropped out of the top 20, so I assumed it matched the index, unless being smaller than that year's 20th company proves it did worse. For 2 with big spin-offs (AT&T and General Motors in 1996) I used the index return. The harsher test halves the year-end value again for eight dot-com-era dropouts, such as Lucent and WorldCom. Weighting all 20 equally returns 11.6% a year, or 11.1% in the harsher test.
+
+## The climb is the best part
+
+The big gains tend to come *before* a company makes the top 20, when nobody is sure it will.
+
+| For companies joining the top 20 | Typical return vs the S&P 500, per year | Companies measured |
+|---|---:|---:|
+| 5 years before the year-end they joined | +18 points | 32 |
+| 5 years after | +2 points | 35 |
+| 10 years after | 0 points | 29 |
+
+: Median company. Only those with full price history, which leaves out most of the failures. {.striped}
+
+Over the 10 years after joining, 14 of the 29 beat the index. Some were spectacular: Apple, Microsoft and Amazon each beat it by more than 10 points a year. Others, like Disney and Citigroup, trailed badly. [Dimensional's study](https://www.dimensional.com/chmedia/359932/source/download/think-twice-about-chasing-the-biggest-stocks.pdf) of top-10 stocks since 1927 points the same way: well ahead of the market before joining, behind it on average five years later.
+
+## So, just stick with the broad market?
+
+I think so, for three reasons.
+
+1. **You already own the top dogs.** The 20 largest companies now make up 49% of the S&P 500, up from about 29% in 1989. An index fund holds all of them.
+2. **The index updates itself.** It held Apple for 25 years and NVIDIA for 19 before they reached the top 20, and it let the fading names shrink. You don't have to guess which is which.
+3. **The extra return was small and unreliable.** It took 33 years to end up roughly even, then four very good years to pull ahead. That's before taxes and the cost of replacing about three stocks a year.
+
+There's a fair counterargument. Buying the giants was not a mistake: they kept up with the market and lately beat it. And an index that is half in 20 companies is less diversified than it sounds. If that worries you, the answer is probably to go *broader*, with smaller companies and international stocks, rather than narrower.
+
+**Yesteryear's top dogs are mostly still relevant. They're just rarely the top dogs anymore, and nobody rings a bell when the list changes.**
+
+::: {.aside-note}
+Data: year-end rankings and market values from [FinHacker](https://www.finhacker.cz/en/top-20-sp-500-companies-by-market-cap/); total returns from Yahoo Finance; index membership from [fja05680/sp500](https://github.com/fja05680/sp500) and [Wikipedia](https://en.wikipedia.org/wiki/List_of_S%26P_500_companies). Companies that only changed their name count once (Philip Morris and Altria, Bell Atlantic and Verizon, SBC and today's AT&T). Exxon and Exxon Mobil also count as one.
+
+*This is not financial advice. It's for educational purposes only. Past performance doesn't guarantee future results.*
+:::
+
+```{=html}
+<script>
+fetch("data.json").then(r=>r.json()).then(D=>{
+const $=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg",tip=$("tdtip");
+const el=(t,a,p,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.appendChild(e);return e};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const show=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;tip.style.left=Math.max(4,Math.min(innerWidth-tip.offsetWidth-8,e.clientX+12))+"px";tip.style.top=Math.max(4,e.clientY-tip.offsetHeight-10)+"px"},hide=()=>tip.style.opacity=0;
+const usd=v=>"$"+v.toLocaleString("en-US"),pc=v=>(v<0?"−":"")+Math.abs(v).toFixed(1)+"%";
+$("sv").innerHTML=[["1 year later",17.2],["5 years",14.0],["10 years",11.1],["20 years",7.1],["30 years",4.0]].map(([a,v])=>`<div>${a}</div><div class="t"><u style="width:${v/20*85}%"></u><span>${v.toFixed(1)} of 20</span></div>`).join("");
+function line(id,series,ticks,y,fmt,tipf){
+  const s=$(id),W=s.clientWidth,H=s.clientHeight;if(!W)return;s.textContent="";
+  const m={l:52,r:14,t:10,b:24},X=i=>m.l+i/37*(W-m.l-m.r),Y=v=>m.t+(1-y(v))*(H-m.t-m.b);
+  ticks.forEach(t=>{el("line",{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:id=="rel"&&t==1?"var(--mute)":"var(--grid)"},s);el("text",{x:m.l-8,y:Y(t)+4,"text-anchor":"end",fill:"var(--mute)"},s,fmt(t))});
+  (W<520?[1990,2000,2010,2026]:[1990,2000,2010,2020,2026]).forEach(t=>el("text",{x:X(t-1989),y:H-6,"text-anchor":t==2026?"end":"middle",fill:"var(--mute)"},s,t));
+  series.forEach(([v,c])=>el("path",{d:v.map((q,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(q).toFixed(1)).join(""),fill:"none",stroke:c,"stroke-width":2,"stroke-linejoin":"round"},s));
+  const c=el("line",{y1:m.t,y2:H-m.b,stroke:"var(--mute)",opacity:0},s),dots=series.map(q=>el("circle",{r:4,fill:q[1],stroke:"var(--bg)","stroke-width":2,opacity:0},s));
+  const h=el("rect",{x:m.l,y:0,width:W-m.l-m.r,height:H,fill:"transparent"},s);
+  const mv=e=>{const i=Math.max(0,Math.min(37,Math.round((e.clientX-s.getBoundingClientRect().left-m.l)/(W-m.l-m.r)*37)));
+    c.setAttribute("x1",X(i));c.setAttribute("x2",X(i));c.setAttribute("opacity",.5);dots.forEach((d,j)=>{d.setAttribute("cx",X(i));d.setAttribute("cy",Y(series[j][0][i]));d.setAttribute("opacity",1)});show(e,`<b>End of ${1989+i}</b><br>`+tipf(i))};
+  h.addEventListener("pointermove",mv);h.addEventListener("pointerdown",mv);h.addEventListener("pointerleave",()=>{hide();c.setAttribute("opacity",0);dots.forEach(d=>d.setAttribute("opacity",0))});
+}
+const A=D.g.map(r=>r[1]),B=D.g.map(r=>r[2]),Q=A.map((v,i)=>v/B[i]);
+const lo=Math.log(8000),hi=Math.log(700000);
+function lines(){
+  line("gro",[[B,"var(--claret)"],[A,"var(--teal)"]],[10000,30000,100000,300000],v=>(Math.log(v)-lo)/(hi-lo),v=>"$"+v/1000+"k",i=>`Top 20: ${usd(A[i])}<br>S&amp;P 500: ${usd(B[i])}`);
+  line("rel",[[Q,"var(--teal)"]],[.8,1,1.2,1.4],v=>(v-.8)/.65,v=>v.toFixed(1),i=>`${Math.abs(Q[i]*100-100).toFixed(0)}% ${Q[i]<1?"behind":"ahead of"} the index`);
+}
+function heat(){
+  const s=$("heat"),c=D.co.filter(x=>x.c>=+$("flt").value),L=170,W=Math.max(640,s.parentNode.clientWidth),w=(W-L)/38,h=17;
+  s.textContent="";s.style.width=W+"px";s.style.height=c.length*h+22+"px";
+  for(let y=1990;y<=2025;y+=5)el("text",{x:L+(y-1989+.5)*w,y:12,"text-anchor":"middle",fill:"var(--mute)"},s,y);
+  c.forEach((x,j)=>{const y=20+j*h;el("text",{x:L-8,y:y+12,"text-anchor":"end",fill:"var(--ink)"},s,x.n);
+    if(x.left)el("circle",{cx:5,cy:y+8,r:4,fill:"var(--claret)"},s);
+    x.r.forEach((k,i)=>{const r=el("rect",{x:L+i*w+1,y:y+1,width:w-2,height:h-2,rx:2,fill:k?k<6?"var(--r1)":k<11?"var(--r2)":"var(--r3)":"var(--grid)",opacity:k?1:.55},s);
+      if(k){const f=e=>show(e,`<b>${esc(x.n)}</b><br>#${k} at the end of ${1989+i}<br>${esc(x.s)}`);r.addEventListener("pointermove",f);r.addEventListener("pointerdown",f);r.addEventListener("pointerleave",hide)}})});
+}
+const yr=$("yr");for(let y=2026;y>=1989;y--)yr.add(new Option(y,y,y==1999,y==1999));
+function yt(){const i=yr.value-1989;
+  $("yt").innerHTML="<thead><tr><th class=n>Rank</th><th>Company</th><th class=n>Years on list</th><th>Top 20 in 2026?</th><th>S&P 500 today</th></tr></thead><tbody>"+D.co.filter(x=>x.r[i]).sort((a,b)=>a.r[i]-b.r[i]).map(x=>`<tr><td class=n>${x.r[i]}</td><td>${esc(x.n)}</td><td class=n>${x.c}</td><td>${x.r[37]?"Yes, #"+x.r[37]:"No"}</td><td class="${x.left?"gone":""}">${esc(x.s)}${!x.left&&x.since&&x.s=="In the index"?" since "+x.since:""}</td></tr>`).join("")+"</tbody>"}
+$("at").innerHTML="<thead><tr><th>Year</th><th class=n>Top 20 (by size)</th><th class=n>Top 20 (equal)</th><th class=n>S&P 500</th></tr></thead><tbody>"+D.ann.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class=n>${pc(v)}</td>`).join("")}</tr>`).join("")+"</tbody>";
+const all=()=>{lines();heat()};yr.onchange=yt;$("flt").onchange=heat;addEventListener("resize",all);all();yt();
+});
+</script>
+```
