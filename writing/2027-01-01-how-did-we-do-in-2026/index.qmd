@@ -7,9 +7,11 @@ categories: [markets, investing, philippines, interactive]
 toc: false
 ---
 
-Happy New Year! A new year is a good time to look back at how certain markets did: the US (S&P 500), our local market here in the Philippines, and the global market (ACWI, an index of stocks from around the world that several ETFs track).
+Happy New Year! Before 2027 gets going, I thought I'd take a quick look back at how a few markets did last year: the US (S&P 500), our own here in the Philippines (PSEi), and the world as a whole (ACWI, an index of global stocks that several ETFs track).
 
-With dividends, the S&P 500 returned 7.4% and global stocks (ACWI) 6.7%, both less than half of a typical year. The PSEi fell 5.4% in pesos and about 13.5% in US dollars, before dividends.
+It was an okay year for the first and last, less so for us. With dividends, the S&P 500 returned 7.4% and ACWI 6.7%, both less than half of a typical year. The PSEi fell 5.4% in pesos, or about 13.5% in US dollars, before dividends.
+
+I've also added a max drawdown tab. It shows the biggest drop from a high during each year, to give a sense of how the journey went and not just where it ended.
 
 ```{=html}
 <style>
